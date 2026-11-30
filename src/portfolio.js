@@ -189,7 +189,7 @@ const workExperiences = {
 // the thing is, what was hard about it, and what can be inspected — no tool-name parades.
 const bigProjects = {
   title: "Things I have built and operated",
-  subtitle: "Six systems, each with the part that was actually hard and what a reader can inspect",
+  subtitle: "Seven systems, each with the part that was actually hard and what a reader can inspect",
   projects: [
     {
       projectName: "Homelab platform — a miniature production environment",
@@ -274,6 +274,24 @@ const bigProjects = {
       stack: ["Wazuh", "Suricata", "Trivy", "nuclei", "Prometheus"],
       linkState: "private",
       footerLink: [{ name: "Write-up on request", url: "mailto:nurariffbinzubaidi@gmail.com" }],
+    },
+    {
+      projectName: "EV charging station — Terraform on AWS, Ansible on the instances",
+      hook: "The load balancer is the only thing facing the internet, and the pipeline refuses to touch AWS until the page answers on localhost.",
+      projectDesc:
+        "A three-tier AWS deployment rather than a single EC2 instance: a VPC across two availability zones, " +
+        "an Application Load Balancer, and an auto scaling group of two to four instances built from a launch " +
+        "template. Terraform owns the infrastructure. Ansible owns the configuration, so an instance that " +
+        "replaces a terminated one installs and enables nginx itself instead of being repaired by hand. The " +
+        "Docker image is built and smoke-tested in CI before any AWS credential is used.",
+      evidence: [
+        "16 Terraform resources: VPC, two subnets across us-east-1a and 1b, internet gateway, route table, ALB + target group, ASG sized 2 to 4, IAM instance profile",
+        "the instance security group accepts :80 only from the load balancer's security group and :22 only from one IP — the ALB is the single public entry point",
+        "the workflow builds the image, serves it on localhost:8080 and curls it, failing before it reaches AWS if the page does not answer",
+      ],
+      stack: ["Terraform", "AWS VPC", "ALB", "Auto Scaling", "Ansible", "Docker", "GitHub Actions"],
+      linkState: "public",
+      footerLink: [{ name: "Repository", url: "https://github.com/areppzubaidi/ev-charge-station" }],
     },
     {
       projectName: "Infrastructure as code that matches reality",

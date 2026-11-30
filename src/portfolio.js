@@ -285,7 +285,7 @@ const bigProjects = {
         "replaces a terminated one installs and enables nginx itself instead of being repaired by hand. The " +
         "Docker image is built and smoke-tested in CI before any AWS credential is used.",
       evidence: [
-        "16 Terraform resources: VPC, two subnets across us-east-1a and 1b, internet gateway, route table, ALB + target group, ASG sized 2 to 4, IAM instance profile",
+        "20 Terraform resources: VPC, two subnets across us-east-1a and 1b, internet gateway, route table, ALB + target group, ASG sized 2 to 4, IAM instance profile, two S3 buckets",
         "the instance security group accepts :80 only from the load balancer's security group and :22 only from one IP — the ALB is the single public entry point",
         "the workflow builds the image, serves it on localhost:8080 and curls it, failing before it reaches AWS if the page does not answer",
       ],

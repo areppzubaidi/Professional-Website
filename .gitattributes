@@ -6,3 +6,13 @@
 *.webp binary
 *.woff binary
 
+# Binaries must never be normalised. The blanket `* text eol=lf` above makes git treat a PDF as text;
+# it survived one commit by luck, but a PDF rewritten through LF normalisation is a corrupt PDF.
+*.pdf    binary
+*.png    binary
+*.jpg    binary
+*.jpeg   binary
+*.ico    binary
+*.woff   binary
+*.woff2  binary
+*.zip    binary

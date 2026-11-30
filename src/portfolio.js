@@ -364,12 +364,15 @@ const achievementSection = {
     {
       title: "AWS Certified Cloud Practitioner",
       subtitle:
-        "Foundational AWS certification: cloud concepts, core services, and architecture best practices.",
+        "Foundational AWS certification — cloud concepts, core services, architecture. Expired: AWS credentials are valid for three years, and this one has lapsed.",
       image: awsLogo,
       imageAlt: "AWS Logo",
-      // TODO(ariff): replace with your own Credly badge URL. This currently points at Credly's
-      // homepage, which verifies nothing.
-      footerLink: [{ name: "View Certification", url: "https://www.credly.com/" }],
+      // The Credly record is real but it is marked expired: AWS certifications are valid for three
+      // years. Stated plainly rather than hidden — a recruiter who clicks the badge sees the same
+      // word, and a portfolio that pretends otherwise is worse than one that is honest about it.
+      footerLink: [
+        { name: "Credly record", url: "https://www.credly.com/badges/eb92f2da-a348-42c0-bff5-9187d9ad6b28/public" },
+      ],
     },
     {
       title: "ITIL v4 Foundation Certified",
@@ -377,7 +380,9 @@ const achievementSection = {
         "IT service management practices and principles — the vocabulary incident and change management run on.",
       image: itilLogo,
       imageAlt: "ITIL Logo",
-      footerLink: [{ name: "View Certification", url: "https://www.credly.com/" }],
+      footerLink: [
+        { name: "PeopleCert (issuer)", url: "https://www.peoplecert.org/" },
+      ],
     },
     {
       title: "MBOT Graduate Technologist",

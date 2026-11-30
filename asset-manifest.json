@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/Professional-Website/static/css/main.2a43c399.css",
-    "main.js": "/Professional-Website/static/js/main.b519cac3.js",
+    "main.js": "/Professional-Website/static/js/main.69c95d47.js",
     "static/media/Montserrat-Regular.ttf": "/Professional-Website/static/media/Montserrat-Regular.3cd786652b8a2e9d41f2.ttf",
     "static/media/Agustina.woff": "/Professional-Website/static/media/Agustina.eb0c59dda4cc308cba96.woff",
     "static/media/hpe.png": "/Professional-Website/static/media/hpe.159eddeb3b60ada44d9c.png",
@@ -12,10 +12,10 @@
     "static/media/mbot.png": "/Professional-Website/static/media/mbot.0e888416bcde6a19dc06.png",
     "index.html": "/Professional-Website/index.html",
     "main.2a43c399.css.map": "/Professional-Website/static/css/main.2a43c399.css.map",
-    "main.b519cac3.js.map": "/Professional-Website/static/js/main.b519cac3.js.map"
+    "main.69c95d47.js.map": "/Professional-Website/static/js/main.69c95d47.js.map"
   },
   "entrypoints": [
     "static/css/main.2a43c399.css",
-    "static/js/main.b519cac3.js"
+    "static/js/main.69c95d47.js"
   ]
 }

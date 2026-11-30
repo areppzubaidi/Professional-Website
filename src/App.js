@@ -109,7 +109,7 @@ function App() {
         </div>
 
         <p className="lede">
-          I run a Kubernetes platform at home the way production is supposed to be run.
+          I run a Kubernetes platform at home the way production is supposed to be run.{" "}
           <em>I have the restore logs to prove it.</em> Three nodes, one git repository,
           secrets sealed as ciphertext, and a recovery path rehearsed until it passed.
         </p>

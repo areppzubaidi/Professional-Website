@@ -159,17 +159,13 @@ body {
 .lede em {
   font-style: normal;
   color: var(--bone);
-  /* A highlighter stroke instead of a filled pill. A pill on a wrapped sentence overlaps the line
-     above unless the line height grows, and it looked like a bug at 1440px. This is one background
-     per line box, so it can never collide. */
-  background-image: linear-gradient(
-    180deg,
-    transparent 62%,
-    rgba(201, 122, 78, 0.34) 62%,
-    rgba(201, 122, 78, 0.34) 94%,
-    transparent 94%
-  );
-  padding: 0 0.08em;
+  /* Emphasis as a copper underline rather than a filled pill or a translucent highlighter.
+     The pill overlapped the line above when the sentence wrapped; the 34%-alpha highlighter was
+     invisible on teal at normal size. An underline is unambiguous at every width and cannot
+     collide with anything. */
+  text-decoration: none;
+  border-bottom: 2px solid var(--copper);
+  padding-bottom: 1px;
 }
 
 .cta {

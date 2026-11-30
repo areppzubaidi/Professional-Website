@@ -394,9 +394,8 @@ const achievementSection = {
 // Resume Section
 const resumeSection = {
   title: "Resume",
-  subtitle: "One page, or ask me for the long version",
-  // hidden for the same reason as greeting.resumeLink: the bundled PDF is the template's placeholder
-  display: false,
+  subtitle: "One page — updated November 2026",
+  display: true,
 };
 
 // Contact Info

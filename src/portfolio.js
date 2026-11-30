@@ -189,62 +189,133 @@ const workExperiences = {
 // the thing is, what was hard about it, and what can be inspected — no tool-name parades.
 const bigProjects = {
   title: "Things I have built and operated",
-  subtitle: "A homelab platform, three applications on it, and the operational habits that keep them up",
+  subtitle: "Six systems, each with the part that was actually hard and what a reader can inspect",
   projects: [
     {
       projectName: "Homelab platform — a miniature production environment",
+      hook: "Twenty-nine applications reconciled from one git repository, and a recovery path that has been rehearsed three times.",
       projectDesc:
-        "A three-node K3s cluster on Proxmox, run as GitOps: 22 Argo CD applications reconcile from a " +
-        "single repository, and nothing is deployed by hand. Identity is centralised in Keycloak with " +
-        "group-to-role mapping across Argo CD, Grafana and Headlamp. Credentials are sealed in git, so a " +
-        "rebuild restores its own secrets. Admission policy (Kyverno) refuses privileged containers at the " +
-        "API server. Backups are dumped nightly, and the restore has been rehearsed rather than assumed. " +
-        "Documented as 12 architecture decision records and a service catalogue that states what is NOT " +
-        "covered as clearly as what is.",
-      footerLink: [
-        { name: "Architecture notes", url: "https://github.com/areppzubaidi" },
+        "A three-node K3s cluster on Proxmox, run as GitOps: nothing is deployed by hand, and hand edits " +
+        "are reverted by Argo CD within a minute. Identity is centralised in Keycloak with group-to-role " +
+        "mapping across Argo CD, Grafana and Headlamp. Credentials are sealed as ciphertext in git, so a " +
+        "rebuild restores its own secrets. Kyverno refuses privileged containers at the API server.",
+      evidence: [
+        "29 Argo CD applications, all Synced/Healthy, image tags pinned to commit SHAs",
+        "control-plane restored from a nightly SQLite snapshot into a throwaway cluster: 64/64 deployments, 67/67 secrets back",
+        "sealing key deleted and restored from an offline copy; the canary secret still decrypts",
       ],
+      stack: ["K3s", "Argo CD", "Helm", "Kyverno", "Sealed Secrets", "Keycloak"],
+      linkState: "private",
+      footerLink: [{ name: "Architecture notes on request", url: "mailto:nurariffbinzubaidi@gmail.com" }],
     },
     {
       projectName: "Kita — a family app, run like production",
+      hook: "A household app my own family uses daily, with a CI gate that refuses to build a red commit.",
       projectDesc:
-        "A household planning and health-recording application used daily by my own family: 42 screens, " +
-        "44 database migrations, three permission roles, and a rule that a child account sees no health " +
-        "data at all. Deployed through staging to production behind a CI gate that refuses to build unless " +
-        "the commit is green. Migrations are additive and never edited once applied, so a rollback of the " +
-        "application never leaves the schema broken.",
-      footerLink: [
-        { name: "Feature inventory", url: "https://github.com/areppzubaidi" },
+        "Household planning and health recording: 42 screens, 46 database migrations, three permission roles, " +
+        "and a rule that a child account sees no health data at all. Deployed staging-first behind a gate that " +
+        "will not build unless the commit is green. Migrations are additive and never edited once applied, so " +
+        "rolling back the application never leaves the schema broken.",
+      evidence: [
+        "staging smoke matrix before every production deploy: shell, API health, readiness, CSRF, migration head",
+        "nightly dump restored into a scratch database and row-counted against the live one",
+        "additive-only migrations: 46 of them, none rewritten after being applied",
       ],
+      stack: ["Next.js", "Node", "Postgres", "GitHub Actions", "Argo CD"],
+      linkState: "private",
+      footerLink: [{ name: "Feature inventory on request", url: "mailto:nurariffbinzubaidi@gmail.com" }],
     },
     {
       projectName: "Job-assistant — full-stack app with real deployment discipline",
+      hook: "The same rails a second time, to prove the deployment pattern was not a one-off.",
       projectDesc:
-        "FastAPI and Next.js on Postgres, built as a second application on the same platform rails so the " +
-        "deployment pattern could be proven twice. Four CI gates (tests, types, lint, build) before an " +
-        "image is published; images tagged by commit SHA so what runs is traceable to what was reviewed; " +
-        "staging proven with smoke assertions before production is touched. Includes an async LLM pipeline " +
-        "for extracting job requirements and generating interview preparation material.",
-      footerLink: [
-        { name: "Repository", url: "https://github.com/areppzubaidi/job-assistant" },
+        "FastAPI and Next.js on Postgres. Four CI gates (tests, types, lint, build) before an image is " +
+        "published; images tagged by commit SHA so what runs is traceable to what was reviewed; staging verified " +
+        "with smoke assertions before production is touched. Carries an async LLM pipeline for extracting job " +
+        "requirements and generating interview preparation, with a guard that refuses to invent experience.",
+      evidence: [
+        "302 tests, mypy clean across 51 files, ruff clean, TypeScript clean — all four gates before any deploy",
+        "single-user mode implemented as a flag on 91 routes, with ambiguity refused rather than guessed",
+        "restore rehearsed against a fresh dump: 15 tables, alembic head, users and jobs counted back",
       ],
+      stack: ["FastAPI", "Next.js", "Postgres", "Alembic", "GitHub Actions"],
+      linkState: "public",
+      footerLink: [{ name: "Repository", url: "https://github.com/areppzubaidi/job-assistant" }],
     },
     {
       projectName: "Alert pipeline — Prometheus → Kafka → tickets",
+      hook: "Alerts used to be lost when the receiver was down. Now an outage delays them instead.",
       projectDesc:
-        "Alerts used to be delivered by a single webhook, which meant a receiver outage silently lost " +
-        "them. Now Alertmanager publishes to a Kafka topic and a consumer files a ticket, so an outage " +
-        "delays alerts instead of dropping them, and consumer lag becomes a visible backlog signal. " +
-        "Verified end to end — including watching a real alert go from pending, to firing, to a ticket " +
-        "with the alert's fingerprint in the subject.",
-      footerLink: [
-        { name: "Design notes", url: "https://github.com/areppzubaidi" },
+        "Alertmanager publishes to a Kafka topic and a consumer files a ticket, so consumer lag becomes a " +
+        "visible backlog instead of a silent gap. Verified end to end: a real alert watched from pending, to " +
+        "firing, to a ticket carrying the alert fingerprint in the subject.",
+      evidence: [
+        "receiver outage simulated — alerts queued, then filed in order when it came back",
+        "fingerprint in the ticket subject makes the alert-to-ticket path greppable",
+        "the same discipline later caught a backup alert that fired on healthy retention",
       ],
+      stack: ["Prometheus", "Alertmanager", "Kafka", "Python"],
+      linkState: "private",
+      footerLink: [{ name: "Design notes on request", url: "mailto:nurariffbinzubaidi@gmail.com" }],
+    },
+    {
+      projectName: "Security monitoring that actually pages",
+      hook: "A Mexican IP tried the hypervisor twenty-seven times. The first version of the alert never fired — and finding out why was the real work.",
+      projectDesc:
+        "Wazuh and Suricata on the host estate, Trivy on every image, nuclei from the inside. The interesting " +
+        "part is not the tooling: it is that the Proxmox authentication rule sat at level 6 while notifications " +
+        "start at level 10, so ten days of failed logins reached nobody. Fixed, proven with the ruleset " +
+        "test harness, and documented with the mistakes included.",
+      evidence: [
+        "27 failed logins reconstructed from the index, with source IP, cadence and the burst pattern",
+        "escalation rules written and proven with logtest: level 6 → level 10, then automatic source drop",
+        "207 host CVEs grouped by package into four remediation tickets instead of fifty fragments",
+      ],
+      stack: ["Wazuh", "Suricata", "Trivy", "nuclei", "Prometheus"],
+      linkState: "private",
+      footerLink: [{ name: "Write-up on request", url: "mailto:nurariffbinzubaidi@gmail.com" }],
+    },
+    {
+      projectName: "Infrastructure as code that matches reality",
+      hook: "Terraform reports no drift and Ansible reports no changes. That sentence is harder to earn than it looks.",
+      projectDesc:
+        "Proxmox VMs defined in Terraform with import blocks rather than creation blocks, so the code adopts " +
+        "machines that already exist instead of proposing duplicates. Ansible then owns configuration. The " +
+        "first check-mode run found the playbook itself was the drift: it would have written an older copy of a " +
+        "monitoring script over the running one, silently removing a backup-freshness metric.",
+      evidence: [
+        "terraform plan → No changes; ansible --check → changed=0 failed=0 across four hosts",
+        "the playbook was behind the machine, not the other way round — found by running it in check mode",
+        "a control-plane restore drill was rehearsed separately so rebuilds are not theoretical",
+      ],
+      stack: ["Terraform", "Ansible", "Proxmox", "systemd"],
+      linkState: "private",
+      footerLink: [{ name: "Walkthrough on request", url: "mailto:nurariffbinzubaidi@gmail.com" }],
     },
   ],
   display: true,
 };
 
+// The strip a hiring manager reads first.
+const hiringHook = {
+  display: true,
+  kicker: "if you are hiring",
+  line: "Three things I can show you, not just claim.",
+  points: [
+    {
+      title: "A restore that has been run",
+      text: "Application database, control plane, and the secret-sealing key — each restored and counted back, not assumed.",
+    },
+    {
+      title: "Alerts that reach a person",
+      text: "Detection is the easy half. Routing, escalation and proving the rule actually fires is the half that gets skipped.",
+    },
+    {
+      title: "Code that matches the machines",
+      text: "Terraform plan says no changes; Ansible check mode says no changes. Drift is a bug, not a fact of life.",
+    },
+  ],
+};
 
 // Highlight strip
 //
@@ -254,7 +325,7 @@ const bigProjects = {
 const highlights = {
   display: true,
   stats: [
-    { value: "22", label: "applications", caption: "reconciled from one git repo" },
+    { value: "29", label: "applications", caption: "reconciled from one git repo" },
     { value: "19", label: "services", caption: "inventoried, with what is NOT covered" },
     { value: "3", label: "systems", caption: "behind one login" },
     { value: "12", label: "decisions", caption: "written down, with what was rejected" },
@@ -339,6 +410,7 @@ export {
   workExperiences,
   openSource,
   bigProjects,
+  hiringHook,
   highlights,
   activities,
   achievementSection,

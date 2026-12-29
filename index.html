@@ -1,13 +1,325 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#0b1a1c"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&display=swap" rel="stylesheet"/><title>Nur Ariff — DevOps &amp; Platform Engineer</title><meta name="description" content="DevOps engineer in Malaysia building a self-hosted Kubernetes platform: GitOps with Argo CD, centralised identity, sealed secrets, and a disaster recovery procedure that has actually been tested."/><meta name="author" content="Nur Ariff Zubaidi"/><meta property="og:type" content="website"/><meta property="og:title" content="Nur Ariff — DevOps &amp; Platform Engineer"/><meta property="og:description" content="A homelab platform run like production: 29 Argo CD applications, Keycloak SSO across three systems, secrets sealed in git, and a recovery path rehearsed until it passed."/><meta property="og:url" content="https://areppzubaidi.github.io/Professional-Website/"/><meta property="og:site_name" content="Nur Ariff"/><meta property="og:image" content="https://areppzubaidi.github.io/Professional-Website/og-image.png"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content="Nur Ariff - DevOps and Platform Engineer"/><meta property="og:locale" content="en_MY"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="Nur Ariff — DevOps &amp; Platform Engineer"/><meta name="twitter:description" content="Platform engineering by building one: GitOps, SSO, sealed secrets, tested disaster recovery."/><meta name="twitter:image" content="https://areppzubaidi.github.io/Professional-Website/og-image.png"/><link rel="canonical" href="https://areppzubaidi.github.io/Professional-Website/"/><link rel="apple-touch-icon" href="/Professional-Website/apple-touch-icon.png"/><link rel="manifest" href="/Professional-Website/manifest.json"/><link rel="icon" href="/Professional-Website/favicon.ico"/><script>!function(){try{"true"===window.localStorage.getItem("isDark")&&document.documentElement.classList.add("dark")}catch(t){}}()</script><script type="application/ld+json">{
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Nur Ariff Zubaidi",
-        "jobTitle": "DevOps Engineer",
-        "worksFor": { "@type": "Organization", "name": "ARRK Engineering" },
-        "url": "https://areppzubaidi.github.io/Professional-Website/",
-        "image": "https://areppzubaidi.github.io/Professional-Website/og-image.png",
-        "address": { "@type": "PostalAddress", "addressCountry": "MY" },
-        "knowsAbout": ["Kubernetes", "GitOps", "Argo CD", "Terraform", "Linux", "CI/CD"],
-        "sameAs": ["https://github.com/areppzubaidi",
-                   "https://www.linkedin.com/in/nur-ariff-zubaidi-045785103/"]
-      }</script><script defer="defer" src="/Professional-Website/static/js/main.5b5c1422.js"></script><link href="/Professional-Website/static/css/main.2a43c399.css" rel="stylesheet"></head><body><noscript>This portfolio needs JavaScript — it is a React application.</noscript><div id="root"></div></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nur Ariff Bin Zubaidi — DevOps &amp; Platform Engineer</title>
+<meta name="description" content="Nur Ariff Bin Zubaidi — DevOps &amp; Platform Engineer in Shah Alam, Malaysia. Kubernetes, GitOps, CI/CD, supply-chain signing, observability and disaster recovery.">
+<meta name="theme-color" content="#020617">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23020617'/><rect x='6' y='6' width='8' height='8' fill='%232dd4bf'/><rect x='18' y='6' width='8' height='8' fill='%2338bdf8'/><rect x='6' y='18' width='8' height='8' fill='%23a78bfa'/><rect x='18' y='18' width='8' height='8' fill='%2334d399'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Press+Start+2P&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#020617;--bg2:#0b2545;--panel:#0b1220;--line:#1e293b;--teal:#2dd4bf;--sky:#38bdf8;--violet:#a78bfa;
+--amber:#f59e0b;--green:#34d399;--text:#e2e8f0;--muted:#94a3b8;--body:#cbd5e1;--surface:rgba(11,18,32,.75);--surface2:#0f172a;
+--sky1:#020617;--sky2:#071a33;--sky3:#0b2545;--btn-shadow:#0f766e;--glow:rgba(45,212,191,.45);--nav-bg:rgba(2,6,23,.72);--rack:#0f1b33}
+[data-theme="light"]{--bg:#f8fafc;--bg2:#e0f2fe;--panel:#ffffff;--line:#dbe3ec;--teal:#0d9488;--sky:#0284c7;--violet:#7c3aed;
+--amber:#d97706;--green:#059669;--text:#0f172a;--muted:#475569;--body:#334155;--surface:rgba(255,255,255,.86);--surface2:#f1f5f9;
+--sky1:#dff3fb;--sky2:#eef9fc;--sky3:#f0fdfa;--btn-shadow:#115e59;--glow:rgba(13,148,136,.25);--nav-bg:rgba(248,250,252,.82);--rack:#cbd5e1}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--teal);color:var(--bg)}
+#sky{position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 60%,var(--sky3) 100%)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.pixel{font-family:'Press Start 2P',monospace;letter-spacing:1px}
+.mono{font-family:'JetBrains Mono',Consolas,monospace}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(10px);background:var(--nav-bg);border-bottom:1px solid rgba(45,212,191,.15)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--teal)}
+.logo-box{width:30px;height:30px;display:grid;grid-template-columns:repeat(5,1fr);gap:1px}
+.logo-box i{background:var(--teal);border-radius:1px}.logo-box i.o{background:transparent}
+.links{display:flex;gap:24px;font-size:14px;color:var(--muted)}
+.links a:hover{color:var(--teal)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border:2px solid var(--teal);color:var(--bg);background:var(--teal);
+font-family:'JetBrains Mono',monospace;font-weight:700;font-size:13px;box-shadow:4px 4px 0 rgba(45,212,191,.25);transition:.15s}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--btn-shadow)}
+.btn.ghost{background:transparent;color:var(--teal)}
+#theme{background:none;border:2px solid var(--line);color:var(--teal);font-family:'JetBrains Mono',monospace;font-size:12px;padding:6px 10px;cursor:pointer}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:96px 0 90px;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:center}
+.avatar{width:220px;height:220px;position:relative;flex:0 0 auto}
+.avatar .ringfx{position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--teal),var(--sky),var(--violet),var(--teal));
+animation:ring 8s linear infinite;box-shadow:0 0 40px var(--glow)}
+.avatar img{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);border-radius:50%;object-fit:cover;border:6px solid var(--bg);display:block;background:var(--bg2)}
+@keyframes ring{to{transform:rotate(360deg)}}
+.status{position:absolute;bottom:14px;right:6px;background:var(--bg);border:2px solid var(--green);color:var(--green);font-size:10px;padding:4px 8px;
+font-family:'JetBrains Mono',monospace;white-space:nowrap}
+.status::before{content:'';display:inline-block;width:7px;height:7px;background:var(--green);margin-right:6px;animation:blink 1.2s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hello{color:var(--teal);font-size:clamp(16px,1.8vw,22px);margin-bottom:14px}
+h1{font-size:clamp(26px,4.2vw,50px);line-height:1.15;margin-bottom:16px}
+h1 .hl{color:var(--teal)}
+.role{font-size:clamp(15px,1.6vw,20px);color:var(--sky);margin-bottom:18px}
+.lead{color:var(--body);max-width:60ch;margin-bottom:26px}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+section{padding:76px 0;border-top:1px solid rgba(45,212,191,.12)}
+.sec-h{display:flex;align-items:baseline;gap:14px;margin-bottom:28px}
+.sec-h .num{color:var(--teal);font-size:12px}
+.sec-h h2{font-size:clamp(20px,2.2vw,28px)}
+.sec-h p{color:var(--muted);font-size:14px}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--surface);border:1px solid var(--line);padding:20px;position:relative;transition:.18s}
+.card:hover{border-color:var(--teal);transform:translateY(-2px)}
+.card .k{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--teal);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+.card h3{font-size:16px;margin-bottom:8px}
+.card p{font-size:13.5px;color:var(--body)}
+.big{font-family:'JetBrains Mono',monospace;font-size:30px;font-weight:800;color:var(--teal);line-height:1.1}
+.big small{display:block;font-size:12px;color:var(--muted);font-weight:400;margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:'JetBrains Mono',monospace;font-size:12px;padding:5px 10px;border:1px solid var(--line);color:var(--body);background:var(--panel)}
+.chip.t{border-color:rgba(45,212,191,.4);color:var(--teal)}
+.skill-group{margin-bottom:18px}
+.skill-group h4{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin-bottom:9px}
+.job{border-left:2px solid var(--line);padding:0 0 22px 20px;position:relative}
+.job::before{content:'';position:absolute;left:-6px;top:6px;width:10px;height:10px;background:var(--teal);border-radius:2px}
+.job h3{font-size:15.5px}
+.job .meta{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--sky);margin:3px 0 8px}
+.job ul{list-style:none}
+.job li{font-size:13.4px;color:var(--body);padding-left:16px;position:relative;margin-bottom:4px}
+.job li::before{content:'▸';position:absolute;left:0;color:var(--teal)}
+.term{background:var(--panel);border:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:13px;padding:18px 20px}
+.term .tb{display:flex;gap:6px;margin-bottom:12px}
+.term .tb i{width:10px;height:10px;border-radius:50%;display:block}
+.term .g{color:var(--teal)}
+.term .c{color:var(--sky)}
+.term .d{color:var(--muted)}
+footer{border-top:1px solid rgba(45,212,191,.15);padding:34px 0;text-align:center;color:var(--muted);font-size:13px}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr;gap:26px}.avatar{width:150px;height:150px}.g2,.g3{grid-template-columns:1fr}.links{display:none}}
+</style>
+</head>
+<body>
+<div id="sky"></div>
+
+<nav>
+  <div class="wrap">
+    <a class="logo mono" href="#top">
+      <span class="logo-box" aria-hidden="true"><i></i><i class="o"></i><i></i><i class="o"></i><i></i><i class="o"></i><i></i><i></i><i></i><i class="o"></i><i></i><i class="o"></i><i></i><i class="o"></i><i></i><i></i><i></i><i class="o"></i><i></i><i class="o"></i><i></i><i class="o"></i><i></i><i></i><i></i></span>
+      ariff@homelab
+    </a>
+    <div class="links mono">
+      <a href="#about">whoami</a><a href="#work">impact</a><a href="#skills">stack</a>
+      <a href="#experience">experience</a><a href="#projects">projects</a><a href="#contact">contact</a>
+    </div>
+    <button id="theme" title="toggle theme">◐</button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="avatar">
+        <div class="ringfx"></div>
+        <img src="https://github.com/areppzubaidi.png" alt="Nur Ariff Bin Zubaidi"/>
+        <div class="status">open to roles</div>
+      </div>
+      <div>
+        <div class="hello mono">$ whoami →</div>
+        <h1>Nur Ariff Bin Zubaidi<br><span class="hl">DevOps &amp; Platform Engineer</span></h1>
+        <div class="role mono">Kubernetes · GitOps · CI/CD · Supply chain · Observability · Shah Alam, MY</div>
+        <p class="lead">I run two business-critical platforms at ARRK — 10 Java microservices on Amazon EKS and
+        150+ Windows servers — and a three-node Kubernetes homelab the same way production is run: git is the
+        source of truth, nothing is deployed by hand, and every claim has a measurement behind it.</p>
+        <div class="cta">
+          <a class="btn" href="resume.pdf">Resume (PDF)</a>
+          <a class="btn ghost" href="https://github.com/areppzubaidi">GitHub</a>
+          <a class="btn ghost" href="mailto:nurariffbinzubaidi@gmail.com">Email</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-h"><span class="num mono">01</span><h2>whoami</h2><p class="mono">— the short version</p></div>
+    <div class="grid g2">
+      <div class="term">
+        <div class="tb"><i style="background:#ef4444"></i><i style="background:#f59e0b"></i><i style="background:#22c55e"></i></div>
+        <div><span class="g">$</span> cat focus.txt</div>
+        <div class="c">gitops · kubernetes · supply chain · observability</div>
+        <div><span class="g">$</span> uptime</div>
+        <div>3 nodes · 30 argocd apps · 0 drift</div>
+        <div><span class="g">$</span> ls certs/</div>
+        <div>ITIL v4 · MBOT Graduate Technologist</div>
+        <div><span class="g">$</span> echo $LOCATION</div>
+        <div class="d">Shah Alam, Selangor, Malaysia</div>
+      </div>
+      <div>
+        <p style="color:var(--body);font-size:14.5px;margin-bottom:14px">
+        Nine years of infrastructure operations — HPE, NTT DATA, TCS, FPSO Ventures and Access World — then
+        DevOps engineering at ARRK: CI/CD pipelines, GitOps delivery on Kubernetes, and vulnerability
+        remediation tracked from Jira story to Production.</p>
+        <p style="color:var(--body);font-size:14.5px;margin-bottom:14px">
+        Outside work I build and operate a Proxmox + k3s platform the way production is run: Argo CD app-of-apps,
+        Keycloak single sign-on, sealed secrets in git, cosign-signed images pinned by digest, Kyverno policy,
+        Falco runtime detection and an etcd restore drill that actually passed.</p>
+        <div class="chips">
+          <span class="chip t">B.IT (Hons) Information Systems — UNITEN, 2011–2015</span>
+          <span class="chip">Malay (native)</span><span class="chip">English (professional)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-h"><span class="num mono">02</span><h2>impact</h2><p class="mono">— numbers, not adjectives</p></div>
+    <div class="grid g3">
+      <div class="card"><div class="k">gitops</div><div class="big">30<small>Argo CD applications, app-of-apps, all Synced / Healthy</small></div></div>
+      <div class="card"><div class="k">recovery</div><div class="big">~4 min<small>RTO proven by a restore drill · RPO 6 h (etcd, offsite + sha256)</small></div></div>
+      <div class="card"><div class="k">platforms</div><div class="big">10+150<small>Java microservices on Amazon EKS and Windows servers operated at ARRK</small></div></div>
+      <div class="card"><div class="k">delivery</div><div class="big">3–4<small>releases a month through GitHub Actions, GitOps and Argo CD</small></div></div>
+      <div class="card"><div class="k">identity</div><div class="big">4<small>platforms behind one Keycloak OIDC login with group-to-role mapping</small></div></div>
+      <div class="card"><div class="k">supply chain</div><div class="big">cosign<small>signed images pinned by digest; Kyverno verifies at admission</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-h"><span class="num mono">03</span><h2>stack</h2><p class="mono">— what I actually run</p></div>
+    <div class="skill-group"><h4>Platforms &amp; orchestration</h4><div class="chips">
+      <span class="chip t">Kubernetes (k3s)</span><span class="chip t">Docker</span><span class="chip t">Proxmox VE</span>
+      <span class="chip">Helm</span><span class="chip">Kustomize</span><span class="chip">Traefik</span><span class="chip">Linux</span>
+    </div></div>
+    <div class="skill-group"><h4>GitOps &amp; CI/CD</h4><div class="chips">
+      <span class="chip t">Argo CD</span><span class="chip t">GitHub Actions</span><span class="chip">Terraform</span>
+      <span class="chip">Ansible</span><span class="chip">CloudFormation</span><span class="chip">Nexus registry</span>
+    </div></div>
+    <div class="skill-group"><h4>Observability</h4><div class="chips">
+      <span class="chip t">Prometheus</span><span class="chip t">Grafana</span><span class="chip">Alertmanager</span>
+      <span class="chip">Loki</span><span class="chip">Tempo</span><span class="chip">kube-state-metrics</span>
+    </div></div>
+    <div class="skill-group"><h4>Security &amp; supply chain</h4><div class="chips">
+      <span class="chip t">Kyverno</span><span class="chip t">Falco</span><span class="chip">cosign</span>
+      <span class="chip">Sealed Secrets</span><span class="chip">Keycloak OIDC</span><span class="chip">Trivy</span>
+      <span class="chip">NetworkPolicies</span><span class="chip">RBAC</span>
+    </div></div>
+    <div class="skill-group"><h4>Cloud &amp; scripting</h4><div class="chips">
+      <span class="chip t">AWS (EC2, VPC, IAM, ECR, EKS)</span><span class="chip">Azure (Entra ID, AVD)</span>
+      <span class="chip">Bash</span><span class="chip">Python</span><span class="chip">PowerShell</span><span class="chip">PostgreSQL</span>
+    </div></div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-h"><span class="num mono">04</span><h2>experience</h2><p class="mono">— 2014 → today</p></div>
+    <div class="job">
+      <h3>DevOps Engineer — ARRK Asia</h3>
+      <div class="meta">Aug 2026 – Present · On-site · BMW DSA</div>
+      <ul>
+        <li>Operate two business-critical platforms for BMW: 10 Java microservices on Amazon EKS and 150+ Windows servers; on-call one week a month.</li>
+        <li>Deliver 3–4 releases a month to QA and Production with GitHub Actions, GitOps and Argo CD; update Helm/YAML and workflows, approve releases, roll back when needed.</li>
+        <li>Build container images into Amazon ECR; administer EKS with k9s and Headlamp; monitor with Grafana and CloudWatch.</li>
+        <li>Remediate CVEs end to end, fix vulnerable dependencies at source in shared Java libraries, maintain Gradle builds.</li>
+      </ul>
+    </div>
+    <div class="job">
+      <h3>L2 Engineer — Access World</h3>
+      <div class="meta">Aug 2023 – Jul 2026 · 3 yrs · Petaling Jaya</div>
+      <ul>
+        <li>Tickets escalated from Level 1 — advanced troubleshooting and resolution.</li>
+        <li>Migration projects: Active Directory to Azure, a global Intune deployment, legacy ITS to ServiceNow (planning, testing, deployment, hypercare).</li>
+        <li>UAT during ServiceNow version upgrades; defined and maintained SLA frameworks.</li>
+      </ul>
+    </div>
+    <div class="job">
+      <h3>IT Executive — FPSO Ventures</h3>
+      <div class="meta">Jul 2022 – Jul 2023 · 1 yr 1 mo · Kuala Lumpur</div>
+      <ul>
+        <li>IT support across six offshore vessels (KIKEH, BUNGA KERTAS, DULANG, MAMPU, FLNG1, PUTERI) — Aruba/Ubiquiti wireless, Sophos firewall, VSAT, PABX.</li>
+        <li>Migrated Domain Controllers from bare metal to VMware ESXi (P2V); DR servers and backups (Veeam, Acronis, tape); SSL certificate lifecycle; PRTG monitoring.</li>
+      </ul>
+    </div>
+    <div class="job">
+      <h3>System Engineer — Tata Consultancy Services</h3>
+      <div class="meta">Aug 2021 – Nov 2021 · 4 mos · Manulife Global, APAC</div>
+      <ul><li>Level 1.5–2 support across Hong Kong, Vietnam, Indonesia, Cambodia, Chengdu and Myanmar, resolving incidents within SLA.</li></ul>
+    </div>
+    <div class="job">
+      <h3>Field Engineer — NTT DATA Services</h3>
+      <div class="meta">Dec 2017 – Aug 2021 · 3 yrs 9 mos</div>
+      <ul><li>Enterprise end-user computing: Active Directory, SCCM and Intune endpoint management, ServiceNow ticket lifecycle, Citrix and CyberArk support.</li></ul>
+    </div>
+    <div class="job">
+      <h3>IT Analyst — Hewlett Packard Enterprise</h3>
+      <div class="meta">Sep 2016 – Aug 2017 · 1 yr · Cyberjaya</div>
+      <ul><li>Desktop and infrastructure support for a large enterprise estate; preventive maintenance and data-centre operations.</li></ul>
+    </div>
+    <div class="job">
+      <h3>IT Support Engineer — Forest Interactive</h3>
+      <div class="meta">Feb 2014 – May 2014 · 4 mos · Cyberjaya</div>
+      <ul><li>First-line IT support — desktops, applications and network connectivity.</li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-h"><span class="num mono">05</span><h2>projects</h2><p class="mono">— built and operated</p></div>
+    <div class="grid g2">
+      <div class="card">
+        <div class="k">homelab platform</div>
+        <h3>Miniature production environment</h3>
+        <p>Three-node k3s on Proxmox, run as GitOps: 30 Argo CD applications from 8 repositories under one
+        app-of-apps root. Keycloak OIDC for Argo CD, Grafana, Zammad and SonarQube. Sealed secrets in git,
+        cosign-signed digests, Kyverno admission policy, Falco on every node.</p>
+      </div>
+      <div class="card">
+        <div class="k">disaster recovery</div>
+        <h3>Restore drilled, not assumed</h3>
+        <p>etcd snapshot every 6 hours, copied offsite with sha256 verification. Restore rehearsed on a
+        throwaway cluster: <b>RTO ~4 min, RPO 6 h</b> — every deployment, secret and Application came back.</p>
+      </div>
+      <div class="card">
+        <div class="k">alerting pipeline</div>
+        <h3>Alertmanager → Kafka → Zammad</h3>
+        <p>Alerts buffer through a downstream outage instead of being lost, and become triaged tickets
+        automatically. SLO 99.5% over 28 days with burn-rate and backup-freshness rules.</p>
+      </div>
+      <div class="card">
+        <div class="k">job-assistant</div>
+        <h3>Full-stack app, real deployment discipline</h3>
+        <p>FastAPI + Next.js + Postgres 16. Committed image digests, Argo CD sync, staging before production,
+        and CI gates that refuse a red commit. <a href="https://github.com/areppzubaidi/job-assistant" style="color:var(--teal)">github.com/areppzubaidi/job-assistant</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-h"><span class="num mono">06</span><h2>let's talk</h2><p class="mono">— open to DevOps / Platform roles</p></div>
+    <div class="chips">
+      <a class="chip t" href="mailto:nurariffbinzubaidi@gmail.com">nurariffbinzubaidi@gmail.com</a>
+      <a class="chip" href="https://www.linkedin.com/in/nur-ariff-zubaidi-045785103/">LinkedIn</a>
+      <a class="chip" href="https://github.com/areppzubaidi">github.com/areppzubaidi</a>
+      <a class="chip" href="resume.pdf">Resume (PDF)</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap mono" style="font-size:12px">Built with YAML and evidence · <i>"A backup is not a backup until it restores."</i></div>
+</footer>
+
+<script>
+(function(){
+  var d=document.documentElement, t=null;
+  try{ t=localStorage.getItem('theme'); }catch(e){}
+  if(t) d.setAttribute('data-theme', t);
+  document.getElementById('theme').addEventListener('click', function(){
+    var cur=d.getAttribute('data-theme')==='light'?'dark':'light';
+    d.setAttribute('data-theme',cur);
+    try{ localStorage.setItem('theme',cur); }catch(e){}
+  });
+})();
+</script>
+</body>
+</html>

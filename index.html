@@ -109,6 +109,19 @@ footer{border-top:1px solid rgba(45,212,191,.15);padding:34px 0;text-align:cente
 .hl .v{font-family:'JetBrains Mono',monospace;font-size:21px;font-weight:800;color:var(--teal);line-height:1}
 .hl .l{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-top:4px}
 @media(max-width:640px){.jt{flex-direction:column}.hl{min-width:0}}
+
+/* ---- pixel "how I ship" strip ---- */
+#ship{padding:70px 0;border-top:1px solid rgba(45,212,191,.12)}
+.px-title{font-family:'Press Start 2P',monospace;font-size:clamp(11px,1.5vw,16px);color:var(--teal);letter-spacing:1px;margin-bottom:26px;text-shadow:0 0 18px var(--glow)}
+.shipflow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.px{font-family:'Press Start 2P',monospace;font-size:9.5px;letter-spacing:.5px;padding:14px 12px;border:2px solid var(--teal);
+background:var(--panel);color:var(--text);box-shadow:4px 4px 0 rgba(45,212,191,.22);animation:pxl 4.2s ease-in-out infinite}
+.px i{display:block;font-style:normal;font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);margin-top:7px;letter-spacing:0}
+@keyframes pxl{0%,100%{border-color:var(--teal);box-shadow:4px 4px 0 rgba(45,212,191,.22)}45%{border-color:var(--sky);box-shadow:4px 4px 0 rgba(56,189,248,.35)}}
+.px-arrow{color:var(--teal);font-family:'JetBrains Mono',monospace;font-size:16px}
+.ship-note{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);margin-top:18px}
+.ship-note b{color:var(--teal);font-weight:700}
+@media(max-width:640px){.px-arrow{display:none}.shipflow{gap:8px}}
 </style>
 </head>
 <body>
@@ -121,7 +134,7 @@ footer{border-top:1px solid rgba(45,212,191,.15);padding:34px 0;text-align:cente
       ariff@homelab
     </a>
     <div class="links mono">
-      <a href="#about">whoami</a><a href="#work">impact</a><a href="#skills">stack</a>
+      <a href="#about">whoami</a><a href="#work">impact</a><a href="#ship">ship</a><a href="#skills">stack</a>
       <a href="#experience">experience</a><a href="#projects">projects</a><a href="#contact">contact</a>
     </div>
     <button id="theme" title="toggle theme">◐</button>
@@ -197,6 +210,29 @@ footer{border-top:1px solid rgba(45,212,191,.15);padding:34px 0;text-align:cente
       <div class="card"><div class="k">identity</div><div class="big">4<small>platforms behind one Keycloak OIDC login with group-to-role mapping</small></div></div>
       <div class="card"><div class="k">supply chain</div><div class="big">cosign<small>signed images pinned by digest; Kyverno verifies at admission</small></div></div>
     </div>
+  </div>
+</section>
+
+
+<section id="ship">
+  <div class="wrap">
+    <div class="px-title">HOW I SHIP · GITOPS ALL THE WAY</div>
+    <div class="shipflow">
+      <div class="px" style="animation-delay:0.00s">COMMIT<i>git + PR review</i></div>
+      <span class="px-arrow">▶</span>
+      <div class="px" style="animation-delay:0.35s">BUILD<i>GitHub Actions</i></div>
+      <span class="px-arrow">▶</span>
+      <div class="px" style="animation-delay:0.70s">TEST<i>pytest · mypy · ruff</i></div>
+      <span class="px-arrow">▶</span>
+      <div class="px" style="animation-delay:1.05s">SCAN<i>Trivy · SonarQube</i></div>
+      <span class="px-arrow">▶</span>
+      <div class="px" style="animation-delay:1.40s">SIGN<i>cosign + Rekor</i></div>
+      <span class="px-arrow">▶</span>
+      <div class="px" style="animation-delay:1.75s">DEPLOY<i>Argo CD sync</i></div>
+      <span class="px-arrow">▶</span>
+      <div class="px" style="animation-delay:2.10s">OBSERVE<i>Prometheus · Loki</i></div>
+    </div>
+    <div class="ship-note">dev <b>→</b> staging <b>→</b> production · <b>no kubectl apply</b> for app changes · rollback = git revert</div>
   </div>
 </section>
 

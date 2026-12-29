@@ -143,14 +143,14 @@ const workExperiences = {
       company: "ARRK Engineering",
       companylogo: require("./assets/images/arrk.png"),
       date: "August 2026 – Present",
-      desc: "DevOps engineer on the BMW DSA project, responsible for two applications — CSSL and INIS — covering their deployment pipelines, release support and day-to-day operations.",
+      desc: "DevOps engineer on the BMW DSA project: 10 Java microservices on Amazon EKS and 150+ Windows servers, 3–4 releases a month through GitHub Actions, GitOps and Argo CD, plus end-to-end CVE remediation.",
     },
     {
       role: "L2 Engineer",
       company: "Access World",
       companylogo: require("./assets/images/aw.png"),
-      date: "August 2023 – August 2026",
-      desc: "Handling Level 2 support, network troubleshooting, and system administration tasks for internal teams and external clients.",
+      date: "August 2023 – July 2026",
+      desc: "Level 2 escalation support, plus migration projects — Active Directory to Azure, a global Intune rollout, and the legacy ITS to ServiceNow ticketing migration including UAT.",
     },
     {
       role: "IT Executive",
@@ -163,22 +163,22 @@ const workExperiences = {
       role: "System Engineer",
       company: "Tata Consultancy Services",
       companylogo: require("./assets/images/tcs.png"),
-      date: "March 2018 – July 2020",
-      desc: "Provided support for enterprise systems, deployed patches, and maintained server health for multiple clients.",
+      date: "August 2021 – November 2021",
+      desc: "Level 1.5–2 support for Manulife Global operations across the APAC region — Hong Kong, Vietnam, Indonesia, Cambodia, Chengdu and Myanmar — resolving incidents within SLA targets.",
     },
     {
       role: "Field Engineer",
       company: "NTT Data Services",
       companylogo: require("./assets/images/ntt.png"),
-      date: "November 2017 – February 2018",
-      desc: "Handled on-site troubleshooting, system setup, and client-side configurations for enterprise IT environments.",
+      date: "December 2017 – August 2021",
+      desc: "Enterprise end-user computing: Active Directory, SCCM and Intune endpoint management, ServiceNow ticket lifecycle, Citrix and CyberArk support.",
     },
     {
-      role: "IT Helpdesk",
+      role: "IT Analyst",
       company: "Hewlett Packard Enterprise",
       companylogo: require("./assets/images/hpe.png"),
-      date: "October 2015 – June 2016",
-      desc: "Resolved user tickets, performed basic troubleshooting, and maintained IT support logs.",
+      date: "September 2016 – August 2017",
+      desc: "Desktop and infrastructure support for a large enterprise estate, plus preventive maintenance and data-centre operations.",
     },
   ],
 };
@@ -193,15 +193,15 @@ const bigProjects = {
   projects: [
     {
       projectName: "Homelab platform — a miniature production environment",
-      hook: "Twenty-nine applications reconciled from one git repository, and a recovery path that has been rehearsed three times.",
+      hook: "Thirty applications reconciled from one git repository, and a recovery path that has been rehearsed and measured.",
       projectDesc:
         "A three-node K3s cluster on Proxmox, run as GitOps: nothing is deployed by hand, and hand edits " +
         "are reverted by Argo CD within a minute. Identity is centralised in Keycloak with group-to-role " +
-        "mapping across Argo CD, Grafana and Headlamp. Credentials are sealed as ciphertext in git, so a " +
-        "rebuild restores its own secrets. Kyverno refuses privileged containers at the API server.",
+        "mapping across Argo CD, Grafana, Zammad and SonarQube. Credentials are sealed as ciphertext in git, so a " +
+        "rebuild restores its own secrets. Kyverno enforces no-latest-tag and verifies image signatures at the API server.",
       evidence: [
-        "29 Argo CD applications, all Synced/Healthy, image tags pinned to commit SHAs",
-        "control-plane restored from a nightly SQLite snapshot into a throwaway cluster: 64/64 deployments, 67/67 secrets back",
+        "30 Argo CD applications, all Synced/Healthy; staging images signed with cosign and pinned by digest",
+        "control-plane restored from an etcd snapshot into a throwaway cluster: RTO ~4 min, RPO 6 h",
         "sealing key deleted and restored from an offline copy; the canary secret still decrypts",
       ],
       stack: ["K3s", "Argo CD", "Helm", "Kyverno", "Sealed Secrets", "Keycloak"],

@@ -52,6 +52,7 @@ font-family:'JetBrains Mono',monospace;white-space:nowrap}
 h1{font-size:clamp(26px,4.2vw,50px);line-height:1.15;margin-bottom:16px}
 h1 .hl{color:var(--teal)}
 .role{font-size:clamp(15px,1.6vw,20px);color:var(--sky);margin-bottom:18px}
+.pos{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--amber);margin-bottom:12px}
 .lead{color:var(--body);max-width:60ch;margin-bottom:26px}
 .cta{display:flex;flex-wrap:wrap;gap:14px}
 section{padding:76px 0;border-top:1px solid rgba(45,212,191,.12)}
@@ -164,6 +165,7 @@ background:var(--panel);color:var(--text);box-shadow:4px 4px 0 rgba(45,212,191,.
         <div class="hello mono">$ whoami →</div>
         <h1>Nur Ariff Bin Zubaidi<br><span class="hl">DevOps &amp; Platform Engineer</span></h1>
         <div class="role mono">Kubernetes · GitOps · CI/CD · Supply chain · Observability · Shah Alam, MY</div>
+        <div class="pos mono">9 years running production infrastructure — now shipping it as code.</div>
         <p class="lead">I run two business-critical platforms at ARRK — 10 Java microservices on Amazon EKS and
         150+ Windows servers — and a three-node Kubernetes homelab the same way production is run: git is the
         source of truth, nothing is deployed by hand, and every claim has a measurement behind it.</p>
@@ -286,8 +288,8 @@ background:var(--panel);color:var(--text);box-shadow:4px 4px 0 rgba(45,212,191,.
           </div>
           <div class="mtbox"><div class="v">3–4</div><div class="l">releases per month</div></div>
         </div>
-        <p class="headline">Deliver 3–4 releases a month to BMW's Production via GitHub Actions and Argo CD across 10 EKS microservices</p>
-        <ul><li>Operate 10 Java microservices on Amazon EKS and 150+ Windows servers for BMW; on-call one week a month.</li><li>Gate every merge with CodeQL, SonarQube and Wiz in CI; deploy via Helm, Argo CD and post-deployment health checks.</li><li>Remediate CVEs end to end, fixing shared Java libraries at source and bumping versions across dependent services.</li><li>Monitor with Grafana and CloudWatch; handle 20+ ServiceNow tickets and 20+ Jira stories per month.</li></ul>
+        <p class="headline">Deliver 3–4 releases a month to BMW Production via GitHub Actions and Argo CD, across 10 EKS microservices</p>
+        <ul><li>Operate 10 Java microservices on Amazon EKS and 150+ Windows servers for BMW; on-call one week a month.</li><li>Gate every merge with CodeQL, SonarQube and Wiz in CI; deploy via Helm, Argo CD and post-deployment health checks.</li><li>Cut the CVE backlog across 10 services: patch shared Java libraries at source, bump each dependent service, roll the fix through CI to Production.</li><li>Automate patching and health checks for 150+ Windows servers with PowerShell; monitor with Grafana and CloudWatch; ship 20+ Jira stories a month.</li></ul>
         <div class="chips small"><span class='chip'>Amazon EKS</span><span class='chip'>Argo CD</span><span class='chip'>GitHub Actions</span><span class='chip'>Helm</span><span class='chip'>Grafana</span><span class='chip'>PowerShell</span></div>
       </div>
       <div class="jobcard">
@@ -298,8 +300,8 @@ background:var(--panel);color:var(--text);box-shadow:4px 4px 0 rgba(45,212,191,.
           </div>
           
         </div>
-        <p class="headline">Delivered ServiceNow migration, AD-to-Azure and global Intune projects over 3 years as L2 engineer</p>
-        <ul><li>Resolved Level 1 escalations through advanced troubleshooting; kept hardware and software asset records accurate.</li><li>Supported the legacy ITS to ServiceNow migration across planning, testing, deployment and hypercare.</li><li>Collaborated on the Active Directory to Azure transition and the global Intune deployment.</li><li>Ran UAT on ServiceNow upgrades; defined SLA frameworks and aligned catalogue customisation with PMO and compliance.</li></ul>
+        <p class="headline">Moved users and devices from on-premises Active Directory to Entra ID and rolled Intune out globally</p>
+        <ul><li>Moved users and devices from on-premises Active Directory to Entra ID and rolled Intune out globally.</li><li>Supported the legacy ITS to ServiceNow migration across planning, testing, deployment and post-implementation hypercare; ran UAT on version upgrades.</li><li>Defined and maintained SLA frameworks and kept hardware and software asset records accurate for the APAC estate.</li></ul>
         <div class="chips small"><span class='chip'>ServiceNow</span><span class='chip'>Azure AD</span><span class='chip'>Intune</span><span class='chip'>Active Directory</span></div>
       </div>
       <div class="jobcard">
@@ -317,50 +319,14 @@ background:var(--panel);color:var(--text);box-shadow:4px 4px 0 rgba(45,212,191,.
       <div class="jobcard">
         <div class="jt">
           <div>
-            <h3>System Engineer <span class="co">— Tata Consultancy Services</span></h3>
-            <div class="meta">Aug 2021 – Nov 2021 · 4 mos · Kuala Lumpur · Manulife Global APAC</div>
+            <h3>Earlier roles <span class="co">— NTT DATA · HPE · TCS · Forest Interactive</span></h3>
+            <div class="meta">2014 – 2021 · 7 yrs · Kuala Lumpur · Cyberjaya</div>
           </div>
           
         </div>
-        <p class="headline">Delivered Level 1.5–2 support to Manulife across 6 APAC locations within SLA targets</p>
-        <ul><li>Supported Manulife Global operations in Hong Kong, Vietnam, Indonesia, Cambodia, Chengdu and Myanmar.</li><li>Resolved incidents across hardware, software and network environments within SLA targets.</li></ul>
-        <div class="chips small"><span class='chip'>L1.5–2 support</span><span class='chip'>Incident management</span><span class='chip'>Hardware</span><span class='chip'>Networking</span></div>
-      </div>
-      <div class="jobcard">
-        <div class="jt">
-          <div>
-            <h3>Field Engineer <span class="co">— NTT DATA Services</span></h3>
-            <div class="meta">Dec 2017 – Aug 2021 · 3 yrs 9 mos · Enterprise end-user computing</div>
-          </div>
-          
-        </div>
-        <p class="headline">Delivered L2 enterprise end-user support for 3 yrs 9 mos using SCCM, Intune, AD and ServiceNow</p>
-        <ul><li>Managed endpoints with SCCM and Intune; administered Active Directory, Group Policy and Azure AD.</li><li>Owned the ticket lifecycle in ServiceNow and handled incidents and service requests in BMC Remedy.</li><li>Worked daily with Citrix Director, Bomgar, Symantec Endpoint Manager, CyberArk and Aternity.</li><li>Supported Oracle application setup, VoIP telephony and network printing within SLA targets.</li></ul>
-        <div class="chips small"><span class='chip'>SCCM</span><span class='chip'>Intune</span><span class='chip'>Active Directory</span><span class='chip'>ServiceNow</span><span class='chip'>BMC Remedy</span><span class='chip'>CyberArk</span></div>
-      </div>
-      <div class="jobcard">
-        <div class="jt">
-          <div>
-            <h3>IT Analyst <span class="co">— Hewlett Packard Enterprise</span></h3>
-            <div class="meta">Sep 2016 – Aug 2017 · 1 yr · Cyberjaya</div>
-          </div>
-          
-        </div>
-        <p class="headline">Covered desktop, server and data-centre operations for a large enterprise estate over 1 year</p>
-        <ul><li>Troubleshot hardware, software, application and network issues across a large enterprise estate.</li><li>Performed preventive maintenance across endpoints and servers.</li><li>Executed data-centre operations: racking, cabling, standby hardware, diagnostics and disk replacement.</li></ul>
-        <div class="chips small"><span class='chip'>Desktop support</span><span class='chip'>Data centre</span><span class='chip'>Hardware diagnostics</span><span class='chip'>Networking</span></div>
-      </div>
-      <div class="jobcard">
-        <div class="jt">
-          <div>
-            <h3>IT Support Engineer <span class="co">— Forest Interactive</span></h3>
-            <div class="meta">Feb 2014 – May 2014 · 4 mos · Cyberjaya</div>
-          </div>
-          
-        </div>
-        <p class="headline">Delivered first-line IT support for internal users across desktops, applications and networks in 4 months</p>
-        <ul><li>Resolved desktop, application and network connectivity issues for internal users.</li><li>Served as first point of contact for internal IT requests during a 4-month engagement.</li></ul>
-        <div class="chips small"><span class='chip'>Desktop support</span><span class='chip'>Applications</span><span class='chip'>Networking</span></div>
+        <p class="headline">Enterprise end-user computing, data-centre operations and L1–L2 support — the operations foundation DevOps runs on</p>
+        <ul><li>NTT DATA Services (2017–2021) — Field Engineer: SCCM and Intune endpoint management, Active Directory and Group Policy, ServiceNow ticket lifecycle, Citrix and CyberArk support.</li><li>Tata Consultancy Services (2021) — System Engineer: Level 1.5–2 support for Manulife Global across Hong Kong, Vietnam, Indonesia, Cambodia, Chengdu and Myanmar.</li><li>Hewlett Packard Enterprise (2016–2017) and Forest Interactive (2014): data-centre operations, hardware troubleshooting and first-line support.</li></ul>
+        <div class="chips small"><span class='chip'>SCCM</span><span class='chip'>Intune</span><span class='chip'>Active Directory</span><span class='chip'>Citrix</span><span class='chip'>CyberArk</span><span class='chip'>ServiceNow</span></div>
       </div>
     </div>
   </div>
@@ -371,12 +337,44 @@ background:var(--panel);color:var(--text);box-shadow:4px 4px 0 rgba(45,212,191,.
     <div class="sec-h"><span class="num mono">05</span><h2>projects</h2><p class="mono">— built and operated</p></div>
     <div class="grid g2">
       <div class="card proj">
+        <div class="k">disaster recovery</div>
+        <h3>Disaster recovery with rehearsed restores</h3>
+        <p class="hook">I rebuilt the whole cluster on a throwaway VM in about 4 minutes — 30 applications back.</p>
+        <p>etcd snapshots run every 6 hours and are copied to a second machine with sha256 verification. I don't count a backup until I've restored it. I also deleted the sealed-secrets key and restored it from the offline copy.</p>
+        <ul class="ev"><li>Restore drill: 27 namespaces, 30 apps, 66 deployments in ~4 min</li><li>etcd snapshot every 6 h, 7-day retention, RPO 6 h</li><li>Nightly PostgreSQL dumps for 2 apps, compared row by row</li></ul>
+        <div class="chips small"><span class='chip'>etcd</span><span class='chip'>k3s</span><span class='chip'>PostgreSQL</span><span class='chip'>sealed-secrets</span><span class='chip'>sha256sum</span></div>
+      </div>
+      <div class="card proj">
         <div class="k">gitops platform</div>
         <h3>Homelab GitOps platform on k3s</h3>
         <p class="hook">30 Argo CD apps from 8 repos hang off one app-of-apps root, and all of them are Synced and Healthy.</p>
-        <p>A three-node k3s v1.36.4 cluster on Proxmox VE with Traefik ingress and a Nexus registry using commit-SHA tags. Automated sync, self-heal and prune are on. The hard part was keeping policy tight (Kyverno, Falco, default-deny) without breaking sync.</p>
-        <ul class="ev"><li>30 Argo CD apps, 8 repos, one app-of-apps root</li><li>14 credentials sealed into git with kubeseal; key held off-host</li><li>Kyverno 3.9.2 no-latest-tag and signature checks (Audit), cosign v2 + Rekor</li></ul>
+        <p>A three-node k3s cluster on Proxmox VE with Traefik ingress and a Nexus registry using commit-SHA tags. Automated sync, self-heal and prune are on. Terraform describes the VM estate (plan reports no drift) and Ansible converges host configuration. The hard part was keeping policy tight — Kyverno, Falco, default-deny — without breaking sync.</p>
+        <ul class="ev"><li>30 Argo CD apps, 8 repos, one app-of-apps root</li><li>14 credentials sealed into git with kubeseal; key held off-host</li><li>Kyverno no-latest-tag (Enforce) + image signature checks in Audit, cosign v2 + Rekor</li></ul>
         <div class="chips small"><span class='chip'>k3s</span><span class='chip'>Proxmox VE</span><span class='chip'>Argo CD</span><span class='chip'>Traefik</span><span class='chip'>Kyverno</span><span class='chip'>Falco</span></div>
+      </div>
+      <div class="card proj">
+        <div class="k">job-assistant</div>
+        <h3>job-assistant: CI/CD to staging and production</h3>
+        <p class="hook">Every commit runs 302 tests and type/lint gates before GitHub Actions → Nexus → Argo CD promotes it staging → prod</p>
+        <p>A private FastAPI, Next.js and Postgres 16 app. GitHub Actions builds the images, pushes them to Nexus, and Argo CD deploys to staging, then production with post-deploy smoke checks. Single-user mode removes the login behind a flag — and refuses to guess the owner.</p>
+        <ul class="ev"><li>302 tests plus mypy, ruff and tsc gates before build</li><li>Alembic migration 0010, 22 tables</li><li>Post-deploy smoke checks: health, readiness, CSRF rejection</li></ul>
+        <div class="chips small"><span class='chip'>FastAPI</span><span class='chip'>Next.js</span><span class='chip'>Postgres 16</span><span class='chip'>GitHub Actions</span><span class='chip'>Nexus</span><span class='chip'>Argo CD</span></div>
+      </div>
+      <div class="card proj">
+        <div class="k">observability</div>
+        <h3>Observability stack and 106-page runbooks</h3>
+        <p class="hook">Monitoring for 21 namespaces with SLO burn-rate alerts, sent in Malay and English</p>
+        <p>kube-prometheus-stack with Loki for 21 namespaces and Tempo traces for one service. Alerts are translated to Malay, with one message per group and a 600 s cooldown. The runbooks live in a 106-page Confluence space, each with a 60-second check.</p>
+        <ul class="ev"><li>164-name alert dictionary in Malay, 600 s cooldown</li><li>Loki logs for 21 namespaces; Tempo traces for 1 service</li><li>Every alert links to a runbook with a 60-second verification check</li></ul>
+        <div class="chips small"><span class='chip'>Prometheus</span><span class='chip'>Grafana</span><span class='chip'>Loki</span><span class='chip'>Tempo</span><span class='chip'>Alertmanager</span><span class='chip'>Confluence</span></div>
+      </div>
+      <div class="card proj">
+        <div class="k">alerting pipeline</div>
+        <h3>Alertmanager to Kafka to Zammad tickets</h3>
+        <p class="hook">Alerts queue in Kafka during a downstream outage, so they arrive late instead of being lost.</p>
+        <p>Alertmanager sends a webhook to Kafka, and a consumer opens Zammad tickets. Duplicate-fingerprint ticket churn and a Falco false positive from the host file-integrity agent were found and fixed. A maintenance script creates a silence before each deploy.</p>
+        <ul class="ev"><li>SLO 99.5% over 28 days with fast and slow burn-rate rules</li><li>Rules for backup freshness and tunnel/CORS drift</li><li>2 defects found and fixed: duplicate tickets, 1 Falco false positive</li></ul>
+        <div class="chips small"><span class='chip'>Alertmanager</span><span class='chip'>Kafka</span><span class='chip'>Zammad</span><span class='chip'>Prometheus</span><span class='chip'>Falco</span></div>
       </div>
       <div class="card proj">
         <div class="k">sso</div>
@@ -385,38 +383,6 @@ background:var(--panel);color:var(--text);box-shadow:4px 4px 0 rgba(45,212,191,.
         <p>Keycloak 26 runs on its own Postgres and acts as the OIDC provider for four tools. Group membership maps to a role in each one. The hard part was making each client interpret the group claims consistently.</p>
         <ul class="ev"><li>4 services on one OIDC provider</li><li>Keycloak 26 with a dedicated Postgres</li><li>Group-to-role mapping, no per-app local admin</li></ul>
         <div class="chips small"><span class='chip'>Keycloak 26</span><span class='chip'>OIDC</span><span class='chip'>PostgreSQL</span><span class='chip'>Argo CD</span><span class='chip'>Grafana</span><span class='chip'>Zammad</span></div>
-      </div>
-      <div class="card proj">
-        <div class="k">disaster recovery</div>
-        <h3>Disaster recovery with rehearsed restores</h3>
-        <p class="hook">I rebuilt the cluster on a throwaway VM in about 4 minutes, with 30 applications back.</p>
-        <p>etcd snapshots run every 6 hours and are copied to a second machine with sha256 verification. I don't count a backup until I've restored it. I also deleted the sealed-secrets key and restored it from the offline copy.</p>
-        <ul class="ev"><li>Restore drill: 27 namespaces, 30 apps, 66 deployments in ~4 min</li><li>etcd snapshot every 6 h, 7-day retention, RPO 6 h</li><li>Nightly PostgreSQL dumps for 2 apps, compared row by row</li></ul>
-        <div class="chips small"><span class='chip'>etcd</span><span class='chip'>k3s</span><span class='chip'>PostgreSQL</span><span class='chip'>sealed-secrets</span><span class='chip'>sha256sum</span></div>
-      </div>
-      <div class="card proj">
-        <div class="k">alerting pipeline</div>
-        <h3>Alertmanager to Kafka to Zammad tickets</h3>
-        <p class="hook">Alerts queue in Kafka during a downstream outage, so they arrive late instead of being lost.</p>
-        <p>Alertmanager sends a webhook to Kafka, and a consumer opens Zammad tickets. Duplicate-fingerprint ticket churn and a Falco false positive from the host file-integrity agent were found and triaged. A maintenance script creates a silence before each deploy.</p>
-        <ul class="ev"><li>SLO 99.5% over 28 days with fast and slow burn-rate rules</li><li>Rules for backup freshness and tunnel/CORS drift</li><li>2 defects found and triaged: duplicate tickets, 1 Falco false positive</li></ul>
-        <div class="chips small"><span class='chip'>Alertmanager</span><span class='chip'>Kafka</span><span class='chip'>Zammad</span><span class='chip'>Prometheus</span><span class='chip'>Falco</span></div>
-      </div>
-      <div class="card proj">
-        <div class="k">job-assistant</div>
-        <h3>job-assistant: CI/CD to staging and production</h3>
-        <p class="hook">A single-user mode drops the login, and it returns 500 instead of guessing who the owner is.</p>
-        <p>A private FastAPI, Next.js and Postgres 16 app. GitHub Actions builds the images, pushes them to Nexus, and Argo CD deploys to staging, then production. The hard part was single-user mode: 0 or 2+ accounts returns 500.</p>
-        <ul class="ev"><li>302 tests plus mypy, ruff and tsc gates before build</li><li>Alembic migration 0010, 22 tables</li><li>Post-deploy smoke checks: health, readiness, CSRF rejection</li></ul>
-        <div class="chips small"><span class='chip'>FastAPI</span><span class='chip'>Next.js</span><span class='chip'>Postgres 16</span><span class='chip'>GitHub Actions</span><span class='chip'>Nexus</span><span class='chip'>Argo CD</span></div>
-      </div>
-      <div class="card proj">
-        <div class="k">observability</div>
-        <h3>Observability stack and 106-page runbooks</h3>
-        <p class="hook">12 documented verification traps, where a check that matches nothing reads as a pass.</p>
-        <p>kube-prometheus-stack with Loki for 21 namespaces and Tempo traces for one service. Alerts are translated to Malay, with one message per group and a 600 s cooldown. The runbooks live in a 106-page Confluence space, each with a 60-second check.</p>
-        <ul class="ev"><li>164-name alert dictionary in Malay, 600 s cooldown</li><li>Loki logs for 21 namespaces; Tempo traces for 1 service</li><li>Interview kit: 104 questions; independent review 74/100 "solid mid"</li></ul>
-        <div class="chips small"><span class='chip'>Prometheus</span><span class='chip'>Grafana</span><span class='chip'>Loki</span><span class='chip'>Tempo</span><span class='chip'>Alertmanager</span><span class='chip'>Confluence</span></div>
       </div>
     </div>
   </div>

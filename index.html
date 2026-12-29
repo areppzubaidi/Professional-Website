@@ -74,6 +74,11 @@ section{padding:76px 0;border-top:1px solid rgba(45,212,191,.12)}
 .chip.t{border-color:rgba(45,212,191,.4);color:var(--teal)}
 .skill-group{margin-bottom:18px}
 .skill-group h4{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin-bottom:9px}
+.proj p.hook{color:var(--teal);font-size:13.8px;margin-bottom:8px}
+.proj ul.ev{list-style:none;margin:10px 0 12px}
+.proj ul.ev li{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--body);padding-left:14px;position:relative;margin-bottom:3px}
+.proj ul.ev li::before{content:'▹';position:absolute;left:0;color:var(--teal)}
+.chips.small .chip{font-size:10.5px;padding:3px 7px}
 .job{border-left:2px solid var(--line);padding:0 0 22px 20px;position:relative}
 .job::before{content:'';position:absolute;left:-6px;top:6px;width:10px;height:10px;background:var(--teal);border-radius:2px}
 .job h3{font-size:15.5px}
@@ -264,30 +269,53 @@ footer{border-top:1px solid rgba(45,212,191,.15);padding:34px 0;text-align:cente
   <div class="wrap">
     <div class="sec-h"><span class="num mono">05</span><h2>projects</h2><p class="mono">— built and operated</p></div>
     <div class="grid g2">
-      <div class="card">
-        <div class="k">homelab platform</div>
-        <h3>Miniature production environment</h3>
-        <p>Three-node k3s on Proxmox, run as GitOps: 30 Argo CD applications from 8 repositories under one
-        app-of-apps root. Keycloak OIDC for Argo CD, Grafana, Zammad and SonarQube. Sealed secrets in git,
-        cosign-signed digests, Kyverno admission policy, Falco on every node.</p>
+      <div class="card proj">
+        <div class="k">gitops platform</div>
+        <h3>Homelab GitOps platform on k3s</h3>
+        <p class="hook">30 Argo CD apps from 8 repos hang off one app-of-apps root, and all of them are Synced and Healthy.</p>
+        <p>A three-node k3s v1.36.4 cluster on Proxmox VE with Traefik ingress and a Nexus registry using commit-SHA tags. Automated sync, self-heal and prune are on. The hard part was keeping policy tight (Kyverno, Falco, default-deny) without breaking sync.</p>
+        <ul class="ev"><li>30 Argo CD apps, 8 repos, one app-of-apps root</li><li>14 credentials sealed into git with kubeseal; key held off-host</li><li>Kyverno 3.9.2 no-latest-tag and signature checks (Audit), cosign v2 + Rekor</li></ul>
+        <div class="chips small"><span class='chip'>k3s</span><span class='chip'>Proxmox VE</span><span class='chip'>Argo CD</span><span class='chip'>Traefik</span><span class='chip'>Kyverno</span><span class='chip'>Falco</span></div>
       </div>
-      <div class="card">
+      <div class="card proj">
+        <div class="k">sso</div>
+        <h3>Keycloak OIDC SSO across four tools</h3>
+        <p class="hook">One Keycloak 26 login with group-to-role mapping covers Argo CD, Grafana, Zammad and SonarQube.</p>
+        <p>Keycloak 26 runs on its own Postgres and acts as the OIDC provider for four tools. Group membership maps to a role in each one. The hard part was making each client interpret the group claims consistently.</p>
+        <ul class="ev"><li>4 services on one OIDC provider</li><li>Keycloak 26 with a dedicated Postgres</li><li>Group-to-role mapping, no per-app local admin</li></ul>
+        <div class="chips small"><span class='chip'>Keycloak 26</span><span class='chip'>OIDC</span><span class='chip'>PostgreSQL</span><span class='chip'>Argo CD</span><span class='chip'>Grafana</span><span class='chip'>Zammad</span></div>
+      </div>
+      <div class="card proj">
         <div class="k">disaster recovery</div>
-        <h3>Restore drilled, not assumed</h3>
-        <p>etcd snapshot every 6 hours, copied offsite with sha256 verification. Restore rehearsed on a
-        throwaway cluster: <b>RTO ~4 min, RPO 6 h</b> — every deployment, secret and Application came back.</p>
+        <h3>Disaster recovery with rehearsed restores</h3>
+        <p class="hook">I rebuilt the cluster on a throwaway VM in about 4 minutes, with 30 applications back.</p>
+        <p>etcd snapshots run every 6 hours and are copied to a second machine with sha256 verification. I don't count a backup until I've restored it. I also deleted the sealed-secrets key and restored it from the offline copy.</p>
+        <ul class="ev"><li>Restore drill: 27 namespaces, 30 apps, 66 deployments in ~4 min</li><li>etcd snapshot every 6 h, 7-day retention, RPO 6 h</li><li>Nightly PostgreSQL dumps for 2 apps, compared row by row</li></ul>
+        <div class="chips small"><span class='chip'>etcd</span><span class='chip'>k3s</span><span class='chip'>PostgreSQL</span><span class='chip'>sealed-secrets</span><span class='chip'>sha256sum</span></div>
       </div>
-      <div class="card">
+      <div class="card proj">
         <div class="k">alerting pipeline</div>
-        <h3>Alertmanager → Kafka → Zammad</h3>
-        <p>Alerts buffer through a downstream outage instead of being lost, and become triaged tickets
-        automatically. SLO 99.5% over 28 days with burn-rate and backup-freshness rules.</p>
+        <h3>Alertmanager to Kafka to Zammad tickets</h3>
+        <p class="hook">Alerts queue in Kafka during a downstream outage, so they arrive late instead of being lost.</p>
+        <p>Alertmanager sends a webhook to Kafka, and a consumer opens Zammad tickets. Duplicate-fingerprint ticket churn and a Falco false positive from the host file-integrity agent were found and triaged. A maintenance script creates a silence before each deploy.</p>
+        <ul class="ev"><li>SLO 99.5% over 28 days with fast and slow burn-rate rules</li><li>Rules for backup freshness and tunnel/CORS drift</li><li>2 defects found and triaged: duplicate tickets, 1 Falco false positive</li></ul>
+        <div class="chips small"><span class='chip'>Alertmanager</span><span class='chip'>Kafka</span><span class='chip'>Zammad</span><span class='chip'>Prometheus</span><span class='chip'>Falco</span></div>
       </div>
-      <div class="card">
+      <div class="card proj">
         <div class="k">job-assistant</div>
-        <h3>Full-stack app, real deployment discipline</h3>
-        <p>FastAPI + Next.js + Postgres 16. Committed image digests, Argo CD sync, staging before production,
-        and CI gates that refuse a red commit. <a href="https://github.com/areppzubaidi/job-assistant" style="color:var(--teal)">github.com/areppzubaidi/job-assistant</a></p>
+        <h3>job-assistant: CI/CD to staging and production</h3>
+        <p class="hook">A single-user mode drops the login, and it returns 500 instead of guessing who the owner is.</p>
+        <p>A private FastAPI, Next.js and Postgres 16 app. GitHub Actions builds the images, pushes them to Nexus, and Argo CD deploys to staging, then production. The hard part was single-user mode: 0 or 2+ accounts returns 500.</p>
+        <ul class="ev"><li>302 tests plus mypy, ruff and tsc gates before build</li><li>Alembic migration 0010, 22 tables</li><li>Post-deploy smoke checks: health, readiness, CSRF rejection</li></ul>
+        <div class="chips small"><span class='chip'>FastAPI</span><span class='chip'>Next.js</span><span class='chip'>Postgres 16</span><span class='chip'>GitHub Actions</span><span class='chip'>Nexus</span><span class='chip'>Argo CD</span></div>
+      </div>
+      <div class="card proj">
+        <div class="k">observability</div>
+        <h3>Observability stack and 106-page runbooks</h3>
+        <p class="hook">12 documented verification traps, where a check that matches nothing reads as a pass.</p>
+        <p>kube-prometheus-stack with Loki for 21 namespaces and Tempo traces for one service. Alerts are translated to Malay, with one message per group and a 600 s cooldown. The runbooks live in a 106-page Confluence space, each with a 60-second check.</p>
+        <ul class="ev"><li>164-name alert dictionary in Malay, 600 s cooldown</li><li>Loki logs for 21 namespaces; Tempo traces for 1 service</li><li>Interview kit: 104 questions; independent review 74/100 "solid mid"</li></ul>
+        <div class="chips small"><span class='chip'>Prometheus</span><span class='chip'>Grafana</span><span class='chip'>Loki</span><span class='chip'>Tempo</span><span class='chip'>Alertmanager</span><span class='chip'>Confluence</span></div>
       </div>
     </div>
   </div>

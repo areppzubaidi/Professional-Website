@@ -226,6 +226,7 @@ background:var(--panel);color:var(--text);box-shadow:4px 4px 0 rgba(45,212,191,.
 .flowsvg .chipset rect,.flowsvg .pods rect,.flowsvg .badges rect{fill:rgba(15,23,42,.9);stroke:#243244}
 .flowsvg .chipset text,.flowsvg .pods text,.flowsvg .badges text{fill:var(--body);font-size:12px;font-family:'JetBrains Mono',monospace}
 .flowsvg .pods text{font-weight:700}
+.flowsvg .chipset .sub{fill:var(--muted);font-size:9.5px}
 .flowsvg .badges .ok{stroke:rgba(52,211,153,.55);fill:rgba(6,78,59,.35)}
 .flowsvg .badges .ok + text{fill:#6ee7b7}
 .flowcap{display:flex;align-items:center;gap:14px;margin-top:16px;min-height:52px}
@@ -386,7 +387,7 @@ kustomize k9s terraform ansible jenkins promtail</pre>
   <div class="flowhead">
     <span class="fh1">how a change ships</span>
     <span class="fh2 mono">— from git push to synced pods, step by step</span>
-  </div><svg class="flowsvg" viewBox="0 0 1000 640" role="img" aria-label="How a change ships in this homelab: git push, CI, signed image, Argo CD sync, self-heal and alerting">
+  </div><svg class="flowsvg" viewBox="0 0 1000 664" role="img" aria-label="How a change ships in this homelab: git push, CI, signed image, Argo CD sync, self-heal and alerting">
   <defs>
     <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#2dd4bf"/>
@@ -403,7 +404,7 @@ kustomize k9s terraform ansible jenkins promtail</pre>
 
   <g class="bx" id="b1"><rect x="30" y="20" width="217" height="64" rx="10"/><text class="t" x="48" y="46" font-size="15">Developer</text><text class="s" x="48" y="70" font-size="11">git + pull request</text></g>
   <g class="bx" id="b2"><rect x="420" y="20" width="250" height="64" rx="10"/><text class="t" x="438" y="46" font-size="15">App repo</text><text class="s" x="438" y="70" font-size="11">8 repos · app-of-apps root</text></g>
-  <g class="bx" id="b3"><rect x="30" y="140" width="940" height="72" rx="10"/><g class="chipset"><rect x="556" y="158" width="112" height="36" rx="8"/><text x="612" y="181" text-anchor="middle" font-size="12">Build</text><rect x="684" y="158" width="112" height="36" rx="8"/><text x="740" y="181" text-anchor="middle" font-size="12">Test</text><rect x="812" y="158" width="112" height="36" rx="8"/><text x="868" y="181" text-anchor="middle" font-size="12">Scan</text></g><text class="t" x="48" y="166" font-size="15">CI pipeline</text><text class="s" x="48" y="198" font-size="11">no build on your laptop</text></g>
+  <g class="bx" id="b3"><rect x="30" y="140" width="940" height="72" rx="10"/><g class="chipset"><rect x="524" y="152" width="134" height="50" rx="8"/><text x="591" y="172" text-anchor="middle" font-size="12">Build</text><text class="sub" x="591" y="190" text-anchor="middle" font-size="9.5">GitHub Actions</text><rect x="668" y="152" width="134" height="50" rx="8"/><text x="735" y="172" text-anchor="middle" font-size="12">Test</text><text class="sub" x="735" y="190" text-anchor="middle" font-size="9.5">pytest · mypy · ruff</text><rect x="812" y="152" width="140" height="50" rx="8"/><text x="882" y="172" text-anchor="middle" font-size="12">Scan</text><text class="sub" x="882" y="190" text-anchor="middle" font-size="9.5">Trivy · SonarQube</text></g><text class="t" x="48" y="166" font-size="15">CI pipeline</text><text class="s" x="48" y="198" font-size="11">no build on your laptop</text></g>
   <g class="bx" id="b4"><rect x="50" y="260" width="270" height="78" rx="10"/><text class="t" x="68" y="286" font-size="15">Image registry · Nexus</text><text class="s" x="68" y="324" font-size="11">:32000 · app:v2 · cosign signed</text></g>
   <g class="bx" id="b5"><rect x="560" y="260" width="300" height="78" rx="10"/><text class="t" x="578" y="286" font-size="15">Config repo</text><text class="s" x="578" y="324" font-size="11">image: v2 (digest pinned)</text></g>
   <g class="bx" id="b6"><rect x="50" y="400" width="340" height="102" rx="10"/>
@@ -418,7 +419,9 @@ kustomize k9s terraform ansible jenkins promtail</pre>
     <text class="s" x="618" y="494" font-size="11">auto-sync · self-heal · prune</text>
     <g class="badges"><rect class="ok" x="618" y="436" width="98" height="34" rx="8"/><text x="667" y="458" text-anchor="middle">Synced</text>
     <rect class="ok" x="724" y="436" width="98" height="34" rx="8"/><text x="773" y="458" text-anchor="middle">Healthy</text></g></g>
-  <g class="bx" id="b9"><rect x="30" y="532" width="940" height="86" rx="10"/><text class="t" x="48" y="558" font-size="15">Prometheus · Alertmanager → Kafka → Zammad</text><text class="s" x="48" y="604" font-size="11">SLO 99.5 % over 28 days · burn-rate rules · every alert links to a runbook</text></g>
+  <path id="e7" class="ed" d="M 612 575 H 602" marker-end="url(#ah)"/><g class="dots" id="d-e7"><circle class="dot" r="4.5"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#e7"/></animateMotion></circle></g>
+  <g class="bx" id="b9"><rect x="30" y="532" width="565" height="104" rx="10"/><text class="t" x="48" y="558" font-size="15">Grafana · Prometheus → Kafka → Zammad</text><text class="s" x="48" y="580" font-size="11">Loki logs (27 namespaces) · Tempo traces · Alertmanager</text><text class="s" x="48" y="600" font-size="11">SLO 99.5 % over 28 days · burn-rate rules · every alert links to a runbook</text><text class="s" x="48" y="620" font-size="11">host and network findings arrive here too</text></g>
+  <g class="bx" id="b10"><rect x="612" y="532" width="358" height="104" rx="10"/><text class="t" x="630" y="558" font-size="15">Detection &amp; scanning</text><text class="s" x="630" y="580" font-size="11">Wazuh SIEM/HIDS (agents on the nodes)</text><text class="s" x="630" y="600" font-size="11">Suricata sweep every 10 min · Nuclei Mon 05:00</text></g>
 
   <g class="heal" id="selfheal"><rect x="330" y="524" width="220" height="0" rx="0"/></g>
 </svg>
@@ -782,7 +785,7 @@ kustomize k9s terraform ansible jenkins promtail</pre>
 
 <script>
 (function(){
-  var STEPS = [["You push to git", "8 repos, one app-of-apps root", ["e0"], ["b1", "b2"]], ["GitHub Actions builds, tests and scans", "pytest \u00b7 mypy \u00b7 ruff, then Trivy and SonarQube", ["e1"], ["b3"]], ["The image is signed and pushed to Nexus", "cosign + Rekor, pinned by digest", ["e2"], ["b4"]], ["CI writes the new digest into the config repo", "no kubectl apply \u2014 git is the source of truth", ["e3"], ["b5"]], ["Argo CD sees that git has changed", "auto-sync \u00b7 self-heal \u00b7 prune", ["e4"], ["b7"]], ["Argo CD syncs \u2014 pods roll to the new digest", "Kyverno blocks :latest at admission; signature checks run in Audit", ["e5"], ["bky", "b6"]], ["Someone edits the cluster by hand", "self-heal puts it back within minutes", [], ["b6"]], ["A pod fails \u2014 the alert becomes a ticket", "Prometheus \u2192 Alertmanager \u2192 Kafka \u2192 Zammad", ["e6"], ["b9"]]];
+  var STEPS = [["You push to git", "8 repos, one app-of-apps root", ["e0"], ["b1", "b2"]], ["GitHub Actions builds, tests and scans", "pytest \u00b7 mypy \u00b7 ruff, then Trivy and SonarQube gates", ["e1"], ["b3"]], ["The image is signed and pushed to Nexus", "cosign + Rekor, pinned by digest", ["e2"], ["b4"]], ["CI writes the new digest into the config repo", "no kubectl apply \u2014 git is the source of truth", ["e3"], ["b5"]], ["Argo CD sees that git has changed", "auto-sync \u00b7 self-heal \u00b7 prune", ["e4"], ["b7"]], ["Argo CD syncs \u2014 pods roll to the new digest", "Kyverno blocks :latest at admission; signature checks run in Audit", ["e5"], ["bky", "b6"]], ["Someone edits the cluster by hand", "self-heal puts it back within minutes", [], ["b6"]], ["A pod fails \u2014 the alert becomes a ticket", "Prometheus \u2192 Alertmanager \u2192 Kafka \u2192 Zammad", ["e6"], ["b9"]], ["Nuclei, Wazuh and Suricata find the rest", "weekly scans and 10-minute sweeps open tickets too", ["e7"], ["b10"]]];
   var svg = document.querySelector('.flowsvg');
   if(!svg) return;
   var dots = document.getElementById('fdots');

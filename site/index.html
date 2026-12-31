@@ -166,6 +166,20 @@ background:var(--panel);color:var(--text);box-shadow:4px 4px 0 rgba(45,212,191,.
 .plink a:hover{border-bottom-color:var(--teal)}
 
 .lbl.work{color:var(--sky);border-color:rgba(56,189,248,.4)}
+
+/* ---- stack logos + reveal/count animation ---- */
+.icons{display:flex;gap:10px;margin:0 0 12px 0}
+.icons img{height:38px;width:auto;opacity:0;transform:translateY(8px) scale(.94);
+  transition:opacity .4s ease, transform .4s cubic-bezier(.2,.9,.3,1.35), filter .25s ease;
+  transition-delay:calc(var(--i,0) * 40ms)}
+.reveal.in .icons img{opacity:1;transform:none}
+.icons img:hover{transform:translateY(-5px) scale(1.07);transition-delay:0s;
+  filter:drop-shadow(0 0 10px rgba(45,212,191,.45))}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease, transform .65s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){
+  .reveal,.icons img{opacity:1 !important;transform:none !important;transition:none !important}
+}
 </style>
 </head>
 <body>
@@ -289,24 +303,34 @@ background:var(--panel);color:var(--text);box-shadow:4px 4px 0 rgba(45,212,191,.
 <section id="skills">
   <div class="wrap">
     <div class="sec-h"><span class="num mono">03</span><h2>stack</h2><p class="mono">— what I actually run</p></div>
-    <div class="skill-group"><h4>Platforms &amp; orchestration</h4><div class="chips">
+    <div class="skill-group"><h4>Platforms &amp; orchestration</h4>
+      <div class="icons"><img class="gi" style="--i:0" src="https://skillicons.dev/icons?i=kubernetes,docker,linux,ubuntu,nginx" alt="Kubernetes, Docker, Linux, Ubuntu, NGINX" loading="lazy" width="200" height="42"/></div>
+      <div class="chips">
       <span class="chip t">Kubernetes (k3s)</span><span class="chip t">Docker</span><span class="chip t">Proxmox VE</span>
       <span class="chip">Helm</span><span class="chip">Kustomize</span><span class="chip">Traefik</span><span class="chip">Linux</span>
     </div></div>
-    <div class="skill-group"><h4>GitOps &amp; CI/CD</h4><div class="chips">
+    <div class="skill-group"><h4>GitOps &amp; CI/CD</h4>
+      <div class="icons"><img class="gi" style="--i:0" src="https://skillicons.dev/icons?i=github,githubactions,git,jenkins,terraform,ansible" alt="GitHub, GitHub Actions, Git, Jenkins, Terraform, Ansible" loading="lazy" width="200" height="42"/></div>
+      <div class="chips">
       <span class="chip t">Argo CD</span><span class="chip t">GitHub Actions</span><span class="chip">Terraform</span>
       <span class="chip">Ansible</span><span class="chip t">Jenkins</span><span class="chip">Nexus registry</span>
     </div></div>
-    <div class="skill-group"><h4>Observability</h4><div class="chips"><span class="chip t">Kafka</span>
+    <div class="skill-group"><h4>Observability</h4>
+      <div class="icons"><img class="gi" style="--i:0" src="https://skillicons.dev/icons?i=prometheus,grafana,elasticsearch,kafka" alt="Prometheus, Grafana, Elasticsearch, Kafka" loading="lazy" width="200" height="42"/></div>
+      <div class="chips"><span class="chip t">Kafka</span>
       <span class="chip t">Prometheus</span><span class="chip t">Grafana</span><span class="chip">Alertmanager</span>
       <span class="chip">Loki</span><span class="chip">Tempo</span><span class="chip">kube-state-metrics</span>
     </div></div>
-    <div class="skill-group"><h4>Security &amp; supply chain</h4><div class="chips"><span class="chip t">CodeQL</span><span class="chip t">Wiz</span>
+    <div class="skill-group"><h4>Security &amp; supply chain</h4>
+      <div class="icons"><img class="gi" style="--i:0" src="https://skillicons.dev/icons?i=bash,python,powershell,linux" alt="Bash, Python, PowerShell, Linux" loading="lazy" width="200" height="42"/></div>
+      <div class="chips"><span class="chip t">CodeQL</span><span class="chip t">Wiz</span>
       <span class="chip t">Kyverno</span><span class="chip t">Falco</span><span class="chip">cosign</span>
       <span class="chip">Sealed Secrets</span><span class="chip">Keycloak OIDC</span><span class="chip">Trivy</span>
       <span class="chip">NetworkPolicies</span><span class="chip">RBAC</span>
     </div></div>
-    <div class="skill-group"><h4>Cloud &amp; scripting</h4><div class="chips">
+    <div class="skill-group"><h4>Cloud &amp; scripting</h4>
+      <div class="icons"><img class="gi" style="--i:0" src="https://skillicons.dev/icons?i=aws,azure,postgres,python,bash" alt="AWS, Azure, PostgreSQL, Python, Bash" loading="lazy" width="200" height="42"/></div>
+      <div class="chips">
       <span class="chip t">AWS (EC2, VPC, IAM, ECR, EKS)</span><span class="chip">Azure (Entra ID, AVD)</span>
       <span class="chip">Bash</span><span class="chip">Python</span><span class="chip">PowerShell</span><span class="chip">PostgreSQL</span>
     </div></div>
@@ -580,6 +604,48 @@ background:var(--panel);color:var(--text);box-shadow:4px 4px 0 rgba(45,212,191,.
     d.setAttribute('data-theme',cur);
     try{ localStorage.setItem('theme',cur); }catch(e){}
   });
+})();
+</script>
+
+<script>
+(function(){
+  var reduce = false;
+  try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch(e){}
+  var targets = document.querySelectorAll('.sec-h, .skill-group, .card, .jobcard, .arch, .rm li, .pgroup');
+  if (reduce || !('IntersectionObserver' in window)) {
+    targets.forEach(function(el){ el.classList.add('in'); });
+    return;
+  }
+  targets.forEach(function(el){ el.classList.add('reveal'); });
+
+  function countUp(el){
+    var node = el.firstChild;
+    if(!node || node.nodeType !== 3) return;
+    var orig = node.nodeValue, m = orig.match(/^(\D*?)(\d+)(\D*)$/);
+    if(!m) return;
+    var pre = m[1], target = +m[2], suf = m[3], dur = 850, t0 = null;
+    node.nodeValue = pre + '0' + suf;
+    function step(ts){
+      if(!t0) t0 = ts;
+      var prog = Math.min(1, (ts - t0) / dur), eased = 1 - Math.pow(1 - prog, 3);
+      node.nodeValue = pre + Math.round(target * eased) + suf;
+      if(prog < 1){ requestAnimationFrame(step); } else { node.nodeValue = orig; }
+    }
+    requestAnimationFrame(step);
+  }
+
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting) return;
+      e.target.classList.add('in');
+      if(e.target.classList.contains('card')) {
+        var big = e.target.querySelector('.big');
+        if(big && !big.dataset.done){ big.dataset.done = '1'; countUp(big); }
+      }
+      io.unobserve(e.target);
+    });
+  }, {threshold: 0.18, rootMargin: '0px 0px -8% 0px'});
+  targets.forEach(function(el){ io.observe(el); });
 })();
 </script>
 </body>

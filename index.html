@@ -164,6 +164,8 @@ background:var(--panel);color:var(--text);box-shadow:4px 4px 0 rgba(45,212,191,.
 .plink{margin-top:10px}
 .plink a{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--teal);border-bottom:1px solid rgba(45,212,191,.35)}
 .plink a:hover{border-bottom-color:var(--teal)}
+
+.lbl.work{color:var(--sky);border-color:rgba(56,189,248,.4)}
 </style>
 </head>
 <body>
@@ -176,9 +178,9 @@ background:var(--panel);color:var(--text);box-shadow:4px 4px 0 rgba(45,212,191,.
       ariff@homelab
     </a>
     <div class="links mono">
-      <a href="#about">whoami</a><a href="#work">impact</a><a href="#ship">ship</a><a href="#skills">stack</a><a href="#architecture">arch</a><a href="#experience">experience</a><a href="#projects">projects</a><a href="#roadmap">roadmap</a><a href="#contact">contact</a>
+      <a href="#about">whoami</a><a href="#work">impact</a><a href="#ship">ship</a><a href="#skills">stack</a><a href="#architecture">arch</a><a href="#experience">experience</a><a href="#certs">certs</a><a href="#projects">projects</a><a href="#roadmap">roadmap</a><a href="#contact">contact</a>
     </div>
-    <button id="theme" title="toggle theme">◐</button>
+    <button id="theme" title="toggle theme" aria-label="toggle light or dark theme">◐</button>
     <button id="menu" class="menu" aria-label="menu">☰</button>
   </div>
 </nav>
@@ -195,7 +197,7 @@ background:var(--panel);color:var(--text);box-shadow:4px 4px 0 rgba(45,212,191,.
         <div class="hello mono">$ whoami →</div>
         <h1>Nur Ariff Bin Zubaidi<br><span class="hl">DevOps &amp; Platform Engineer</span></h1>
         <div class="role mono">Kubernetes · GitOps · CI/CD · Supply chain · Observability · Shah Alam, MY</div>
-        <div class="pos mono">9 years running production infrastructure — now shipping it as code.</div>
+        <div class="pos mono">10+ years in enterprise IT — now shipping infrastructure as code.</div>
         <p class="lead">I run two business-critical platforms at ARRK — 10 Java microservices on Amazon EKS and
         150+ Windows servers — and a three-node Kubernetes homelab the same way production is run: git is the
         source of truth, nothing is deployed by hand, and every claim has a measurement behind it.</p>
@@ -251,12 +253,12 @@ background:var(--panel);color:var(--text);box-shadow:4px 4px 0 rgba(45,212,191,.
   <div class="wrap">
     <div class="sec-h"><span class="num mono">02</span><h2>impact</h2><p class="mono">— numbers, not adjectives</p></div>
     <div class="grid g3">
-      <div class="card"><div class="k">gitops</div><div class="big">30<small>Argo CD applications, app-of-apps, all Synced / Healthy</small></div></div>
-      <div class="card"><div class="k">recovery</div><div class="big">~4 min<small>RTO proven by a restore drill · RPO 6 h (etcd, offsite + sha256)</small></div></div>
-      <div class="card"><div class="k">platforms</div><div class="big">10 + 150<small>Java microservices on Amazon EKS, plus Windows servers — operated at ARRK</small></div></div>
-      <div class="card"><div class="k">delivery</div><div class="big">3–4<small>releases a month through GitHub Actions, GitOps and Argo CD</small></div></div>
-      <div class="card"><div class="k">identity</div><div class="big">4<small>platforms behind one Keycloak OIDC login with group-to-role mapping</small></div></div>
-      <div class="card"><div class="k">supply chain</div><div class="big">100%<small>of images signed with cosign and pinned by digest; Kyverno verifies at admission</small></div></div>
+      <div class="card"><span class="lbl home">homelab</span><div class="k">gitops</div><div class="big">30<small>Argo CD applications, app-of-apps, all Synced / Healthy</small></div></div>
+      <div class="card"><span class="lbl home">homelab</span><div class="k">recovery</div><div class="big">~4 min<small>RTO proven by a restore drill · RPO 6 h (etcd, offsite + sha256)</small></div></div>
+      <div class="card"><span class="lbl work">work</span><div class="k">platforms</div><div class="big">10 + 150<small>Java microservices on Amazon EKS, plus Windows servers — operated at ARRK</small></div></div>
+      <div class="card"><span class="lbl work">work</span><div class="k">delivery</div><div class="big">3–4<small>releases a month through GitHub Actions, GitOps and Argo CD</small></div></div>
+      <div class="card"><span class="lbl home">homelab</span><div class="k">identity</div><div class="big">4<small>platforms behind one Keycloak OIDC login with group-to-role mapping</small></div></div>
+      <div class="card"><span class="lbl home">homelab</span><div class="k">supply chain</div><div class="big">100%<small>of images signed with cosign and pinned by digest; Kyverno blocks :latest at admission, signature checks in Audit</small></div></div>
     </div>
   </div>
 </section>
@@ -293,13 +295,13 @@ background:var(--panel);color:var(--text);box-shadow:4px 4px 0 rgba(45,212,191,.
     </div></div>
     <div class="skill-group"><h4>GitOps &amp; CI/CD</h4><div class="chips">
       <span class="chip t">Argo CD</span><span class="chip t">GitHub Actions</span><span class="chip">Terraform</span>
-      <span class="chip">Ansible</span><span class="chip">CloudFormation</span><span class="chip">Nexus registry</span>
+      <span class="chip">Ansible</span><span class="chip t">Jenkins</span><span class="chip">Nexus registry</span>
     </div></div>
-    <div class="skill-group"><h4>Observability</h4><div class="chips">
+    <div class="skill-group"><h4>Observability</h4><div class="chips"><span class="chip t">Kafka</span>
       <span class="chip t">Prometheus</span><span class="chip t">Grafana</span><span class="chip">Alertmanager</span>
       <span class="chip">Loki</span><span class="chip">Tempo</span><span class="chip">kube-state-metrics</span>
     </div></div>
-    <div class="skill-group"><h4>Security &amp; supply chain</h4><div class="chips">
+    <div class="skill-group"><h4>Security &amp; supply chain</h4><div class="chips"><span class="chip t">CodeQL</span><span class="chip t">Wiz</span>
       <span class="chip t">Kyverno</span><span class="chip t">Falco</span><span class="chip">cosign</span>
       <span class="chip">Sealed Secrets</span><span class="chip">Keycloak OIDC</span><span class="chip">Trivy</span>
       <span class="chip">NetworkPolicies</span><span class="chip">RBAC</span>
@@ -384,7 +386,7 @@ background:var(--panel);color:var(--text);box-shadow:4px 4px 0 rgba(45,212,191,.
         <div class="jt">
           <div>
             <h3>Earlier roles <span class="co">— NTT DATA · HPE · TCS · Forest Interactive</span></h3>
-            <div class="meta">2014 – 2021 · 7 yrs · Kuala Lumpur · Cyberjaya</div>
+            <div class="meta">2014 – 2021 · Kuala Lumpur · Cyberjaya</div>
           </div>
           
         </div>
@@ -539,7 +541,7 @@ background:var(--panel);color:var(--text);box-shadow:4px 4px 0 rgba(45,212,191,.
     <div class="sec-h"><span class="num mono">08</span><h2>roadmap 2027</h2><p class="mono">— what is next</p></div>
     <ul class="rm">
       <li><b>CKA</b> — Certified Kubernetes Administrator · target Q1 2027</li>
-      <li><b>Terraform for AWS</b> — remote state, modules, plans in CI</li>
+      <li><b>Terraform at scale</b> — reusable modules, remote state, plans reviewed in CI</li>
       <li><b>Multi-cluster Argo CD</b> — ApplicationSets across two clusters</li>
       <li><b>Crossplane or Cluster API</b> — a platform API instead of hand-written YAML</li>
       <li><b>Golden paths</b> — self-service deployments for developers</li>

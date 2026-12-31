@@ -118,7 +118,7 @@ footer{border-top:1px solid rgba(45,212,191,.15);padding:34px 0;text-align:cente
 .px{font-family:'Press Start 2P',monospace;font-size:9.5px;letter-spacing:.5px;padding:14px 12px;border:2px solid var(--teal);
 background:var(--panel);color:var(--text);box-shadow:4px 4px 0 rgba(45,212,191,.22);animation:pxl 4.2s ease-in-out infinite}
 .px i{display:block;font-style:normal;font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);margin-top:7px;letter-spacing:0}
-@keyframes pxl{0%,100%{border-color:var(--teal);box-shadow:4px 4px 0 rgba(45,212,191,.22)}45%{border-color:var(--sky);box-shadow:4px 4px 0 rgba(56,189,248,.35)}}
+@keyframes pxl{0%,100%{border-color:var(--teal);box-shadow:4px 4px 0 rgba(45,212,191,.22);background:var(--panel);transform:translateY(0)}8%{border-color:var(--sky);box-shadow:6px 6px 0 rgba(56,189,248,.55),0 0 22px rgba(56,189,248,.35);background:rgba(56,189,248,.12);transform:translateY(-3px)}20%{border-color:var(--teal);box-shadow:4px 4px 0 rgba(45,212,191,.22);background:var(--panel);transform:translateY(0)}}
 .px-arrow{color:var(--teal);font-family:'JetBrains Mono',monospace;font-size:16px}
 .ship-note{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);margin-top:18px}
 .ship-note b{color:var(--teal);font-weight:700}
@@ -179,6 +179,19 @@ background:var(--panel);color:var(--text);box-shadow:4px 4px 0 rgba(45,212,191,.
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion: reduce){
   .reveal,.icons img{opacity:1 !important;transform:none !important;transition:none !important}
+}
+
+/* ---- an obvious travelling packet along the ship pipeline ---- */
+.shipflow{position:relative}
+.shipflow::after{content:"";position:absolute;top:-10px;left:0;width:78px;height:3px;border-radius:3px;
+  background:linear-gradient(90deg,transparent,var(--sky),transparent);
+  filter:drop-shadow(0 0 8px rgba(56,189,248,.85));animation:packet 4.2s linear infinite;pointer-events:none}
+@keyframes packet{0%{left:-8%;opacity:0}6%{opacity:1}88%{opacity:1}100%{left:100%;opacity:0}}
+/* blinking cursor in the terminal is already blink; make it teal-loud */
+.term .cursor,.cursor{color:var(--teal)}
+@media (prefers-reduced-motion: reduce){
+  .shipflow::after{display:none}
+  .px{animation:none !important}
 }
 </style>
 </head>

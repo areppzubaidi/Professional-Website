@@ -330,6 +330,12 @@ background:var(--panel);color:var(--text);box-shadow:4px 4px 0 rgba(45,212,191,.
         <span class="aa">·</span>
         <div class="ab alt"><b>Alertmanager → Kafka → Zammad</b><span>alerts become tickets</span></div>
       </div>
+      <div class="archrow">
+        <div class="ab alt"><b>Wazuh · Suricata · Falco</b><span>host · network · runtime detection</span></div><span class="aa">→</span>
+        <div class="ab alt"><b>Trivy · nuclei · gitleaks · ZAP</b><span>weekly scans, findings become tickets</span></div>
+        <span class="aa">→</span>
+        <div class="ab alt"><b>Zammad / Jira</b><span>a finding with an owner</span></div>
+      </div>
       <p class="archnote mono">nothing is applied by hand · rollback = git revert · staging before production</p>
     </div>
   </div>
@@ -457,6 +463,24 @@ background:var(--panel);color:var(--text);box-shadow:4px 4px 0 rgba(45,212,191,.
         <ul class="ev"><li>164-name alert dictionary in Malay, 600 s cooldown</li><li>Loki logs for 21 namespaces; Tempo traces for 1 service</li><li>Every alert links to a runbook with a 60-second verification check</li></ul>
         <div class="chips small"><span class='chip'>Prometheus</span><span class='chip'>Grafana</span><span class='chip'>Loki</span><span class='chip'>Tempo</span><span class='chip'>Confluence</span></div>
         
+      </div>
+      <div class="card proj">
+        <span class="lbl home">homelab</span>
+        <div class="k">detection &amp; response</div>
+        <h3>Wazuh SIEM and Suricata sweeps on a dedicated sensor VM</h3>
+        <p class="hook">Host and network detection on their own VM, with every finding turned into a ticket.</p>
+        <p>Wazuh 4.14 single-node — manager, indexer and dashboard in Docker Compose — with agents on the cluster nodes doing file-integrity monitoring and configuration assessment. Suricata runs as a sweep every 10 minutes and its alerts enter the ticket intake instead of dying in a log file.</p>
+        <ul class="ev"><li>Wazuh 4.14 single-node: manager + indexer + dashboard</li><li>Suricata sweep every 10 min (systemd timer) → ticket intake</li><li>Falco runtime rules on 2 of 3 nodes; 1 false positive traced to the host FIM agent and fixed</li></ul>
+        <div class="chips small"><span class='chip'>Wazuh</span><span class='chip'>Suricata</span><span class='chip'>Falco</span><span class='chip'>Docker</span><span class='chip'>systemd</span></div>
+      </div>
+      <div class="card proj">
+        <span class="lbl home">homelab</span>
+        <div class="k">scan gates</div>
+        <h3>Weekly scans that open tickets, not dashboards</h3>
+        <p class="hook">Nuclei every Monday 05:00 against Argo CD, Keycloak and Nexus; Trivy every Monday 04:00; gitleaks on every push.</p>
+        <p>Nuclei sweeps the three internal NodePorts for critical and high findings across CVEs, exposures, misconfigurations, default logins and takeovers. Trivy scans every image weekly and files a Jira ticket per fixable CVE — the rest get a 92-day acceptance, never silence. gitleaks runs as a pre-commit hook and again in CI over the full git history. A scan that finds nothing is only trusted after a probe proves it can fail.</p>
+        <ul class="ev"><li>Nuclei: Mon 05:00 · critical/high · 3 internal targets</li><li>Trivy: weekly image scan → Jira ticket per fixable CVE, 92-day acceptance otherwise</li><li>gitleaks pre-commit + CI over full history · OWASP ZAP weekly on job-assistant</li></ul>
+        <div class="chips small"><span class='chip'>Nuclei</span><span class='chip'>Trivy</span><span class='chip'>gitleaks</span><span class='chip'>OWASP ZAP</span><span class='chip'>SonarQube</span></div>
       </div>
       </div>
     </div>

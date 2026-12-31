@@ -285,18 +285,15 @@ threads-assistant  app, CI/CD             -         healthy
 fcpo               trading journal        -         healthy
 vocab-standup      vocabulary coach       -         healthy
 homelab-gitops     app-of-apps root       -         healthy</pre>
-      <div><span class="g">$</span> kubectl -n argocd get app -o name | cut -d/ -f2</div>
-      <pre class="tw dim">alerting-zammad dashboards devops-quiz ecom falco fcpo headlamp homelab-gitops
-job-assistant job-assistant-staging juice-shop-lab kafka keycloak kita kita-staging
-kube-prometheus-stack kyverno loki nagios-lab nexus nuclei-scan promtail sealed-secrets
-secrets security-scan slo-prober sonarqube tempo threads-assistant vocab-standup zammad</pre>
+      
       <div><span class="g">$</span> ls tools/</div>
-      <pre class="tw dim">kyverno  falco  trivy  nuclei  gitleaks  cosign  rekor  owasp-zap  wazuh  suricata
-sonarqube  kubeseal  helm  kustomize  k9s  terraform  ansible  jenkins  promtail</pre>
+      <pre class="tw dim">kyverno falco trivy nuclei gitleaks cosign rekor
+owasp-zap wazuh suricata sonarqube kubeseal helm
+kustomize k9s terraform ansible jenkins promtail</pre>
     </div>
       <div>
         <p style="color:var(--body);font-size:14.5px;margin-bottom:14px">
-        Nine years of infrastructure operations — HPE, NTT DATA, TCS, FPSO Ventures and Access World — then
+        Ten years of infrastructure operations — HPE, NTT DATA, TCS, FPSO Ventures and Access World — then
         DevOps engineering at ARRK: CI/CD pipelines, GitOps delivery on Kubernetes, and vulnerability
         remediation tracked from Jira story to Production.</p>
         <p style="color:var(--body);font-size:14.5px;margin-bottom:14px">

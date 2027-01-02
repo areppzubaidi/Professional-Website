@@ -650,6 +650,27 @@ kustomize k9s terraform ansible jenkins promtail</pre>
     <div class="pgroup">
       <p class="pgh">02 · builds &amp; labs — shipped, not sketched</p>
       <div class="grid g2">
+      <div class="card proj">
+        <span class="lbl home">cloud</span>
+        <div class="k">aws · ecs fargate</div>
+        <h3>apd on ECS Fargate: three tiers on AWS behind one public load balancer</h3>
+        <p class="hook">The load balancer is the only public thing, the database has no public address, and the whole stack is destroyed minutes after it is proven.</p>
+        <p>Terraform written out resource by resource, no registry modules: a VPC with two public subnets and deliberately no NAT gateway, two security groups chained ALB to task to database, an ALB with an ip target group and a /healthz health check, an ECS service with a deployment circuit breaker, two separate IAM roles (execution and task), and an RDS db.t4g.micro that is not publicly accessible.</p>
+        <ul class="ev">
+          <li>38 resources; ALB <code>/healthz</code> returned 200; destroyed 11.2 minutes later for <strong>$0.013</strong> &mdash; measured on the first real apply</li>
+          <li>the security group chain is the point: alb-sg :80 from anywhere, tasks-sg :8080 only from alb-sg, rds-sg :5432 only from tasks-sg</li>
+          <li>no access keys anywhere &mdash; the pipeline assumes an IAM role through OIDC, and the ECR repo allows immutable tags only</li>
+          <li>image provenance is a pipeline rule here (cosign verify before the service update), because ECS has no admission controller</li>
+        </ul>
+        <div style="margin-top:14px">
+          <a href="diagrams/aws-ecs-fargate-architecture.svg" rel="noopener" title="ECS Fargate architecture, click for full size">
+            <img src="diagrams/aws-ecs-fargate-architecture.svg" alt="ECS Fargate three-tier architecture: ALB to a Fargate service to a private RDS, with the security group chain" style="width:100%;height:auto;border-radius:10px;border:1px solid rgba(148,163,184,.25)">
+          </a>
+          <div class="chips small" style="margin-top:8px"><span>architecture diagram &middot; click to open full size</span></div>
+        </div>
+        <div class="chips small"><span>terraform</span><span>aws</span><span>ecs</span><span>fargate</span><span>rds</span><span>oidc</span></div>
+        <p class="plink"><a href="https://github.com/areppzubaidi/aws-platform-demo/tree/main/stacks/ecs-fargate" rel="noopener">github.com/areppzubaidi/aws-platform-demo &middot; stacks/ecs-fargate</a></p>
+      </div>
 <div class="card proj">
         <span class="lbl home">homelab</span>
         <div class="k">serambi · strangler migration</div>

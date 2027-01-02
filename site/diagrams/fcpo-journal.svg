@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" role="img" aria-labelledby="ttl dsc">
+<title id="ttl">Palm-oil futures journal — architecture</title>
+<desc id="dsc">A static site served from areppzubaidi.github.io runs in a single user's browser. Trades are kept locally; one money function (RM25 per point per lot, 8% SST on brokerage, net after fees) produces every number shown on every panel. There is no backend.</desc>
+<defs>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1e293b" stroke-width="0.5"/></pattern>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#34d399"/></marker>
+<marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#22d3ee"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fb7185"/></marker>
+</defs>
+<style>
+.flow{stroke-dasharray:6 6;animation:flow 1.2s linear infinite}
+.pulse{animation:pulse 2.8s ease-in-out infinite}
+.blink{animation:blink 1.4s steps(2,start) infinite}
+@keyframes flow{to{stroke-dashoffset:-24}}
+@keyframes pulse{0%,100%{stroke-opacity:.55;stroke-width:2}50%{stroke-opacity:1;stroke-width:3.5}}
+@keyframes blink{50%{opacity:.15}}
+@media (prefers-reduced-motion: reduce){.flow,.pulse,.blink{animation:none}}
+</style>
+<rect width="1200" height="760" fill="#020617"/><rect width="1200" height="760" fill="url(#grid)"/>
+<text x="40" y="46" font-size="22" fill="#f8fafc" font-weight="bold" text-anchor="start">Palm-oil futures journal — brokerage and SST done right</text>
+<text x="40" y="72" font-size="13" fill="#94a3b8" font-weight="normal" text-anchor="start">Every number on every screen comes from one money function, so the P/L is what reached the account.</text>
+<rect x="280" y="104" width="620" height="476" rx="12" fill="none" stroke="#fb7185" stroke-width="1.5" stroke-dasharray="4,4"/>
+<text x="292" y="122" font-size="12" fill="#fb7185" font-weight="normal" text-anchor="start">single user · local-first</text>
+<rect x="300" y="160" width="580" height="400" rx="12" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="8,4"/>
+<text x="314" y="182" font-size="12" fill="#cbd5e1" font-weight="normal" text-anchor="start">browser · static site (HTML + JavaScript)</text>
+<image href="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMjJkM2VlIiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMS41IDBoMjFsLTEuOTEgMjEuNTYzTDExLjk3NyAyNGwtOC41NjQtMi40MzhMMS41IDB6bTcuMDMxIDkuNzVsLS4yMzItMi43MTggMTAuMDU5LjAwMy4yMy0yLjYyMkw1LjQxMiA0LjQxbC42OTggOC4wMWg5LjEyNmwtLjMyNiAzLjQyNi0yLjkxLjgwNC0yLjk1NS0uODEtLjE4OC0yLjExSDYuMjQ4bC4zMyA0LjE3MUwxMiAxOS4zNTFsNS4zNzktMS40NDMuNzQ0LTguMTU3SDguNTMxeiIvPjwvc3ZnPg==" x="818" y="168" width="20" height="20"/>
+<image href="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMjJkM2VlIiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMCAwaDI0djI0SDBWMHptMjIuMDM0IDE4LjI3NmMtLjE3NS0xLjA5NS0uODg4LTIuMDE1LTMuMDAzLTIuODczLS43MzYtLjM0NS0xLjU1NC0uNTg1LTEuNzk3LTEuMTQtLjA5MS0uMzMtLjEwNS0uNTEtLjA0Ni0uNzA1LjE1LS42NDYuOTE1LS44NCAxLjUxNS0uNjYuMzkuMTIuNzUuNDIuOTc2LjkgMS4wMzQtLjY3NiAxLjAzNC0uNjc2IDEuNzU1LTEuMTI1LS4yNy0uNDItLjQwNC0uNjAxLS41ODYtLjc4LS42My0uNzA1LTEuNDY5LTEuMDY1LTIuODM0LTEuMDM0bC0uNzA1LjA4OWMtLjY3Ni4xNjUtMS4zMi41MjUtMS43MSAxLjAwNS0xLjE0IDEuMjkxLS44MTEgMy41NDEuNTY5IDQuNDcxIDEuMzY1IDEuMDIgMy4zNjEgMS4yNDQgMy42MTYgMi4yMDUuMjQgMS4xNy0uODcgMS41NDUtMS45NjYgMS40MS0uODExLS4xOC0xLjI2LS41ODYtMS43NTUtMS4zMzZsLTEuODMgMS4wNTFjLjIxLjQ4LjQ1LjY4OS44MSAxLjEwOSAxLjc0IDEuNzU2IDYuMDkgMS42NjYgNi44NzEtMS4wMDQuMDI5LS4wOS4yNC0uNzA1LjA3NC0xLjY1bC4wNDYuMDY3em0tOC45ODMtNy4yNDVoLTIuMjQ4YzAgMS45MzgtLjAwOSAzLjg2NC0uMDA5IDUuODA1IDAgMS4yMzIuMDYzIDIuMzYzLS4xMzggMi43MTEtLjMzLjY4OS0xLjE4LjYwMS0xLjU2Ni40OC0uMzk2LS4xOTYtLjU5Ny0uNDY2LS44My0uODU1LS4wNjMtLjEwNS0uMTEtLjE5Ni0uMTI3LS4xOTZsLTEuODI1IDEuMTI1Yy4zMDUuNjMuNzUgMS4xNzIgMS4zMjQgMS41MTcuODU1LjUxIDIuMDA0LjY3NSAzLjIwNy40MDUuNzgzLS4yMjYgMS40NTgtLjY5MSAxLjgxMS0xLjQxMS41MS0uOTMuNDAyLTIuMDcuMzk3LTMuMzQ2LjAxMi0yLjA1NCAwLTQuMTA5IDAtNi4xNzlsLjAwNC0uMDU2eiIvPjwvc3ZnPg==" x="846" y="168" width="20" height="20"/>
+<path class="flow" d="M240 205 H290 V495 H330" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="196" y="250" font-size="11" fill="#94a3b8" font-weight="normal" text-anchor="start">trades in</text>
+<path class="flow" d="M950 250 H884" fill="none" stroke="#34d399" stroke-width="1.5" marker-end="url(#ahg)"/>
+<text x="915" y="232" font-size="10" fill="#34d399" font-weight="normal" text-anchor="middle">static</text>
+<text x="915" y="244" font-size="10" fill="#34d399" font-weight="normal" text-anchor="middle">HTML + JS</text>
+<path class="flow" d="M455 460 V424" fill="none" stroke="#22d3ee" stroke-width="1.5" marker-end="url(#ahc)"/>
+<path class="pulse" d="M580 340 H656" fill="none" stroke="#fb7185" stroke-width="2" marker-end="url(#ahr)"/>
+<text x="620" y="330" font-size="10" fill="#fb7185" font-weight="normal" text-anchor="middle">only source</text>
+<text x="620" y="360" font-size="10" fill="#fb7185" font-weight="normal" text-anchor="middle">of numbers</text>
+<path class="flow" d="M760 290 V140 H140 V168" fill="none" stroke="#22d3ee" stroke-width="1.5" marker-end="url(#ahc)"/>
+<text x="520" y="152" font-size="11" fill="#22d3ee" font-weight="normal" text-anchor="middle">net P/L after fees, on every screen</text>
+<path d="M240 340 H330" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="2,4" marker-end="url(#ah)"/>
+<text x="56" y="402" font-size="11" fill="#94a3b8" font-weight="normal" text-anchor="start">contract terms (reference)</text>
+<rect x="40" y="168" width="200" height="74" rx="6" fill="#0f172a"/><rect x="40" y="168" width="200" height="74" rx="6" fill="#94a3b8" fill-opacity="0.32" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="56" y="196" font-size="14" fill="#f1f5f9" font-weight="bold" text-anchor="start">Trader</text>
+<text x="56" y="216" font-size="11" fill="#cbd5e1" font-weight="normal" text-anchor="start">single user</text>
+<text x="56" y="232" font-size="11" fill="#cbd5e1" font-weight="normal" text-anchor="start">logs FCPO trades</text>
+<circle class="blink" cx="224" cy="184" r="5" fill="#94a3b8"/>
+<rect x="40" y="300" width="200" height="84" rx="6" fill="#0f172a"/><rect x="40" y="300" width="200" height="84" rx="6" fill="#94a3b8" fill-opacity="0.32" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="56" y="326" font-size="14" fill="#f1f5f9" font-weight="bold" text-anchor="start">Bursa Malaysia</text>
+<text x="56" y="346" font-size="11" fill="#cbd5e1" font-weight="normal" text-anchor="start">FCPO · crude palm-oil</text>
+<text x="56" y="362" font-size="11" fill="#cbd5e1" font-weight="normal" text-anchor="start">futures</text>
+<text x="56" y="377" font-size="10" fill="#94a3b8" font-weight="normal" text-anchor="start">RM25 per point per lot</text>
+<rect x="330" y="256" width="250" height="168" rx="6" fill="#0f172a"/><rect x="330" y="256" width="250" height="168" rx="6" fill="#fb7185" fill-opacity="0.34" stroke="#fb7185" stroke-width="1.5"/>
+<text x="346" y="282" font-size="14" fill="#fff1f2" font-weight="bold" text-anchor="start">one money function</text>
+<text x="346" y="300" font-size="11" fill="#fecdd3" font-weight="normal" text-anchor="start">shared by every panel</text>
+<text x="356" y="328" font-size="12" fill="#ffe4e6" font-weight="normal" text-anchor="start">points × RM25 × lots</text>
+<text x="356" y="348" font-size="12" fill="#ffe4e6" font-weight="normal" text-anchor="start">− brokerage</text>
+<text x="356" y="368" font-size="12" fill="#ffe4e6" font-weight="normal" text-anchor="start">− 8% SST on brokerage</text>
+<text x="356" y="388" font-size="12" fill="#ffe4e6" font-weight="normal" text-anchor="start">= net after fees</text>
+<rect x="330" y="460" width="250" height="70" rx="6" fill="#0f172a"/><rect x="330" y="460" width="250" height="70" rx="6" fill="#22d3ee" fill-opacity="0.32" stroke="#22d3ee" stroke-width="1.5"/>
+<text x="346" y="486" font-size="14" fill="#ecfeff" font-weight="bold" text-anchor="start">trade journal (local)</text>
+<text x="346" y="506" font-size="11" fill="#a5f3fc" font-weight="normal" text-anchor="start">kept on this device</text>
+<text x="346" y="521" font-size="11" fill="#a5f3fc" font-weight="normal" text-anchor="start">nothing sent to a server</text>
+<rect x="676" y="274" width="190" height="100" rx="6" fill="#0f172a" stroke="#22d3ee" stroke-opacity="0.5" stroke-width="1.5"/>
+<rect x="668" y="282" width="190" height="100" rx="6" fill="#0f172a" stroke="#22d3ee" stroke-opacity="0.5" stroke-width="1.5"/>
+<rect x="660" y="290" width="190" height="100" rx="6" fill="#0f172a"/><rect x="660" y="290" width="190" height="100" rx="6" fill="#22d3ee" fill-opacity="0.32" stroke="#22d3ee" stroke-width="1.5"/>
+<text x="676" y="318" font-size="14" fill="#ecfeff" font-weight="bold" text-anchor="start">every screen</text>
+<text x="676" y="338" font-size="14" fill="#ecfeff" font-weight="bold" text-anchor="start">every panel</text>
+<text x="676" y="362" font-size="11" fill="#a5f3fc" font-weight="normal" text-anchor="start">reads numbers only from</text>
+<text x="676" y="377" font-size="11" fill="#a5f3fc" font-weight="normal" text-anchor="start">the money function</text>
+<rect x="950" y="200" width="220" height="96" rx="6" fill="#0f172a"/><rect x="950" y="200" width="220" height="96" rx="6" fill="#fbbf24" fill-opacity="0.32" stroke="#fbbf24" stroke-width="1.5"/>
+<image href="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjZmJiZjI0IiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTIgLjI5N2MtNi42MyAwLTEyIDUuMzczLTEyIDEyIDAgNS4zMDMgMy40MzggOS44IDguMjA1IDExLjM4NS42LjExMy44Mi0uMjU4LjgyLS41NzcgMC0uMjg1LS4wMS0xLjA0LS4wMTUtMi4wNC0zLjMzOC43MjQtNC4wNDItMS42MS00LjA0Mi0xLjYxQzQuNDIyIDE4LjA3IDMuNjMzIDE3LjcgMy42MzMgMTcuN2MtMS4wODctLjc0NC4wODQtLjcyOS4wODQtLjcyOSAxLjIwNS4wODQgMS44MzggMS4yMzYgMS44MzggMS4yMzYgMS4wNyAxLjgzNSAyLjgwOSAxLjMwNSAzLjQ5NS45OTguMTA4LS43NzYuNDE3LTEuMzA1Ljc2LTEuNjA1LTIuNjY1LS4zLTUuNDY2LTEuMzMyLTUuNDY2LTUuOTMgMC0xLjMxLjQ2NS0yLjM4IDEuMjM1LTMuMjItLjEzNS0uMzAzLS41NC0xLjUyMy4xMDUtMy4xNzYgMCAwIDEuMDA1LS4zMjIgMy4zIDEuMjMuOTYtLjI2NyAxLjk4LS4zOTkgMy0uNDA1IDEuMDIuMDA2IDIuMDQuMTM4IDMgLjQwNSAyLjI4LTEuNTUyIDMuMjg1LTEuMjMgMy4yODUtMS4yMy42NDUgMS42NTMuMjQgMi44NzMuMTIgMy4xNzYuNzY1Ljg0IDEuMjMgMS45MSAxLjIzIDMuMjIgMCA0LjYxLTIuODA1IDUuNjI1LTUuNDc1IDUuOTIuNDIuMzYuODEgMS4wOTYuODEgMi4yMiAwIDEuNjA2LS4wMTUgMi44OTYtLjAxNSAzLjI4NiAwIC4zMTUuMjEuNjkuODI1LjU3QzIwLjU2NSAyMi4wOTIgMjQgMTcuNTkyIDI0IDEyLjI5N2MwLTYuNjI3LTUuMzczLTEyLTEyLTEyIi8+PC9zdmc+" x="966" y="214" width="26" height="26"/>
+<text x="1002" y="233" font-size="14" fill="#fffbeb" font-weight="bold" text-anchor="start">static site host</text>
+<text x="966" y="262" font-size="11" fill="#fde68a" font-weight="normal" text-anchor="start">areppzubaidi.github.io</text>
+<text x="966" y="280" font-size="11" fill="#fde68a" font-weight="normal" text-anchor="start">serves files only</text>
+<rect x="950" y="420" width="220" height="90" rx="6" fill="#0f172a" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,4" stroke-opacity="0.7"/>
+<text x="1060" y="452" font-size="14" fill="#64748b" font-weight="bold" text-anchor="middle">backend</text>
+<line x1="1024" y1="447" x2="1096" y2="447" stroke="#fb7185" stroke-width="2"/>
+<text x="1060" y="474" font-size="11" fill="#94a3b8" font-weight="normal" text-anchor="middle">none — no backend</text>
+<text x="1060" y="490" font-size="11" fill="#94a3b8" font-weight="normal" text-anchor="middle">to operate</text>
+<rect x="40" y="604" width="780" height="128" rx="6" fill="#0f172a" fill-opacity="0.9" stroke="#334155" stroke-width="1"/>
+<text x="56" y="626" font-size="12" fill="#e2e8f0" font-weight="bold" text-anchor="start">LEGEND</text>
+<rect x="56" y="640" width="14" height="14" rx="3" fill="#94a3b8" fill-opacity="0.35" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="76" y="652" font-size="11" fill="#cbd5e1" font-weight="normal" text-anchor="start">external</text>
+<rect x="154" y="640" width="14" height="14" rx="3" fill="#fbbf24" fill-opacity="0.35" stroke="#fbbf24" stroke-width="1.5"/>
+<text x="174" y="652" font-size="11" fill="#cbd5e1" font-weight="normal" text-anchor="start">managed host</text>
+<rect x="280" y="640" width="14" height="14" rx="3" fill="#34d399" fill-opacity="0.35" stroke="#34d399" stroke-width="1.5"/>
+<text x="300" y="652" font-size="11" fill="#cbd5e1" font-weight="normal" text-anchor="start">delivery</text>
+<rect x="378" y="640" width="14" height="14" rx="3" fill="#fb7185" fill-opacity="0.35" stroke="#fb7185" stroke-width="1.5"/>
+<text x="398" y="652" font-size="11" fill="#cbd5e1" font-weight="normal" text-anchor="start">money rule / enforcement</text>
+<rect x="588" y="640" width="14" height="14" rx="3" fill="#22d3ee" fill-opacity="0.35" stroke="#22d3ee" stroke-width="1.5"/>
+<text x="608" y="652" font-size="11" fill="#cbd5e1" font-weight="normal" text-anchor="start">workload (in browser)</text>
+<rect x="56" y="666" width="26" height="12" rx="3" fill="none" stroke="#fb7185" stroke-width="1.5" stroke-dasharray="4,4"/>
+<text x="90" y="676" font-size="11" fill="#cbd5e1" font-weight="normal" text-anchor="start">security boundary (single user)</text>
+<rect x="330" y="666" width="26" height="12" rx="3" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="8,4"/>
+<text x="364" y="676" font-size="11" fill="#cbd5e1" font-weight="normal" text-anchor="start">zone (browser)</text>
+<line x1="490" y1="672" x2="520" y2="672" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="2,4"/>
+<text x="528" y="676" font-size="11" fill="#cbd5e1" font-weight="normal" text-anchor="start">reference, not a call</text>
+<text x="56" y="702" font-size="11" fill="#fbbf24" font-weight="normal" text-anchor="start">diagram of the design; no measurements claimed here.</text>
+<text x="56" y="720" font-size="11" fill="#94a3b8" font-weight="normal" text-anchor="start">Card: single user, local-first, no backend — a static site.</text>
+</svg>

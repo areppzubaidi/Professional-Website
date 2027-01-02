@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-labelledby="ttl dsc">
+<title id="ttl">Terraform + Ansible AWS three-tier — architecture</title>
+<desc id="dsc">ALB to an Auto Scaling Group of 2–4 nginx instances in us-east-1. Terraform owns everything above the operating system (VPC, ALB, launch template, ASG, IAM role); Ansible owns everything below it and configures each new instance as it appears.</desc>
+<defs>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1e293b" stroke-width="0.5"/></pattern>
+
+<symbol id="i-tf" viewBox="0 0 64 64"><image href="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjOTRhM2I4IiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+VGVycmFmb3JtPC90aXRsZT48cGF0aCBkPSJNMS40NCAwdjcuNTc1bDYuNTYxIDMuNzlWMy43ODd6bTIxLjEyIDQuMjI3bC02LjU2MSAzLjc5MXY3LjU3NGw2LjU2LTMuNzg3ek04LjcyIDQuMjN2Ny41NzVsNi41NjEgMy43ODdWOC4wMTh6bTAgOC40MDV2Ny41NzVMMTUuMjggMjR2LTcuNTc4eiIvPjwvc3ZnPg==" width="64" height="64"/></symbol>
+<symbol id="i-ans" viewBox="0 0 64 64"><image href="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjOTRhM2I4IiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+QW5zaWJsZTwvdGl0bGU+PHBhdGggZD0iTTEwLjYxNyAxMS40NzNsNC42ODYgMy42OTUtMy4xMDItNy42NjJ6TTEyIDBDNS4zNzEgMCAwIDUuMzcxIDAgMTJzNS4zNzEgMTIgMTIgMTIgMTItNS4zNzEgMTItMTJTMTguNjI5IDAgMTIgMHptNS43OTcgMTcuMzA1Yy0uMDExLjQ3MS0uNDAzLjg0Mi0uODc1LjgzLS4yMzYgMC0uNDE2LS4wOS0uNjY0LS4yOTNsLTYuMTktNS0yLjA3OSA1LjIwM0g2LjE5MUwxMS40MzggNS40NGMuMTI0LS4zMTQuNDI3LS41Mi43NjQtLjUwNi4zMjYtLjAxNC42My4xODkuNzQyLjUwNmw0Ljc3NCAxMS40OTRjLjA0NS4xMTEuMDguMjM0LjA4LjM0OC0uMDAxLjAwOS0uMDAxLjAwOS0uMDAxLjAyM3oiLz48L3N2Zz4=" width="64" height="64"/></symbol>
+<symbol id="i-nginx" viewBox="0 0 64 64"><image href="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMjJkM2VlIiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+TkdJTlg8L3RpdGxlPjxwYXRoIGQ9Ik0xMiAwTDEuNjA1IDZ2MTJMMTIgMjRsMTAuMzk1LTZWNkwxMiAwem02IDE2LjU5YzAgLjcwNS0uNjQ2IDEuMjktMS41MjkgMS4yOS0uNjMxIDAtMS4zNTEtLjI1NS0xLjgwMS0uODFsLTYtNy4xNDF2Ni42NmMwIC43MjEtLjU3IDEuMjktMS4yNzQgMS4yOUg3LjMyYy0uNzIxIDAtMS4yOS0uNi0xLjI5LTEuMjlWNy40MWMwLS43MDUuNjMtMS4yOSAxLjUtMS4yOS42NDYgMCAxLjM4LjI1NSAxLjgzLjgxbDUuOTcgNy4xNDFWNy40MWMwLS43MjEuNi0xLjI5IDEuMjktMS4yOWguMDc1Yy43MiAwIDEuMjkuNiAxLjI5IDEuMjl2OS4xOEgxOHoiLz48L3N2Zz4=" width="64" height="64"/></symbol>
+<symbol id="i-aws" viewBox="0 0 64 64"><image href="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjZmJiZjI0IiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+QW1hem9uIFdlYiBTZXJ2aWNlczwvdGl0bGU+PHBhdGggZD0iTTYuNzYzIDEwLjAzNmMwIC4yOTYuMDMyLjUzNS4wODguNzEuMDY0LjE3Ni4xNDQuMzY4LjI1Ni41NzYuMDQuMDYzLjA1Ni4xMjcuMDU2LjE4MyAwIC4wOC0uMDQ4LjE2LS4xNTIuMjRsLS41MDMuMzM1YS4zODMuMzgzIDAgMCAxLS4yMDguMDcyYy0uMDggMC0uMTYtLjA0LS4yMzktLjExMmEyLjQ3IDIuNDcgMCAwIDEtLjI4Ny0uMzc1IDYuMTggNi4xOCAwIDAgMS0uMjQ4LS40NzFjLS42MjIuNzM0LTEuNDA1IDEuMTAxLTIuMzQ3IDEuMTAxLS42NyAwLTEuMjA1LS4xOTEtMS41OTYtLjU3NC0uMzkxLS4zODQtLjU5LS44OTQtLjU5LTEuNTMzIDAtLjY3OC4yMzktMS4yMy43MjYtMS42NDQuNDg3LS40MTUgMS4xMzMtLjYyMyAxLjk1NS0uNjIzLjI3MiAwIC41NTEuMDI0Ljg0Ni4wNjQuMjk2LjA0LjYuMTA0LjkxOC4xNzZ2LS41ODNjMC0uNjA3LS4xMjctMS4wMy0uMzc1LTEuMjc3LS4yNTUtLjI0OC0uNjg2LS4zNjctMS4zLS4zNjctLjI4IDAtLjU2OC4wMzEtLjg2My4xMDMtLjI5NS4wNzItLjU4My4xNi0uODYyLjI3MmEyLjI4NyAyLjI4NyAwIDAgMS0uMjguMTA0LjQ4OC40ODggMCAwIDEtLjEyNy4wMjNjLS4xMTIgMC0uMTY4LS4wOC0uMTY4LS4yNDd2LS4zOTFjMC0uMTI4LjAxNi0uMjI0LjA1Ni0uMjhhLjU5Ny41OTcgMCAwIDEgLjIyNC0uMTY3Yy4yNzktLjE0NC42MTQtLjI2NCAxLjAwNS0uMzZhNC44NCA0Ljg0IDAgMCAxIDEuMjQ2LS4xNTFjLjk1IDAgMS42NDQuMjE2IDIuMDkxLjY0Ny40MzkuNDMuNjYyIDEuMDg1LjY2MiAxLjk2M3YyLjU4NnptLTMuMjQgMS4yMTRjLjI2MyAwIC41MzQtLjA0OC44MjItLjE0NC4yODctLjA5Ni41NDMtLjI3MS43NTgtLjUxLjEyOC0uMTUyLjIyNC0uMzIuMjcyLS41MTIuMDQ3LS4xOTEuMDgtLjQyMy4wOC0uNjk0di0uMzM1YTYuNjYgNi42NiAwIDAgMC0uNzM1LS4xMzYgNi4wMiA2LjAyIDAgMCAwLS43NS0uMDQ4Yy0uNTM1IDAtLjkyNi4xMDQtMS4xOS4zMi0uMjYzLjIxNS0uMzkuNTE4LS4zOS45MTcgMCAuMzc1LjA5NS42NTUuMjk1Ljg0Ni4xOTEuMi40Ny4yOTYuODM4LjI5NnptNi40MS44NjJjLS4xNDQgMC0uMjQtLjAyNC0uMzA0LS4wOC0uMDY0LS4wNDgtLjEyLS4xNi0uMTY4LS4zMTFMNy41ODYgNS41NWExLjM5OCAxLjM5OCAwIDAgMS0uMDcyLS4zMmMwLS4xMjguMDY0LS4yLjE5MS0uMmguNzgzYy4xNTEgMCAuMjU1LjAyNS4zMS4wOC4wNjUuMDQ4LjExMy4xNi4xNi4zMTJsMS4zNDIgNS4yODQgMS4yNDUtNS4yODRjLjA0LS4xNi4wODgtLjI2NC4xNTEtLjMxMmEuNTQ5LjU0OSAwIDAgMSAuMzItLjA4aC42MzhjLjE1MiAwIC4yNTYuMDI1LjMyLjA4LjA2My4wNDguMTIuMTYuMTUxLjMxMmwxLjI2MSA1LjM0OCAxLjM4MS01LjM0OGMuMDQ4LS4xNi4xMDQtLjI2NC4xNi0uMzEyYS41Mi41MiAwIDAgMSAuMzExLS4wOGguNzQzYy4xMjcgMCAuMi4wNjUuMi4yIDAgLjA0LS4wMDkuMDgtLjAxNy4xMjhhMS4xMzcgMS4xMzcgMCAwIDEtLjA1Ni4ybC0xLjkyMyA2LjE3Yy0uMDQ4LjE2LS4xMDQuMjYzLS4xNjguMzExYS41MS41MSAwIDAgMS0uMzAzLjA4aC0uNjg3Yy0uMTUxIDAtLjI1NS0uMDI0LS4zMi0uMDgtLjA2My0uMDU2LS4xMTktLjE2LS4xNS0uMzJsLTEuMjM4LTUuMTQ4LTEuMjMgNS4xNGMtLjA0LjE2LS4wODcuMjY0LS4xNS4zMi0uMDY1LjA1Ni0uMTc3LjA4LS4zMi4wOHptMTAuMjU2LjIxNWMtLjQxNSAwLS44My0uMDQ4LTEuMjI5LS4xNDMtLjM5OS0uMDk2LS43MS0uMi0uOTE4LS4zMi0uMTI4LS4wNzEtLjIxNS0uMTUxLS4yNDctLjIyM2EuNTYzLjU2MyAwIDAgMS0uMDQ4LS4yMjR2LS40MDdjMC0uMTY3LjA2NC0uMjQ3LjE4My0uMjQ3LjA0OCAwIC4wOTYuMDA4LjE0NC4wMjQuMDQ4LjAxNi4xMi4wNDguMi4wOC4yNzEuMTIuNTY2LjIxNS44NzguMjc5LjMxOS4wNjQuNjMuMDk2Ljk1LjA5Ni41MDIgMCAuODk0LS4wODggMS4xNjUtLjI2NGEuODYuODYgMCAwIDAgLjQxNS0uNzU4Ljc3Ny43NzcgMCAwIDAtLjIxNS0uNTU5Yy0uMTQ0LS4xNTEtLjQxNi0uMjg3LS44MDctLjQxNWwtMS4xNTctLjM2Yy0uNTgzLS4xODMtMS4wMTQtLjQ1NC0xLjI3Ny0uODEzYTEuOTAyIDEuOTAyIDAgMCAxLS40LTEuMTU4YzAtLjMzNS4wNzMtLjYzLjIxNi0uODg2LjE0NC0uMjU1LjMzNS0uNDc5LjU3NS0uNjU0LjI0LS4xODQuNTEtLjMyLjgzLS40MTUuMzItLjA5Ni42NTUtLjEzNiAxLjAwNi0uMTM2LjE3NSAwIC4zNTkuMDA4LjUzNS4wMzIuMTgzLjAyNC4zNS4wNTYuNTE4LjA4OC4xNi4wNC4zMTIuMDguNDU1LjEyNy4xNDQuMDQ4LjI1Ni4wOTYuMzM2LjE0NGEuNjkuNjkgMCAwIDEgLjI0LjIuNDMuNDMgMCAwIDEgLjA3MS4yNjN2LjM3NWMwIC4xNjgtLjA2NC4yNTYtLjE4NC4yNTZhLjgzLjgzIDAgMCAxLS4zMDMtLjA5NiAzLjY1MiAzLjY1MiAwIDAgMC0xLjUzMi0uMzExYy0uNDU1IDAtLjgxNS4wNzEtMS4wNjIuMjIzLS4yNDguMTUyLS4zNzUuMzgzLS4zNzUuNzEgMCAuMjI0LjA4LjQxNi4yNC41NjcuMTU5LjE1Mi40NTQuMzA0Ljg3Ny40NGwxLjEzNC4zNThjLjU3NC4xODQuOTkuNDQgMS4yMzcuNzY3LjI0Ny4zMjcuMzY3LjcwMi4zNjcgMS4xMTcgMCAuMzQzLS4wNzIuNjU1LS4yMDcuOTI2LS4xNDQuMjcyLS4zMzYuNTExLS41ODMuNzAzLS4yNDguMi0uNTQzLjM0My0uODg2LjQ0Ny0uMzYuMTExLS43MzQuMTY3LTEuMTQyLjE2N3pNMjEuNjk4IDE2LjIwN2MtMi42MjYgMS45NC02LjQ0MiAyLjk2OS05LjcyMiAyLjk2OS00LjU5OCAwLTguNzQtMS43LTExLjg3LTQuNTI2LS4yNDctLjIyMy0uMDI0LS41MjcuMjcyLS4zNTEgMy4zODQgMS45NjMgNy41NTkgMy4xNTMgMTEuODc3IDMuMTUzIDIuOTE0IDAgNi4xMTQtLjYwNyA5LjA2LTEuODUyLjQzOS0uMi44MTQuMjg3LjM4My42MDd6TTIyLjc5MiAxNC45NjFjLS4zMzYtLjQzLTIuMjItLjIwNy0zLjA3NC0uMTAzLS4yNTUuMDMyLS4yOTUtLjE5Mi0uMDYzLS4zNiAxLjUtMS4wNTMgMy45NjctLjc1IDQuMjU0LS4zOTkuMjg3LjM2LS4wOCAyLjgyNi0xLjQ4NSA0LjAwNy0uMjE1LjE4NC0uNDIzLjA4OC0uMzI3LS4xNTEuMzItLjc5IDEuMDMtMi41Ny42OTUtMi45OTR6Ii8+PC9zdmc+" width="64" height="64"/></symbol>
+<symbol id="i-alb" viewBox="0 0 64 64"><image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHRpdGxlPkljb24tQXJjaGl0ZWN0dXJlLzQ4L0FyY2hfRWxhc3RpYy1Mb2FkLUJhbGFuY2luZ180ODwvdGl0bGU+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIj48cGF0aCBmaWxsPSIjOGM0ZmZmIiBkPSJNMCAwaDY0djY0SDB6Ii8+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTIzLjUgNDJDMTcuNzEgNDIgMTMgMzcuMjkgMTMgMzEuNVMxNy43MSAyMSAyMy41IDIxIDM0IDI1LjcxIDM0IDMxLjUgMjkuMjkgNDIgMjMuNSA0Mk00OCA0OGMwIDEuNjU0LTEuMzQ2IDMtMyAzcy0zLTEuMzQ2LTMtMyAxLjM0Ni0zIDMtMyAzIDEuMzQ2IDMgM20tMy0zNWMxLjY1NCAwIDMgMS4zNDYgMyAzcy0xLjM0NiAzLTMgMy0zLTEuMzQ2LTMtMyAxLjM0Ni0zIDMtM20zIDE2YzEuNjU0IDAgMyAxLjM0NiAzIDNzLTEuMzQ2IDMtMyAzLTMtMS4zNDYtMy0zIDEuMzQ2LTMgMy0zbS0xMi4wOTkgNGg3LjIwMUE1LjAxIDUuMDEgMCAwIDAgNDggMzdjMi43NTcgMCA1LTIuMjQzIDUtNXMtMi4yNDMtNS01LTVhNS4wMSA1LjAxIDAgMCAwLTQuODk4IDRoLTcuMTI3YTEyLjUgMTIuNSAwIDAgMC0uODc5LTQuMTQ0bDcuNzAzLTYuMzg5QTQuOTQgNC45NCAwIDAgMCA0NSAyMWMyLjc1NyAwIDUtMi4yNDMgNS01cy0yLjI0My01LTUtNS01IDIuMjQzLTUgNWMwIDEuMjI0LjQ1OSAyLjMzMSAxLjE5MSAzLjIwMWwtNy4wMTkgNS44MjNDMzEuOTc3IDIxLjQyIDI4LjAyMSAxOSAyMy41IDE5IDE2LjYwNyAxOSAxMSAyNC42MDcgMTEgMzEuNVMxNi42MDcgNDQgMjMuNSA0NGM0LjI0MyAwIDcuOTkzLTIuMTI5IDEwLjI1NC01LjM3MWw3LjQzNyA2LjE3QzQwLjQ1OSA0NS42NjkgNDAgNDYuNzc2IDQwIDQ4YzAgMi43NTcgMi4yNDMgNSA1IDVzNS0yLjI0MyA1LTUtMi4yNDMtNS01LTVhNC45NCA0Ljk0IDAgMCAwLTIuMjAxLjUzM2wtOC4wMjktNi42NmMuNTc0LTEuMi45NjYtMi41IDEuMTMxLTMuODczIi8+PC9nPjwvc3ZnPg==" width="64" height="64"/></symbol>
+<symbol id="i-asg" viewBox="0 0 64 64"><image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHRpdGxlPkljb24tQXJjaGl0ZWN0dXJlLzQ4L0FyY2hfQW1hem9uLUVDMi1BdXRvLVNjYWxpbmdfNDg8L3RpdGxlPjxnIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCI+PHBhdGggZmlsbD0iI2VkNzEwMCIgZD0iTTAgMGg2NHY2NEgweiIvPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik01NCAzMS40M2gtNy40bDMuMzEtMy4zMUw0OC40OSAyNi43bC01LjczNiA1LjczNyA1LjczNiA1LjczOCAxLjQyMS0xLjQyMi0zLjMxLTMuMzFINTR6bS0zOS45MS0zLjMxIDMuMzEgMy4zMUgxMHYyLjAxMmg3LjRsLTMuMzEgMy4zMSAxLjQyMSAxLjQyMiA1LjczNi01LjczOC01LjczNi01LjczN3ptMTEuNzY3IDExLjM1NGgxMi4wNjFWMjcuNDA5SDI1Ljg1N3ptMTQuMDcxLTEzLjA3aDIuMDF2Mi4wMWgtMi4wMXYyLjAxMWgyLjAxdjIuMDExaC0yLjAxdjIuMDFoMi4wMXYyLjAxMmgtMi4wMXYyLjAxaDIuMDF2Mi4wMTFoLTIuMDF2LS42OTVjMCAuOTM4LS43NjMgMS43LTEuNjk4IDEuN2guNjkzdjIuMDExaC0yLjAxdi0yLjAxaC0yLjAxdjIuMDFoLTIuMDF2LTIuMDFoLTIuMDF2Mi4wMWgtMi4wMXYtMi4wMWgtMi4wMTF2Mi4wMWgtMi4wMXYtMi4wMWguNjkzYTEuNyAxLjcgMCAwIDEtMS42OTktMS43di42OTRoLTIuMDF2LTIuMDFoMi4wMXYtMi4wMTFoLTIuMDF2LTIuMDExaDIuMDF2LTIuMDFoLTIuMDF2LTIuMDEyaDIuMDF2LTIuMDFoLTIuMDF2LTIuMDExaDIuMDF2LjY5NWMwLS45MzguNzYzLTEuNyAxLjctMS43aC0uNjk0di0yLjAxMWgyLjAxdjIuMDFoMi4wMXYtMi4wMWgyLjAxdjIuMDFoMi4wMXYtMi4wMWgyLjAxdjIuMDFoMi4wMTF2LTIuMDFoMi4wMXYyLjAxaC0uNjkzYy45MzUgMCAxLjY5OC43NjMgMS42OTggMS43em0tNy4wMzUgMjMuNzQ4VjQ0LjVoLTIuMDF2NS42NTJsLTMuNjAxLTMuNjAyLTEuNDIxIDEuNDIyTDMxLjg4NyA1NGw2LjAyNy02LjAyOC0xLjQyMS0xLjQyMnptLTUuNjg4LTMyLjc2NS0xLjI2Ny0xLjU2MkwzMS44ODggMTFsNS45NDkgNC44MjUtMS4yNjcgMS41NjItMy42NzctMi45ODN2Ni45NzNoLTIuMDF2LTYuOTczeiIvPjwvZz48L3N2Zz4=" width="64" height="64"/></symbol>
+<symbol id="i-ec2" viewBox="0 0 64 64"><image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHRpdGxlPkljb24tQXJjaGl0ZWN0dXJlLzQ4L0FyY2hfQW1hem9uLUVDMl80ODwvdGl0bGU+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIj48cGF0aCBmaWxsPSIjZWQ3MTAwIiBkPSJNMCAwaDY0djY0SDB6Ii8+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTIyIDQxaDE5VjIzSDIyem0yMS0xOGgzdjJoLTN2MmgzdjJoLTN2MmgzdjJoLTN2M2gzdjJoLTN2MmgzdjJoLTMuMTM3Yy0uMjU1LjU4Ny0uODQgMS0xLjUxOSAxSDQxdjNoLTJ2LTNoLTJ2M2gtMnYtM2gtMnYzaC0ydi0zaC0ydjNoLTJ2LTNoLTN2M2gtMnYtM2gtLjM0NGExLjY2IDEuNjYgMCAwIDEtMS41MTktMUgxOHYtMmgydi0yaC0ydi0yaDJ2LTNoLTJ2LTJoMnYtMmgtMnYtMmgydi0yaC0ydi0yaDJ2LS4zNDRjMC0uOTEzLjc0My0xLjY1NiAxLjY1Ni0xLjY1NkgyMnYtM2gydjNoM3YtM2gydjNoMnYtM2gydjNoMnYtM2gydjNoMnYtM2gydjNoLjM0NGMuOTEzIDAgMS42NTYuNzQzIDEuNjU2IDEuNjU2ek0zMiA1MkgxMlYzMmg0di0yaC00LjE1N0ExLjg0NSAxLjg0NSAwIDAgMCAxMCAzMS44NDN2MjAuMzE0YzAgMS4wMTYuODI2IDEuODQzIDEuODQzIDEuODQzaDIwLjMxNEExLjg0NSAxLjg0NSAwIDAgMCAzNCA1Mi4xNTdWNDhoLTJ6bTIyLTQwLjE1N3YyMC4zMTRBMS44NDUgMS44NDUgMCAwIDEgNTIuMTU3IDM0SDQ4di0yaDRWMTJIMzJ2NGgtMnYtNC4xNTdjMC0xLjAxNi44MjYtMS44NDMgMS44NDMtMS44NDNoMjAuMzE0YzEuMDE3IDAgMS44NDMuODI3IDEuODQzIDEuODQzIi8+PC9nPjwvc3ZnPg==" width="64" height="64"/></symbol>
+<symbol id="i-iam" viewBox="0 0 64 64"><image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHRpdGxlPkljb24tQXJjaGl0ZWN0dXJlLzQ4L0FyY2hfQVdTLUlkZW50aXR5LWFuZC1BY2Nlc3MtTWFuYWdlbWVudF80ODwvdGl0bGU+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIj48cGF0aCBmaWxsPSIjZGQzNDRjIiBkPSJNMCAwaDY0djY0SDB6Ii8+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTEyIDQ3aDQwVjE4SDEyem00Mi0zMHYzMWExIDEgMCAwIDEtMSAxSDExYTEgMSAwIDAgMS0xLTFWMTdhMSAxIDAgMCAxIDEtMWg0MmExIDEgMCAwIDEgMSAxTTM1IDM5aDEydi0ySDM1em0xMC00aDR2LTJoLTR6bS0xMCAwaDZ2LTJoLTZ6bS0xMi41IDIuNWEuNS41IDAgMSAwIDEuMDAyLS4wMDIuNS41IDAgMCAwLTEuMDAyLjAwMm0zIDBhMi41IDIuNSAwIDAgMS0xLjUgMi4yODhWNDJoLTJ2LTIuMjEyYTIuNSAyLjUgMCAwIDEtMS41LTIuMjg4YzAtMS4zNzggMS4xMjEtMi41IDIuNS0yLjVzMi41IDEuMTIyIDIuNSAyLjVNMTYgNDIuOTk1IDI5Ljk5NSA0M2wuMDAxLTJIMjd2LTJoMi45OTdsLjAwMS0ySDI3di0yaDIuOTk5TDMwIDMzLjAwNSAxNi4wMDUgMzN6bTItMTEuOTk0IDEwLjAwMS4wMDMuMDAxLTUuMDA0YzAtMS4wMjQtLjgwMi0xLjcyNy0xLjI4LTIuMDU1LS44NzUtLjYtMi41NDgtLjk0NS0zLjcyLS45NDVIMjNjLTIuMTI3IDAtNC45OTcgMS4yMzItNC45OTggM3ptLTMuNzA3IDEzLjdhMSAxIDAgMCAxLS4yOTMtLjcwN0wxNC4wMDUgMzJhMSAxIDAgMCAxIDEtMUgxNmwuMDAyLTVjLjAwMS0zLjA4OSAzLjg3NC01IDYuOTk4LTVoLjAwMmMxLjU2NSAwIDMuNjUxLjQ3MyA0Ljg1MiAxLjI5NSAxLjM4NS45NTEgMi4xNDkgMi4yNjcgMi4xNDggMy43MDVsLS4wMDEgNS4wMDUuOTk5LjAwMWExIDEgMCAwIDEgMSAxTDMxLjk5NSA0NGExIDEgMCAwIDEtMSAxTDE1IDQ0Ljk5NGExIDEgMCAwIDEtLjcwNy0uMjkzTTQ3IDMwaDJ2LTJoLTJ6bS0xMiAwaDl2LTJoLTl6Ii8+PC9nPjwvc3ZnPg==" width="64" height="64"/></symbol>
+<symbol id="i-vpc" viewBox="0 0 64 64"><image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHRpdGxlPkljb24tQXJjaGl0ZWN0dXJlLzQ4L0FyY2hfQW1hem9uLVZpcnR1YWwtUHJpdmF0ZS1DbG91ZF80ODwvdGl0bGU+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIj48cGF0aCBmaWxsPSIjOGM0ZmZmIiBkPSJNMCAwaDY0djY0SDB6Ii8+PHBhdGggZmlsbD0iI2ZmZiIgZD0ibTQ4IDMzLjk3Ny0zLjUwMS0xLjQ2OXYxNC4zN2MzLjQwNy0uNzMgMy40OTktNC42OTcgMy41MDEtNC44ODN6bS01LjUwMSAxMi45NDZWMzIuNTA4TDM5IDMzLjk3OHY4LjAyNmMuMDA4LjQ2Mi4xODMgNC4zMzUgMy40OTkgNC45Mm0uNjEzLTE2Ljg0YTEgMSAwIDAgMSAuNzc0LS4wMDJsNS41MDEgMi4zMWExIDEgMCAwIDEgLjYxMy45MjF2OC42OTJjLS4wMjIgMi40MjctMS40MzggNy02LjYzIDctNC45NzcgMC02LjM0NC00LjU3Mi02LjM3LTYuOTg5di04LjcwM2MwLS40MDMuMjQxLS43NjYuNjEzLS45MjJ6bTguODg4LjcxLTguNTA4LTMuN0wzNSAzMC42Njd2MTAuMzU3Yy0uMDAxLjA2NS0uMDM3IDQuOTg0IDIuODA3IDcuODcgMS4zOCAxLjQgMy4yNTIgMi4xMSA1LjU2MyAyLjExIDguNDM4IDAgOC42MjYtOS41OCA4LjYzLTkuOTg3em0yLS42NTd2MTAuODljLS4wMjcgNC4xNDctMi4yODQgMTEuOTc4LTEwLjYzIDExLjk3OC0yLjg3MiAwLTUuMjI1LS45MTQtNi45OTctMi43MTYtMy40MzItMy40OS0zLjM3Ny05LjA0NS0zLjM3My05LjI4VjMwLjAwNGExIDEgMCAwIDEgLjYxMi0uOTIybDkuNDk5LTRhMSAxIDAgMCAxIC43ODYuMDA1bDkuNTAxIDQuMTMyYTEgMSAwIDAgMSAuNjAyLjkxN20tMzUgNy44NjhoMTF2MkgxOWMtNC43ODQgMC04LjcyOS0zLjUyLTguOTgtOC4wMTZhNiA2IDAgMCAxLS4wMi0uNjAzYzAtNS4yOTkgMy42NTQtNy4zNDcgNS45MTktOC4xMDdhOCA4IDAgMCAxLS4wMjgtLjY1MmMwLTQuNTg3IDIuNzY3LTguOTI1IDYuNzMtMTAuNTQ3IDQuOTU5LTIuMDMgMTAuNjE0LTEuMTQyIDE0LjA3NCAyLjIwNiAxLjAyMy45OTcgMS45MDkgMi4zMTEgMi42NDggMy45MjEuOTU2LS43ODQgMi4wNDktMS4yMDIgMy4xOC0xLjIwMiAyLjcxMSAwIDUuNzU4IDIuMjkyIDYuMzc3IDYuMDU4IDIuMTY5LjI4MiA0LjAzNiAxLjU3NyA0Ljk5NiAzLjUybC0xLjc5Mi44ODdjLS43NjQtMS41NDQtMi4yOTgtMi40NjUtNC4xMDQtMi40NjVhMSAxIDAgMCAxLS45OTgtLjk0Yy0uMTk1LTMuMzAyLTIuNzI3LTUuMDYtNC40NzktNS4wNi0uOTczIDAtMS45NDEuNTctMi43MjYgMS42MDRhLjk5OS45OTkgMCAwIDEtMS43MzUtLjI2Yy0uNzM1LTIuMDAyLTEuNjY0LTMuNTU5LTIuNzYtNC42MjgtMi44OTYtMi44MDMtNy42ODctMy41MjQtMTEuOTIzLTEuNzktMy42MDQgMS40NzUtNS40ODggNS40OTEtNS40ODggOC42OTYgMCAuNC4wNTYuODc3LjEwMiAxLjI2YTEgMSAwIDAgMS0uNzUzIDEuMDljLTEuOTU3LjQ4My01LjI0IDEuOTYxLTUuMjQgNi40MSAwIC4xNS0uMDAyLjMuMDEzLjQ1LjE5NiAzLjQ3NiAzLjI2MyA2LjE2OCA2Ljk4NyA2LjE2OCIvPjwvZz48L3N2Zz4=" width="64" height="64"/></symbol>
+<marker id="m-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
+<marker id="m-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fbbf24"/></marker>
+<marker id="m-gr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#34d399"/></marker>
+<marker id="m-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fb7185"/></marker>
+<marker id="m-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#22d3ee"/></marker>
+</defs>
+<style>
+text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.t{font-size:14px;font-weight:700}
+.s{font-size:11px;fill:#cbd5e1}
+.lbl{font-size:11px;fill:#94a3b8}
+.h1{font-size:22px;font-weight:700;fill:#e2e8f0}
+.h2{font-size:12.5px;fill:#94a3b8}
+.arrow{fill:none;stroke-width:1.5}
+.flow{stroke-dasharray:6 6;animation:flow 1.2s linear infinite}
+.enforce{stroke-dasharray:10 6;animation:flow 1.6s linear infinite,pulse 3.2s ease-in-out infinite}
+.trigger{animation:blink 1.4s steps(2,start) infinite}
+@keyframes flow{to{stroke-dashoffset:-24}}
+@keyframes pulse{0%,100%{stroke-opacity:.45;stroke-width:1.5}50%{stroke-opacity:1;stroke-width:3}}
+@keyframes blink{to{visibility:hidden}}
+@media (prefers-reduced-motion: reduce){.flow,.enforce,.trigger{animation:none}}
+</style>
+<rect width="100%" height="100%" fill="#020617"/>
+<rect width="100%" height="100%" fill="url(#grid)"/>
+<text x="600" y="42" text-anchor="middle" class="h1">Terraform + Ansible AWS three-tier</text>
+<text x="600" y="66" text-anchor="middle" class="h2">ALB → autoscaling group (2–4) → nginx, with Ansible configuring each new instance as it appears</text>
+
+<rect x="290" y="95" width="870" height="530" rx="12" fill="none" stroke="#fbbf24" stroke-opacity=".7" stroke-width="1.5" stroke-dasharray="8,4"/>
+<use href="#i-aws" x="302" y="101" width="20" height="20"/><text x="328" y="116" class="lbl" fill="#fbbf24" style="fill:#fbbf24">AWS · us-east-1 · static site</text>
+<rect x="310" y="130" width="830" height="480" rx="12" fill="none" stroke="#94a3b8" stroke-opacity=".7" stroke-width="1.5" stroke-dasharray="8,4"/>
+<use href="#i-vpc" x="322" y="136" width="20" height="20"/><text x="348" y="151" class="lbl">VPC</text>
+
+<g><rect x="600" y="170" width="520" height="420" rx="6" fill="#0f172a"/>
+<rect x="600" y="170" width="520" height="420" rx="6" fill="rgba(52,211,153,0.1)" stroke="#34d399" stroke-width="1.5"/>
+<use href="#i-asg" x="612" y="178" width="22" height="22"/><text x="642" y="194" class="t" fill="#34d399">Auto Scaling Group · 2–4 instances</text></g>
+
+<line x1="30" y1="322" x2="1170" y2="322" stroke="#64748b" stroke-width="1" stroke-dasharray="2,5"/>
+<text x="40" y="314" class="lbl">▲ Terraform: above the OS</text>
+<text x="40" y="340" class="lbl">▼ Ansible: below it</text>
+
+<path d="M440 80V198" class="arrow flow" stroke="#34d399" marker-end="url(#m-gr)"/>
+<text x="450" y="186" class="lbl">HTTP</text>
+<path d="M250 220H306" class="arrow flow" stroke="#94a3b8" marker-end="url(#m-g)"/>
+<path d="M440 270V410H606" class="arrow flow" stroke="#34d399" marker-end="url(#m-gr)"/>
+<text x="450" y="400" class="lbl">→ nginx</text>
+<path d="M735 274V356" class="arrow flow" stroke="#fbbf24" marker-end="url(#m-a)"/>
+<text x="743" y="300" class="lbl">launches</text>
+<path d="M985 274V356" class="arrow" stroke="#fb7185" stroke-dasharray="4,4" marker-end="url(#m-r)"/>
+<text x="993" y="300" class="lbl">attached</text>
+<path d="M250 455H606" class="arrow enforce" stroke="#94a3b8" marker-end="url(#m-g)"/>
+<text x="322" y="476" class="lbl">configures each new instance</text>
+<text x="322" y="490" class="lbl">as it appears</text>
+
+<g class="node ">
+<rect x="40" y="175" width="210" height="100" rx="6" fill="#0f172a"/>
+<rect x="40" y="175" width="210" height="100" rx="6" fill="rgba(148,163,184,0.32)" stroke="#94a3b8" stroke-width="1.5"/>
+<use href="#i-tf" x="52" y="187" width="30" height="30"/>
+<text x="92" y="201" class="t" fill="#94a3b8">Terraform</text>
+<text x="92" y="219" class="s">above the OS:</text>
+<text x="92" y="234" class="s">VPC · ALB</text>
+<text x="92" y="249" class="s">launch template</text>
+<text x="92" y="264" class="s">ASG · IAM role</text>
+</g>
+<g class="node enforce-node">
+<rect x="40" y="405" width="210" height="80" rx="6" fill="#0f172a"/>
+<rect x="40" y="405" width="210" height="80" rx="6" fill="rgba(148,163,184,0.32)" stroke="#94a3b8" stroke-width="1.5"/>
+<use href="#i-ans" x="52" y="417" width="30" height="30"/>
+<text x="92" y="431" class="t" fill="#94a3b8">Ansible</text>
+<text x="92" y="449" class="s">below the OS:</text>
+<text x="92" y="464" class="s">nginx on each</text>
+<text x="92" y="479" class="s">instance</text>
+</g>
+<g class="node ">
+<rect x="340" y="200" width="200" height="70" rx="6" fill="#0f172a"/>
+<rect x="340" y="200" width="200" height="70" rx="6" fill="rgba(52,211,153,0.32)" stroke="#34d399" stroke-width="1.5"/>
+<use href="#i-alb" x="352" y="212" width="30" height="30"/>
+<text x="392" y="226" class="t" fill="#34d399">ALB</text>
+<text x="392" y="244" class="s">→ Auto Scaling Group</text>
+</g>
+<g class="node ">
+<rect x="620" y="210" width="230" height="64" rx="6" fill="#0f172a"/>
+<rect x="620" y="210" width="230" height="64" rx="6" fill="rgba(251,191,36,0.32)" stroke="#fbbf24" stroke-width="1.5"/>
+<use href="#i-ec2" x="632" y="222" width="30" height="30"/>
+<text x="672" y="236" class="t" fill="#fbbf24">launch template</text>
+<text x="672" y="254" class="s">owned by Terraform</text>
+</g>
+<g class="node ">
+<rect x="870" y="210" width="230" height="64" rx="6" fill="#0f172a"/>
+<rect x="870" y="210" width="230" height="64" rx="6" fill="rgba(251,113,133,0.32)" stroke="#fb7185" stroke-width="1.5"/>
+<use href="#i-iam" x="882" y="222" width="30" height="30"/>
+<text x="922" y="236" class="t" fill="#fb7185">IAM role</text>
+<text x="922" y="254" class="s">owned by Terraform</text>
+</g>
+<rect x="610" y="358" width="500" height="134" rx="12" fill="none" stroke="#fb7185" stroke-width="1.5" stroke-dasharray="4,4"/>
+<text x="622" y="374" class="lbl" style="fill:#fb7185">instance IAM role</text>
+<rect x="620" y="384" width="115" height="96" rx="6" fill="#0f172a"/>
+<rect x="620" y="384" width="115" height="96" rx="6" fill="rgba(34,211,238,0.32)" stroke="#22d3ee" stroke-width="1.5"/>
+<g><use href="#i-ec2" x="630" y="394" width="26" height="26"/><use href="#i-nginx" x="662" y="396" width="22" height="22"/><text x="630" y="442" class="t" fill="#22d3ee">instance</text><text x="630" y="460" class="s">nginx</text></g>
+<rect x="745" y="384" width="115" height="96" rx="6" fill="#0f172a"/>
+<rect x="745" y="384" width="115" height="96" rx="6" fill="rgba(34,211,238,0.32)" stroke="#22d3ee" stroke-width="1.5"/>
+<g><use href="#i-ec2" x="755" y="394" width="26" height="26"/><use href="#i-nginx" x="787" y="396" width="22" height="22"/><text x="755" y="442" class="t" fill="#22d3ee">instance</text><text x="755" y="460" class="s">nginx</text></g>
+<rect x="870" y="384" width="115" height="96" rx="6" fill="#0f172a"/>
+<rect x="870" y="384" width="115" height="96" rx="6" fill="rgba(34,211,238,0.08)" stroke="#22d3ee" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="5,4"/>
+<g opacity=".45"><use href="#i-ec2" x="880" y="394" width="26" height="26"/><use href="#i-nginx" x="912" y="396" width="22" height="22"/><text x="880" y="442" class="t" fill="#22d3ee">instance</text><text x="880" y="460" class="s">nginx</text></g>
+<rect x="995" y="384" width="115" height="96" rx="6" fill="#0f172a"/>
+<rect x="995" y="384" width="115" height="96" rx="6" fill="rgba(34,211,238,0.08)" stroke="#22d3ee" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="5,4"/>
+<g opacity=".45"><use href="#i-ec2" x="1005" y="394" width="26" height="26"/><use href="#i-nginx" x="1037" y="396" width="22" height="22"/><text x="1005" y="442" class="t" fill="#22d3ee">instance</text><text x="1005" y="460" class="s">nginx</text></g>
+<text x="870" y="507" class="lbl">dashed = scale-out, up to 4</text>
+<circle cx="852" cy="388" r="6" fill="#fb7185" class="trigger"/>
+<circle cx="632" cy="528" r="5" fill="#fb7185" class="trigger"/>
+<text x="646" y="532" class="s">instance replaced without a human →</text>
+<text x="646" y="550" class="s">Ansible configures it as it appears,</text>
+<text x="646" y="568" class="s">so it comes back configured</text>
+
+<g><text x="40" y="650" class="t" fill="#e2e8f0">LEGEND</text>
+<rect x="40" y="664" width="16" height="12" rx="3" fill="rgba(148,163,184,0.35)" stroke="#94a3b8" stroke-width="1.5"/><text x="64" y="674" class="s">external / tooling</text>
+<rect x="225" y="664" width="16" height="12" rx="3" fill="rgba(251,191,36,0.35)" stroke="#fbbf24" stroke-width="1.5"/><text x="249" y="674" class="s">cloud / managed</text>
+<rect x="410" y="664" width="16" height="12" rx="3" fill="rgba(52,211,153,0.35)" stroke="#34d399" stroke-width="1.5"/><text x="434" y="674" class="s">compute / delivery</text>
+<rect x="595" y="664" width="16" height="12" rx="3" fill="rgba(251,113,133,0.35)" stroke="#fb7185" stroke-width="1.5"/><text x="619" y="674" class="s">identity / policy</text>
+<rect x="780" y="664" width="16" height="12" rx="3" fill="rgba(34,211,238,0.35)" stroke="#22d3ee" stroke-width="1.5"/><text x="804" y="674" class="s">workload</text>
+<rect x="40" y="690" width="28" height="12" rx="3" fill="none" stroke="#fbbf24" stroke-dasharray="8,4" stroke-width="1.5"/><text x="76" y="700" class="s">region / zone</text>
+<rect x="225" y="690" width="28" height="12" rx="3" fill="none" stroke="#fb7185" stroke-dasharray="4,4" stroke-width="1.5"/><text x="261" y="700" class="s">security boundary</text>
+<line x1="410" y1="696" x2="440" y2="696" stroke="#34d399" stroke-width="1.5" stroke-dasharray="6 6"/><text x="448" y="700" class="s">request / provisioning flow</text>
+<line x1="670" y1="696" x2="700" y2="696" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="10 6"/><text x="708" y="700" class="s">Ansible configuration (pulse)</text>
+<circle cx="933" cy="696" r="5" fill="#fb7185"/><text x="945" y="700" class="s">trigger: new instance</text>
+<text x="40" y="734" class="lbl">diagram of the design; no measurements claimed here (2–4 is the ASG size range stated on the card)</text>
+</g>
+</svg>

@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-labelledby="ttl dsc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+<title id="ttl">homelab detection &amp; response</title>
+<desc id="dsc">Wazuh agents on three cluster nodes report to a Wazuh 4.14 single-node stack in Docker Compose on a dedicated sensor VM; a systemd timer runs a Suricata sweep every 10 minutes; Wazuh findings, Suricata alerts and Falco runtime-rule findings from 2 of 3 nodes enter the ticket intake.</desc>
+<defs>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1e293b" stroke-width="0.5"/></pattern>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#cbd5e1"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fb7185"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
+<style>
+.flow{stroke-dasharray:6 6;animation:flow 1.2s linear infinite}
+.enforce{stroke-dasharray:6 6;animation:flow 1.6s linear infinite,pulse 3s ease-in-out infinite}
+.blink{animation:blink 1.4s steps(2,start) infinite}
+@keyframes flow{to{stroke-dashoffset:-24}}
+@keyframes pulse{0%,100%{stroke-opacity:.35;stroke-width:1.5}50%{stroke-opacity:1;stroke-width:3}}
+@keyframes blink{50%{opacity:.15}}
+@media (prefers-reduced-motion: reduce){.flow,.enforce,.blink{animation:none}}
+</style>
+</defs>
+<rect width="1200" height="800" fill="#020617"/><rect width="1200" height="800" fill="url(#grid)"/>
+<text x="600" y="42" font-size="22" fill="#f8fafc" text-anchor="middle" font-weight="bold">homelab detection &amp; response</text>
+<text x="600" y="66" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="normal">Wazuh SIEM and Suricata sweeps on a dedicated sensor VM</text>
+<rect x="20" y="90" width="1160" height="570" rx="12" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="8,4"/>
+<text x="36" y="110" font-size="12" fill="#94a3b8" text-anchor="start" font-weight="normal">homelab</text>
+<rect x="40" y="120" width="380" height="520" rx="12" fill="none" stroke="#22d3ee" stroke-opacity="0.6" stroke-width="1.5" stroke-dasharray="8,4"/>
+<text x="56" y="140" font-size="12" fill="#22d3ee" text-anchor="start" font-weight="bold">cluster nodes</text>
+<rect x="470" y="120" width="430" height="480" rx="12" fill="none" stroke="#fb7185" stroke-width="1.5" stroke-dasharray="4,4"/>
+<text x="486" y="140" font-size="12" fill="#fb7185" text-anchor="start" font-weight="bold">dedicated sensor VM · host + network detection</text>
+<path class="flow" d="M390 204H440V230H508" fill="none" stroke="#cbd5e1" stroke-width="1.5" marker-end="url(#ah)"/>
+<path class="flow" d="M390 364H440V230H508" fill="none" stroke="#cbd5e1" stroke-width="1.5" marker-end="url(#ah)"/>
+<path class="flow" d="M390 524H440V230H508" fill="none" stroke="#cbd5e1" stroke-width="1.5" marker-end="url(#ah)"/>
+<path class="flow" d="M680 230H920V330H958" fill="none" stroke="#cbd5e1" stroke-width="1.5" marker-end="url(#ah)"/>
+<path class="flow" d="M680 468H930V360H958" fill="none" stroke="#cbd5e1" stroke-width="1.5" marker-end="url(#ah)"/>
+<path class="enforce" d="M90 258H58V625H1060V392" fill="none" stroke="#fb7185" stroke-width="1.5" marker-end="url(#ahr)"/>
+<path class="enforce" d="M90 418H58" fill="none" stroke="#fb7185" stroke-width="1.5"/>
+<path d="M595 260V318" fill="none" stroke="#cbd5e1" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M680 350H698" fill="none" stroke="#cbd5e1" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M420 585H540V498" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3,3" marker-end="url(#ahg)"/>
+<path class="flow" d="M700 545H640V498" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ahg)"/>
+<text x="446" y="222" font-size="10" fill="#cbd5e1" text-anchor="start" font-weight="normal">FIM · SCA</text>
+<text x="780" y="222" font-size="10" fill="#cbd5e1" text-anchor="start" font-weight="normal">findings</text>
+<text x="786" y="460" font-size="10" fill="#cbd5e1" text-anchor="start" font-weight="normal">alerts</text>
+<text x="430" y="578" font-size="10" fill="#94a3b8" text-anchor="start" font-weight="normal">network</text>
+<text x="600" y="618" font-size="10" fill="#fb7185" text-anchor="start" font-weight="normal">Falco findings → ticket</text>
+<rect x="70" y="150" width="330" height="140" rx="6" fill="#0f172a"/><rect x="70" y="150" width="330" height="140" rx="6" fill="#22d3ee" fill-opacity="0.12" stroke="#22d3ee" stroke-width="1.5"/>
+<text x="84" y="170" font-size="12" fill="#22d3ee" text-anchor="start" font-weight="bold">node 1</text>
+<rect x="90" y="182" width="300" height="44" rx="6" fill="#0f172a"/><rect x="90" y="182" width="300" height="44" rx="6" fill="#fb7185" fill-opacity="0.35" stroke="#fb7185" stroke-width="1.5"/>
+<text x="102" y="200" font-size="12" fill="#f8fafc" text-anchor="start" font-weight="bold">Wazuh agent</text>
+<text x="102" y="217" font-size="9" fill="#fecdd3" text-anchor="start" font-weight="normal">file-integrity monitoring · config assessment</text>
+<rect x="90" y="238" width="200" height="40" rx="6" fill="#0f172a"/><rect x="90" y="238" width="200" height="40" rx="6" fill="#fb7185" fill-opacity="0.35" stroke="#fb7185" stroke-width="1.5"/>
+<image x="98" y="246" width="24" height="24" href="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjZmI3MTg1IiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+RmFsY288L3RpdGxlPjxwYXRoIGQ9Ik0yLjgxMiAwYy0uMjMuMDEyLS40MTYuMTEyLS41MDMuMzI5LS4xNTUuMzgyLjA0My42Ni4yOTguOTE2bDEwLjE4NiAxMC4xN2MuMTYuMTYuMzM2LjMxLjUyMy4zN2wuNzQyLS43NDJjLS4wNi0uMTg3LS4yMTItLjM2My0uMzczLS41MjNDMTAuMjkxIDcuMTI5IDYuODk3IDMuNzM5IDMuNS4zNSAzLjMxLjE2IDMuMTA3LS4wMSAyLjgxMiAwWm0uOTUgNC40ODVhLjU0My41NDMgMCAwIDAtLjQzNC4xNzhjLS4yNjUuMjYyLS4yNDYuNTczLS4wMzcuODY3LjA5NC4xMjguMTk4LjI0OC4zMTIuMzYgMi40MzkgMi40MzYgNC44OCA0Ljg3IDcuMzIzIDcuMzAyLjE2NS4xNjQuMzYzLjMzMy41NzguNDA0bC43MzgtLjczOGMtLjA5NC0uMjY4LS4zMTYtLjQ0Ny0uNTEtLjY0MWE0ODMxLjQ2IDQ4MzEuMzE1IDAgMCAwLTYuMjQ2LTYuMjRjLS40MzEtLjQzLS44NjEtLjg2NS0xLjMwNi0xLjI4MWEuNzExLjcxMSAwIDAgMC0uNDE4LS4yMTFaTTE5LjMzIDguMjYyYS4zMDEuMzAxIDAgMCAwLS4yMTMuMDc4Yy0xLjcwOCAxLjY5OS0zLjQxNyAzLjM5NS01LjEyNyA1LjA5MmwtOC4wMjcgOC4wMTQtLjAyLS4wMmE1Ni41IDU2LjQ5OCAwIDAgMC0xLjM2IDEuNDAxYy0uMjMzLjI1LS4zMi41Ny0uMDUuODYuMjgyLjMwMy42MjMuMjg0LjkzNC4wNTQuMjMzLS4xNzIuNDM0LS4zODguNjQtLjU5NGwuNTQzLS41NCAxLjUwNi0xLjUwM2MzLjY1Ni0zLjY0NyA3LjMwNy03LjI5OCAxMC45NTMtMTAuOTU1bDIuNjM3LS40NmMtLjM3Ny0uMzgtMS43OTQtMS40NC0yLjQxNi0xLjQyN1ptLTE0Ljc4LjgwM2EuNTgyLjU4MiAwIDAgMC0uMzQ1LjE5M2MtLjIwOC4yMjgtLjIwNi40OTItLjA0NS43MzMuMTUuMjE3LjMyLjQyLjUwOC42MDVhNzczLjE1MiA3NzMuMTI5IDAgMCAwIDMuNDg2IDMuNDg0Yy4zOTQuMzkzLjc4Ny43ODcgMS4xOTUgMS4xNjQuMDkuMDg3LjIuMTUuMzIuMTg0bC43NzQtLjc3NGMtLjA1LS4xOTgtLjE4NC0uMzU2LS4zMzItLjUwM2EzMDA4LjE1IDMwMDguMDYgMCAwIDAtNC43MjQtNC43MTUgMS40NDMgMS40NDMgMCAwIDAtLjQ1Mi0uMzE1LjcyNS43MjUgMCAwIDAtLjM4NC0uMDU2Wm0xNS4xMzcgMi41NmMtLjI3LjAxOC0uNDg1LjIwOC0uNjg3LjQxbC05Ljg2IDkuODQ0LS43MjYuNzI0Yy0uMTc0LjE3NS0uMzUyLjM2Ny0uNDA4LjU3NS0uMDQ1LjE2NC0uMDEzLjM0LjE1Ni41MjEuNDIzLjQ1NS44Mi4xMyAxLjE1NC0uMjA1IDMuNTY4LTMuNTU5IDcuMTM0LTcuMTE3IDEwLjctMTAuNjguMTY5LS4xNjguMzM5LS4zNC4zNTctLjZhLjU2Mi41NjIgMCAwIDAtLjM5NS0uNTQyLjcxLjcxIDAgMCAwLS4yOS0uMDQ2em0uMDU3IDMuNThjLS4yMjYuMDEyLS40MzguMTc4LS42MjUuMzY0LTEuMzU3IDEuMzQ2LTIuNzA2IDIuNzAyLTQuMDYzIDQuMDUtLjQ3NC40Ny0uNDUyLjkxLjAxOCAxLjM3Ljc5Ni43ODIgMS41OSAxLjU2NSAyLjM2MyAyLjM3LjQzMy40NS45MDcuNzMyIDEuNTE4LjYxMy4xNC4wMS4yNDkuMDMuMzUzLjAyLjQ0Ni0uMDQyIDEuMDEtLjAxMiAxLjAyNC0uNjI2LjAxNC0uNjMzLS41MzUtLjYzNi0uOTk1LS42MTktLjQ2Ni4wMTctLjgwOS0uMTc0LTEuMTE5LS41LS40NzYtLjUtLjk1Mi0xLjAwNC0xLjQ2Ni0xLjQ2My0uNDU2LS40MDYtLjM5MS0uNzAzLjAyMy0xLjEgMS4wOTEtMS4wNSAyLjE1Mi0yLjEzMiAzLjIxNy0zLjIwNy4zMTQtLjMxOC41OTMtLjY5Ny4xNy0xLjA5Ni0uMTQzLS4xMzQtLjI4My0uMTgzLS40MTgtLjE3NnoiLz48L3N2Zz4="/>
+<text x="130" y="256" font-size="12" fill="#f8fafc" text-anchor="start" font-weight="bold">Falco</text>
+<text x="130" y="271" font-size="9" fill="#fecdd3" text-anchor="start" font-weight="normal">runtime rules</text>
+<rect x="70" y="310" width="330" height="140" rx="6" fill="#0f172a"/><rect x="70" y="310" width="330" height="140" rx="6" fill="#22d3ee" fill-opacity="0.12" stroke="#22d3ee" stroke-width="1.5"/>
+<text x="84" y="330" font-size="12" fill="#22d3ee" text-anchor="start" font-weight="bold">node 2</text>
+<rect x="90" y="342" width="300" height="44" rx="6" fill="#0f172a"/><rect x="90" y="342" width="300" height="44" rx="6" fill="#fb7185" fill-opacity="0.35" stroke="#fb7185" stroke-width="1.5"/>
+<text x="102" y="360" font-size="12" fill="#f8fafc" text-anchor="start" font-weight="bold">Wazuh agent</text>
+<text x="102" y="377" font-size="9" fill="#fecdd3" text-anchor="start" font-weight="normal">file-integrity monitoring · config assessment</text>
+<rect x="90" y="398" width="200" height="40" rx="6" fill="#0f172a"/><rect x="90" y="398" width="200" height="40" rx="6" fill="#fb7185" fill-opacity="0.35" stroke="#fb7185" stroke-width="1.5"/>
+<image x="98" y="406" width="24" height="24" href="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjZmI3MTg1IiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+RmFsY288L3RpdGxlPjxwYXRoIGQ9Ik0yLjgxMiAwYy0uMjMuMDEyLS40MTYuMTEyLS41MDMuMzI5LS4xNTUuMzgyLjA0My42Ni4yOTguOTE2bDEwLjE4NiAxMC4xN2MuMTYuMTYuMzM2LjMxLjUyMy4zN2wuNzQyLS43NDJjLS4wNi0uMTg3LS4yMTItLjM2My0uMzczLS41MjNDMTAuMjkxIDcuMTI5IDYuODk3IDMuNzM5IDMuNS4zNSAzLjMxLjE2IDMuMTA3LS4wMSAyLjgxMiAwWm0uOTUgNC40ODVhLjU0My41NDMgMCAwIDAtLjQzNC4xNzhjLS4yNjUuMjYyLS4yNDYuNTczLS4wMzcuODY3LjA5NC4xMjguMTk4LjI0OC4zMTIuMzYgMi40MzkgMi40MzYgNC44OCA0Ljg3IDcuMzIzIDcuMzAyLjE2NS4xNjQuMzYzLjMzMy41NzguNDA0bC43MzgtLjczOGMtLjA5NC0uMjY4LS4zMTYtLjQ0Ny0uNTEtLjY0MWE0ODMxLjQ2IDQ4MzEuMzE1IDAgMCAwLTYuMjQ2LTYuMjRjLS40MzEtLjQzLS44NjEtLjg2NS0xLjMwNi0xLjI4MWEuNzExLjcxMSAwIDAgMC0uNDE4LS4yMTFaTTE5LjMzIDguMjYyYS4zMDEuMzAxIDAgMCAwLS4yMTMuMDc4Yy0xLjcwOCAxLjY5OS0zLjQxNyAzLjM5NS01LjEyNyA1LjA5MmwtOC4wMjcgOC4wMTQtLjAyLS4wMmE1Ni41IDU2LjQ5OCAwIDAgMC0xLjM2IDEuNDAxYy0uMjMzLjI1LS4zMi41Ny0uMDUuODYuMjgyLjMwMy42MjMuMjg0LjkzNC4wNTQuMjMzLS4xNzIuNDM0LS4zODguNjQtLjU5NGwuNTQzLS41NCAxLjUwNi0xLjUwM2MzLjY1Ni0zLjY0NyA3LjMwNy03LjI5OCAxMC45NTMtMTAuOTU1bDIuNjM3LS40NmMtLjM3Ny0uMzgtMS43OTQtMS40NC0yLjQxNi0xLjQyN1ptLTE0Ljc4LjgwM2EuNTgyLjU4MiAwIDAgMC0uMzQ1LjE5M2MtLjIwOC4yMjgtLjIwNi40OTItLjA0NS43MzMuMTUuMjE3LjMyLjQyLjUwOC42MDVhNzczLjE1MiA3NzMuMTI5IDAgMCAwIDMuNDg2IDMuNDg0Yy4zOTQuMzkzLjc4Ny43ODcgMS4xOTUgMS4xNjQuMDkuMDg3LjIuMTUuMzIuMTg0bC43NzQtLjc3NGMtLjA1LS4xOTgtLjE4NC0uMzU2LS4zMzItLjUwM2EzMDA4LjE1IDMwMDguMDYgMCAwIDAtNC43MjQtNC43MTUgMS40NDMgMS40NDMgMCAwIDAtLjQ1Mi0uMzE1LjcyNS43MjUgMCAwIDAtLjM4NC0uMDU2Wm0xNS4xMzcgMi41NmMtLjI3LjAxOC0uNDg1LjIwOC0uNjg3LjQxbC05Ljg2IDkuODQ0LS43MjYuNzI0Yy0uMTc0LjE3NS0uMzUyLjM2Ny0uNDA4LjU3NS0uMDQ1LjE2NC0uMDEzLjM0LjE1Ni41MjEuNDIzLjQ1NS44Mi4xMyAxLjE1NC0uMjA1IDMuNTY4LTMuNTU5IDcuMTM0LTcuMTE3IDEwLjctMTAuNjguMTY5LS4xNjguMzM5LS4zNC4zNTctLjZhLjU2Mi41NjIgMCAwIDAtLjM5NS0uNTQyLjcxLjcxIDAgMCAwLS4yOS0uMDQ2em0uMDU3IDMuNThjLS4yMjYuMDEyLS40MzguMTc4LS42MjUuMzY0LTEuMzU3IDEuMzQ2LTIuNzA2IDIuNzAyLTQuMDYzIDQuMDUtLjQ3NC40Ny0uNDUyLjkxLjAxOCAxLjM3Ljc5Ni43ODIgMS41OSAxLjU2NSAyLjM2MyAyLjM3LjQzMy40NS45MDcuNzMyIDEuNTE4LjYxMy4xNC4wMS4yNDkuMDMuMzUzLjAyLjQ0Ni0uMDQyIDEuMDEtLjAxMiAxLjAyNC0uNjI2LjAxNC0uNjMzLS41MzUtLjYzNi0uOTk1LS42MTktLjQ2Ni4wMTctLjgwOS0uMTc0LTEuMTE5LS41LS40NzYtLjUtLjk1Mi0xLjAwNC0xLjQ2Ni0xLjQ2My0uNDU2LS40MDYtLjM5MS0uNzAzLjAyMy0xLjEgMS4wOTEtMS4wNSAyLjE1Mi0yLjEzMiAzLjIxNy0zLjIwNy4zMTQtLjMxOC41OTMtLjY5Ny4xNy0xLjA5Ni0uMTQzLS4xMzQtLjI4My0uMTgzLS40MTgtLjE3NnoiLz48L3N2Zz4="/>
+<text x="130" y="416" font-size="12" fill="#f8fafc" text-anchor="start" font-weight="bold">Falco</text>
+<text x="130" y="431" font-size="9" fill="#fecdd3" text-anchor="start" font-weight="normal">runtime rules</text>
+<rect x="70" y="470" width="330" height="140" rx="6" fill="#0f172a"/><rect x="70" y="470" width="330" height="140" rx="6" fill="#22d3ee" fill-opacity="0.12" stroke="#22d3ee" stroke-width="1.5"/>
+<text x="84" y="490" font-size="12" fill="#22d3ee" text-anchor="start" font-weight="bold">node 3</text>
+<rect x="90" y="502" width="300" height="44" rx="6" fill="#0f172a"/><rect x="90" y="502" width="300" height="44" rx="6" fill="#fb7185" fill-opacity="0.35" stroke="#fb7185" stroke-width="1.5"/>
+<text x="102" y="520" font-size="12" fill="#f8fafc" text-anchor="start" font-weight="bold">Wazuh agent</text>
+<text x="102" y="537" font-size="9" fill="#fecdd3" text-anchor="start" font-weight="normal">file-integrity monitoring · config assessment</text>
+<text x="92" y="582" font-size="10" fill="#64748b" text-anchor="start" font-weight="normal">no Falco here (2 of 3 nodes)</text>
+<rect x="490" y="160" width="390" height="250" rx="6" fill="#0f172a"/><rect x="490" y="160" width="390" height="250" rx="6" fill="#34d399" fill-opacity="0.08" stroke="#34d399" stroke-width="1.5" stroke-dasharray="6,3"/>
+<image x="500" y="166" width="20" height="20" href="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMzRkMzk5IiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+RG9ja2VyPC90aXRsZT48cGF0aCBkPSJNMjAuNSA1QTIuNSAyLjUgMCAwIDAgMTggNy41IDIuNSAyLjUgMCAwIDAgMTUuNSA1SDEydjJhMyAzIDAgMCAwIDMgM2gxLjV2MS41SDE1QTQuNSA0LjUgMCAwIDEgMTAuNSA3VjVINGE0IDQgMCAwIDAtNCA0djZhNCA0IDAgMCAwIDQgNGgxMWE0IDQgMCAwIDAgNC00di01aDJhMyAzIDAgMCAwIDMtM1Y1WiIvPjwvc3ZnPg=="/>
+<text x="526" y="181" font-size="11" fill="#34d399" text-anchor="start" font-weight="bold">Docker Compose · Wazuh 4.14 single-node</text>
+<rect x="510" y="200" width="170" height="60" rx="6" fill="#0f172a"/><rect x="510" y="200" width="170" height="60" rx="6" fill="#34d399" fill-opacity="0.35" stroke="#34d399" stroke-width="1.5"/>
+<text x="595.0" y="228" font-size="12" fill="#f8fafc" text-anchor="middle" font-weight="bold">Wazuh manager</text>
+<text x="595.0" y="245" font-size="9" fill="#a7f3d0" text-anchor="middle" font-weight="normal">single-node</text>
+<rect x="510" y="320" width="170" height="60" rx="6" fill="#0f172a"/><rect x="510" y="320" width="170" height="60" rx="6" fill="#34d399" fill-opacity="0.35" stroke="#34d399" stroke-width="1.5"/>
+<text x="595.0" y="348" font-size="12" fill="#f8fafc" text-anchor="middle" font-weight="bold">Wazuh indexer</text>
+<rect x="700" y="320" width="160" height="60" rx="6" fill="#0f172a"/><rect x="700" y="320" width="160" height="60" rx="6" fill="#34d399" fill-opacity="0.35" stroke="#34d399" stroke-width="1.5"/>
+<text x="780.0" y="348" font-size="12" fill="#f8fafc" text-anchor="middle" font-weight="bold">Wazuh dashboard</text>
+<rect x="510" y="440" width="170" height="56" rx="6" fill="#0f172a"/><rect x="510" y="440" width="170" height="56" rx="6" fill="#34d399" fill-opacity="0.35" stroke="#34d399" stroke-width="1.5"/>
+<text x="595" y="463" font-size="12" fill="#f8fafc" text-anchor="middle" font-weight="bold">Suricata sweep</text>
+<text x="595" y="480" font-size="9" fill="#a7f3d0" text-anchor="middle" font-weight="normal">network detection</text>
+<rect x="700" y="520" width="170" height="50" rx="6" fill="#0f172a"/><rect x="700" y="520" width="170" height="50" rx="6" fill="#94a3b8" fill-opacity="0.35" stroke="#94a3b8" stroke-width="1.5"/>
+<circle class="blink" cx="716" cy="545" r="5" fill="#94a3b8"/>
+<text x="730" y="541" font-size="12" fill="#f8fafc" text-anchor="start" font-weight="bold">systemd timer</text>
+<text x="730" y="557" font-size="9" fill="#e2e8f0" text-anchor="start" font-weight="normal">every 10 min</text>
+<rect x="960" y="300" width="200" height="90" rx="6" fill="#0f172a"/><rect x="960" y="300" width="200" height="90" rx="6" fill="#fb923c" fill-opacity="0.35" stroke="#fb923c" stroke-width="1.5"/>
+<text x="1060" y="335" font-size="14" fill="#f8fafc" text-anchor="middle" font-weight="bold">ticket intake</text>
+<text x="1060" y="355" font-size="10" fill="#fed7aa" text-anchor="middle" font-weight="normal">every finding</text>
+<text x="1060" y="370" font-size="10" fill="#fed7aa" text-anchor="middle" font-weight="normal">turned into a ticket</text>
+<rect x="20" y="676" width="780" height="110" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+<text x="34" y="696" font-size="11" fill="#cbd5e1" text-anchor="start" font-weight="bold">LEGEND</text>
+<rect x="34" y="712" width="14" height="14" rx="3" fill="#22d3ee" fill-opacity="0.4" stroke="#22d3ee" stroke-width="1.5"/>
+<text x="56" y="723" font-size="10" fill="#cbd5e1" text-anchor="start" font-weight="normal">workload · cluster nodes</text>
+<rect x="289" y="712" width="14" height="14" rx="3" fill="#fb7185" fill-opacity="0.4" stroke="#fb7185" stroke-width="1.5"/>
+<text x="311" y="723" font-size="10" fill="#cbd5e1" text-anchor="start" font-weight="normal">policy · agents, runtime rules</text>
+<rect x="544" y="712" width="14" height="14" rx="3" fill="#34d399" fill-opacity="0.4" stroke="#34d399" stroke-width="1.5"/>
+<text x="566" y="723" font-size="10" fill="#cbd5e1" text-anchor="start" font-weight="normal">compute · sensor VM services</text>
+<rect x="34" y="734" width="14" height="14" rx="3" fill="#94a3b8" fill-opacity="0.4" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="56" y="745" font-size="10" fill="#cbd5e1" text-anchor="start" font-weight="normal">trigger · systemd timer / traffic</text>
+<rect x="289" y="734" width="14" height="14" rx="3" fill="#fb923c" fill-opacity="0.4" stroke="#fb923c" stroke-width="1.5"/>
+<text x="311" y="745" font-size="10" fill="#cbd5e1" text-anchor="start" font-weight="normal">intake · tickets</text>
+<rect x="544" y="734" width="14" height="14" rx="3" fill="none" stroke="#fb7185" stroke-width="1.5" stroke-dasharray="4,4"/>
+<text x="566" y="745" font-size="10" fill="#cbd5e1" text-anchor="start" font-weight="normal">security boundary (own VM)</text>
+<text x="34" y="774" font-size="10" fill="#fbbf24" text-anchor="start" font-weight="normal">Falco runtime rules on 2 of 3 nodes; 1 false positive traced to the host FIM agent and fixed.</text>
+</svg>

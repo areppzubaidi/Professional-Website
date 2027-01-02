@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 820" width="1280" height="820" role="img" aria-labelledby="ttl dsc">
+<title id="ttl">homelab scan gates — architecture</title>
+<desc id="dsc">Scheduled and push-triggered security scans (Trivy, Nuclei, gitleaks, OWASP ZAP) against container images, Argo CD, Keycloak, Nexus, git history and job-assistant; fixable CVEs become Jira tickets, the rest get a 92-day acceptance.</desc>
+<style>
+text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.t{font-weight:600}
+.s{fill:#cbd5e1;font-size:11px}
+.l{fill:#94a3b8;font-size:10.5px}
+.h{fill:#64748b;font-size:11px;letter-spacing:.12em}
+.flow{stroke-dasharray:6 6;animation:flow 1.2s linear infinite}
+.enf{stroke-dasharray:10 5;animation:flow 1.2s linear infinite,pulse 3s ease-in-out infinite}
+.probe{stroke-dasharray:4 4}
+.dot{animation:blink 1.6s steps(2,start) infinite}
+@keyframes flow{to{stroke-dashoffset:-24}}
+@keyframes pulse{0%,100%{stroke-opacity:.45;stroke-width:1.5}50%{stroke-opacity:1;stroke-width:3}}
+@keyframes blink{50%{opacity:.15}}
+@media (prefers-reduced-motion: reduce){.flow,.enf,.dot{animation:none}}
+</style>
+<defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1e293b" stroke-width="0.5"/></pattern>
+<marker id="ah-94a3b8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
+<marker id="ah-fb7185" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fb7185"/></marker>
+<marker id="ah-22d3ee" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#22d3ee"/></marker>
+<marker id="ah-fbbf24" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fbbf24"/></marker>
+</defs>
+<rect width="1280" height="820" fill="#020617"/><rect width="1280" height="820" fill="url(#grid)"/>
+<text x="40" y="46" class="t" fill="#f8fafc" font-size="24">homelab scan gates</text>
+<text x="40" y="70" fill="#94a3b8" font-size="13">Weekly scans that open tickets, not dashboards</text>
+<text x="40" y="104" class="h">TRIGGERS</text>
+<text x="300" y="104" class="h">SCANNERS</text>
+<text x="620" y="104" class="h">TARGETS</text>
+<text x="1010" y="104" class="h">OUTCOMES</text>
+<rect x="282" y="116" width="256" height="566" rx="12" fill="none" stroke="#fb7185" stroke-width="1.5" stroke-dasharray="4,4" stroke-opacity=".8"/>
+<text x="294" y="674" class="l" fill="#fb7185" style="fill:#fb7185">security boundary · scan gates</text>
+<rect x="600" y="222" width="330" height="128" rx="12" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="8,4"/>
+<text x="612" y="240" class="l">homelab · 3 internal NodePorts</text>
+<rect x="40" y="135" width="190" height="62" rx="6" fill="#0f172a"/>
+<rect x="40" y="135" width="190" height="62" rx="6" fill="#94a3b8" fill-opacity="0.32" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="52" y="161" class="t" fill="#f1f5f9" font-size="12">cron · Mon 04:00</text>
+<text x="52" y="181" class="s">weekly</text>
+<circle cx="218" cy="149" r="4" fill="#94a3b8" class="dot"/>
+<rect x="40" y="262" width="190" height="62" rx="6" fill="#0f172a"/>
+<rect x="40" y="262" width="190" height="62" rx="6" fill="#94a3b8" fill-opacity="0.32" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="52" y="288" class="t" fill="#f1f5f9" font-size="12">cron · Mon 05:00</text>
+<text x="52" y="308" class="s">weekly</text>
+<circle cx="218" cy="276" r="4" fill="#94a3b8" class="dot"/>
+<rect x="40" y="392" width="190" height="62" rx="6" fill="#0f172a"/>
+<rect x="40" y="392" width="190" height="62" rx="6" fill="#94a3b8" fill-opacity="0.32" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="52" y="418" class="t" fill="#f1f5f9" font-size="12">git commit/push</text>
+<text x="52" y="438" class="s">pre-commit + CI</text>
+<circle cx="218" cy="406" r="4" fill="#94a3b8" class="dot"/>
+<rect x="40" y="532" width="190" height="62" rx="6" fill="#0f172a"/>
+<rect x="40" y="532" width="190" height="62" rx="6" fill="#94a3b8" fill-opacity="0.32" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="52" y="558" class="t" fill="#f1f5f9" font-size="12">weekly</text>
+<text x="52" y="578" class="s">schedule</text>
+<circle cx="218" cy="546" r="4" fill="#94a3b8" class="dot"/>
+<rect x="300" y="130" width="220" height="76" rx="6" fill="#0f172a"/>
+<rect x="300" y="130" width="220" height="76" rx="6" fill="#fb7185" fill-opacity="0.32" stroke="#fb7185" stroke-width="1.5"/>
+<image x="310" y="140" width="22" height="22" href="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjZmI3MTg1IiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNNC4zNzUgNy4zMTEgMS45NjIgNS45MThhLjEuMSAwIDAgMSAwLS4xNzRMMTEuODI4LjA0N2EuMzQzLjM0MyAwIDAgMSAuMzQ0IDBsOS44NjQgNS42OTZhLjEuMSAwIDAgMSAwIC4xNzVMMTkuNjI0IDcuMzFhLjk2Mi45NjIgMCAwIDEtLjA1Mi0uMDc0Yy0uOTE0LTEuNDc4LTIuMTI0LTIuNTkyLTMuNTk2LTMuMzEtNC4wODgtMS45OTQtOS4xNjQtLjUwNS0xMS42IDMuMzg1Wk0xMi4yNjIgMjMuODk5di0zLjE0YzUuNjkzLTIuMDg3IDkuMDEtNy43NjYgNy41ODgtMTIuOTg1bDIuNDM2LTEuNDJhLjEuMSAwIDAgMSAuMTUxLjA4OHYxMS42NDVhLjEuMSAwIDAgMS0uMDUuMDg3bC05Ljk3MyA1LjgxMmEuMS4xIDAgMCAxLS4xNTItLjA4N1ptLS41NTktMy4xNDF2My4xNGEuMS4xIDAgMCAxLS4xNTEuMDg2bC05LjkzMy01LjgxYS4xMTQuMTE0IDAgMCAxLS4wNTYtLjA5OVY2LjQzNmEuMS4xIDAgMCAxIC4xNS0uMDg3bDIuNDQgMS40MWMtMS40NTUgNS4zMDcgMS44NDYgMTAuOTkzIDcuNTUgMTNaTTcuMDEzIDguODM0IDQuODA3IDcuNTYxYzIuMzA2LTMuNjY1IDcuMDk0LTUuMDY2IDEwLjk1LTMuMTg2IDEuMzg1LjY3NiAyLjUyNiAxLjcyNyAzLjM5IDMuMTI0bC4wNC4wNjItMi4xOTUgMS4yNjhhNS41NyA1LjU3IDAgMCAwLTIuNDI5LTIuMzA3Yy0yLjYwMy0xLjI3LTUuOTAxLS4yNTMtNy41NTIgMi4zMTFabTkuMzM3IDUuMmMuODEzLTEuMzcxIDEuMDg4LTIuOTkuNzk4LTQuNjg1bDIuMjU1LTEuMzE0YzEuMjQ1IDQuODYtMS44NjQgMTAuMTY5LTcuMTQgMTIuMTkydi0zLjA3MmMxLjg2LS42NyAzLjI3Mi0xLjc0NyA0LjA4Ny0zLjEyWk00LjYgOC4wMThsMi4yNyAxLjMxYy0uMjI1IDEuNTcxLjExMiAzLjIwNC45NTEgNC42MDYuOTE5IDEuNTM2IDIuMjI1IDIuNjI5IDMuODgxIDMuMjV2My4wNDVDNi4zMjcgMTguMjUgMy4yOTcgMTMuMDQyIDQuNjAxIDguMDE3Wm01LjMwMyAyLjQ4Ni0yLjQ1OS0xLjQyYzEuNTItMi4zNCA0LjUzLTMuMjY4IDYuOS0yLjExMmE1LjA3NSA1LjA3NSAwIDAgMSAyLjIxNiAyLjEwOGwtMi40NzEgMS40MjdhMi4zMTEgMi4zMTEgMCAwIDAtMi4wMy0xLjE5NWMtLjgyNSAwLTEuNjQ1LjQzLTIuMTU2IDEuMTkyWm00LjMzOC41MjIgMi40NDMtMS40MDhjLjIyIDEuNTEtLjA0MyAyLjk0NS0uNzY1IDQuMTYyLS43MzUgMS4yMzgtMS45OTggMi4yMjQtMy42NTggMi44NTZ2LTIuNjMxYzEuMjUtLjY5MSAxLjk2OC0xLjc3MSAxLjk4LTIuOTc5Wk04LjI1IDEzLjY3NkE2LjU3NiA2LjU3NiAwIDAgMSA3LjM0IDkuNmwyLjQ0NiAxLjQxMmMtLjAxNiAxLjI3MS43MyAyLjQzNyAxLjkxNyAyLjk5N3YyLjYyNGE2Ljk3NyA2Ljk3NyAwIDAgMS0zLjQ1My0yLjk1NlptMy44NTMtLjE0OC0uMTM3LjA3My0uMTU3LS4wNzVjLTEuMDIzLS41MDQtMS41MjQtMS42MDYtMS41NTctMi40MTdhMS45OSAxLjk5IDAgMCAxIC4wMDQtLjIzIDIuMTUzIDIuMTUzIDAgMCAxIDEuMTYzLS45NTdjLjUwOC0uMTc4IDEuMDM0LS4xNTMgMS40NDQuMDcxLjYuMzI3Ljg0Ljc5Ny44Ni44Ni4wMDguMTU2LjAwNC4yNTMuMDA0LjI1Ni0uMDM4Ljk4MS0uNjMgMS44NjMtMS42MjQgMi40MTlaIi8+PC9zdmc+"/>
+<text x="340" y="156" class="t" fill="#f1f5f9" font-size="13">Trivy</text>
+<text x="312" y="176" class="s">every image, weekly</text>
+<rect x="300" y="248" width="220" height="92" rx="6" fill="#0f172a"/>
+<rect x="300" y="248" width="220" height="92" rx="6" fill="#fb7185" fill-opacity="0.32" stroke="#fb7185" stroke-width="1.5"/>
+<text x="312" y="274" class="t" fill="#f1f5f9" font-size="13">Nuclei</text>
+<text x="312" y="294" class="s">critical / high only</text>
+<text x="312" y="309" class="s">CVEs · exposures · misconfig</text>
+<text x="312" y="324" class="s">default logins · takeovers</text>
+<rect x="300" y="382" width="220" height="86" rx="6" fill="#0f172a"/>
+<rect x="300" y="382" width="220" height="86" rx="6" fill="#fb7185" fill-opacity="0.32" stroke="#fb7185" stroke-width="1.5"/>
+<text x="312" y="408" class="t" fill="#f1f5f9" font-size="13">gitleaks</text>
+<text x="312" y="428" class="s">1. pre-commit hook</text>
+<text x="312" y="443" class="s">2. CI · full git history</text>
+<rect x="300" y="522" width="220" height="76" rx="6" fill="#0f172a"/>
+<rect x="300" y="522" width="220" height="76" rx="6" fill="#fb7185" fill-opacity="0.32" stroke="#fb7185" stroke-width="1.5"/>
+<image x="310" y="532" width="22" height="22" href="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjZmI3MTg1IiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTUuMTQ0OSAxNC4xMDMyYS4xNy4xNyAwIDAgMSAuMDg2NS0uMjY4OWwxLjcxNTQtLjQyMDNjLjEyNjEtLjAzNjcuMTM2NC0uMTczNS4xMjM2LS4yMjg4YS4xNjU1LjE2NTUgMCAwIDAtLjAyMTYtLjA0MDFMMTMuMDcxIDguMTYyN2MtLjA3MjctLjEwMi0uMDI5NC0uMjI3Mi4wNzQxLS4yNjU4bDEuMzQ0NS0uNDMyN2EuMTY2OS4xNjY5IDAgMCAwIC4wODA0LS4yNTY1TDkuNTU2OC4wODA0YS4xNTQ1LjE1NDUgMCAwIDAtLjE4ODYtLjA2OEwuMDk5IDQuMDMwNGEuMTcuMTcgMCAwIDAtLjAzMDkuMjkwNWw1LjE2NzggMy42NzE4YS4xNjA3LjE2MDcgMCAwIDEgLjA2OC4xNTE1Yy0uMDAxNS4wNjMtLjA0ODguMTA4MS0uMDU1Ny4xMTQ0bC0uMDQwMi4wMjQ3LTEuMjE0Ni41MzE2YS4xNy4xNyAwIDAgMC0uMDg5Ny4wOTU4di4wNDAyYS4xODI0LjE4MjQgMCAwIDAgLjA2OC4xNTQ1YzEuNzc0OSAxLjI4MSAzLjU1MDIgMi41NjE0IDUuMzI1NCAzLjg0MTguMTA5LjA4NDQuMDc0MS4yNDMtLjA0MDIuMjkzN2wtMS41NzkzLjYxODFjLS4xMjgyLjA1NC0uMTQwMS4yMjk4LS4wMjE3LjI5OThsMTMuMTE0MiA3LjU3MjRjLjE1MDcuMDYyNy4yOTA0LS4xMDk3LjE5NzgtLjI0NDJsLTUuODIzLTcuMzgzOHptLjE0ODMtNy40MDI0YTEuMDY5NCAxLjA2OTQgMCAwIDEgLjEzNi45MjcyIDEuMDQ0NyAxLjA0NDcgMCAwIDEtLjY2NzYuNjYxNWwtLjM2MTYuMTE3NCAzLjMxOTUgNC4xOTFhMS4wNDc4IDEuMDQ3OCAwIDAgMS0uNTY1NiAxLjY3MjJsLS42MTgyLjE1NDUgNC40ODE2IDUuNjc3OEExMS42NzcgMTEuNjc3IDAgMCAwIDEyLjMxNjguNjMwNWMtLjQxNDIgMC0uODIyMS4wMjE3LTEuMjM2My4wNjE5ek03LjIxMSAxNC45Mjg0YTEuMDUwOSAxLjA1MDkgMCAwIDEgLjEzOS0xLjg4MjJsLjM3NzEtLjE0NTNMMy40NTg3IDkuODFhMS4wNTA5IDEuMDUwOSAwIDAgMSAuMTkxNi0xLjgxMTJsLjA2MTgtLjAyNzgtMS42OTA2LTEuMTg2OGExMS42OCAxMS42OCAwIDAgMCAxNy4wOTggMTUuMDIxWiIvPjwvc3ZnPg=="/>
+<text x="340" y="548" class="t" fill="#f1f5f9" font-size="13">OWASP ZAP</text>
+<text x="312" y="568" class="s">weekly</text>
+<rect x="300" y="612" width="220" height="44" rx="6" fill="#0f172a"/>
+<rect x="300" y="612" width="220" height="44" rx="6" fill="#fb7185" fill-opacity="0.18" stroke="#fb7185" stroke-width="1.5"/>
+<text x="312" y="638" class="t" fill="#f1f5f9" font-size="11">probe: must fail first</text>
+<rect x="620" y="130" width="290" height="62" rx="6" fill="#0f172a"/>
+<rect x="620" y="130" width="290" height="62" rx="6" fill="#22d3ee" fill-opacity="0.32" stroke="#22d3ee" stroke-width="1.5"/>
+<text x="632" y="156" class="t" fill="#f1f5f9" font-size="12">container images</text>
+<text x="632" y="176" class="s">every image</text>
+<rect x="612" y="258" width="96" height="76" rx="6" fill="#0f172a"/>
+<rect x="612" y="258" width="96" height="76" rx="6" fill="#22d3ee" fill-opacity="0.32" stroke="#22d3ee" stroke-width="1.5"/>
+<text x="624" y="284" class="t" fill="#f1f5f9" font-size="13"></text>
+<image x="646" y="266" width="28" height="28" href="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMjJkM2VlIiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTIuNTgxIDBjLjQzNi4wMzcuODcxLjEgMS4yOTkuMTg2IDEuNjc5LjM4MyAzLjEyMSAxLjIxMyA0LjM4MiAyLjM2NSAxLjE2MSAxLjA2IDEuOTE3IDIuMzcyIDIuMzM1IDMuODgxLjA4OS4zMjEuMjE2LjU2LjU4Ni42MjQuMjA1LjAzNS4yMzguMjQ1LjIzOS40My4wMDMuNjQ2LjAwMiAxLjI5NC4wMDIgMS45NGwtLjAwMiAxLjIxYy0uMDAxLjM1Ni0uMTE2LjQ3OS0uNDY2LjQ3NC0uMjExLS4wMDMtLjI5My4xMTktLjM0NC4yOTEtLjE0Ni40ODktLjMzLjk2Ni0uNTUyIDEuNDI2LS44MTggMS42ODItMi4wODQgMi45MzgtMy42ODggMy44Ny0uMDc3LjA0NS0uMTU1LjA4OC0uMjMzLjEzMS0uMjUyLjEzNy0uMjU4LjE0Ni0uMTU1LjQxNS4xMTQuMjk5LjM1OC41MjkuNjY0LjYyNS4yNjkuMDk2LjU1My4xMzQuODI3LjIxYS42NzIuNjcyIDAgMCAxIC4yMzYuMDk0Yy0uMDY2LjA4Mi0uMTU2LjA2Ny0uMjMxLjA4Mi0uMzYuMDczLS43MTMuMTg0LTEuMDg2LjE3YTEuMjc1IDEuMjc1IDAgMCAxLS40MzgtLjA2NGMtLjExNC0uMDQ1LS4xNTItLjAwNi0uMTc2LjEwOWE1LjM1NCA1LjM1NCAwIDAgMC0uMDg0LjkyYy0uMDE1LjYxNy0uMDcxIDEuMjMtLjExMiAxLjg0NC0uMDQyLjU5OC0uMDE4LjY1MS41NTguODQyLjI4MS4wOTQuNTYzLjE4Ny44NDIuMjg2LjA2OS4wMjQuMTUuMDM4LjE5Mi4xMTctLjA0LjA1Ny0uMDk4LjAzNS0uMTQ2LjAzNS0uNDkzLjAwMy0uOTg1LjAwNS0xLjQ3OC4wMDEtLjUyNC0uMDA1LS44MDYtLjI4Mi0uODQ1LS44MDMtLjA1NS0uNzYyLS4xMi0xLjUyNC0uMTgyLTIuMjg2YS45NDcuOTQ3IDAgMCAwLS4wMjYtLjEyYy0uMDc5LjQ1NS0uMDY1Ljg3OS0uMDg0IDEuMjk4LS4wMjMuNTI4LS4wMDggMS4wNTctLjAwNyAxLjU4NCAwIC4yNy4wODYuMzg4LjMzNS40ODMuMzU5LjEzNS43MTEuMjk1IDEuMTE0LjI2Mi4xNDEtLjAxMi4yNzYuMDYyLjQwMi4xMjkuMDMyLjAxNy4wNzMuMDMzLjA2OS4wNzMtLjAwNC4wNDMtLjA0OS4wNDctLjA4NC4wNDUtLjY1Ny0uMDE5LTEuMzE3LjA2NS0xLjk3Mi0uMDI4LS4zMjMtLjA0Ni0uNTMzLS4yMzYtLjYzMS0uNTUyLS4wOTQtLjMwMy0uMTE0LS42MTctLjEzNy0uOTMtLjA0Ni0uNjI2LS4wNzgtMS4yNTMtLjExNi0xLjg4YS4yMjIuMjIyIDAgMCAwLS4wNjEtLjE3MS4yODIuMjgyIDAgMCAwLS4wMzEuMTkzYy0uMDAyLjk1Ni0uMDAyIDEuOTExLS4wMDEgMi44NjYgMCAuMzg4LjEyMy41NzUuNDk0LjcwOC40ODEuMTcyLjk3Ni4yOTggMS40Ny40MjMuMTEuMDI4LjIyNS4wNDcuMjQyLjE5MmgtMS44NTJjLS4wNTEtLjAxLS4xMDMtLjAyMi0uMTU1LS4wMy0uNzAxLS4xLTEuMDAxLS4zNzItMS4xNDMtMS4wNDJsLS4wNjctLjMzMS0uMjI2LTEuMTAzYy0uMDY5LjEyLS4xMTguMjUtLjE0NC4zODYtLjA4My4zOTktLjE1MS44MDItLjI0MyAxLjItLjExMy40OTMtLjQ0NC43NjMtLjkzMi44NTdsLS4zMy4wNjNIOC41NThjLjA1Ny0uMTcxLjIxNi0uMTg1LjM1NS0uMjIxLjQ3Ni0uMTI3Ljk2LS4yMjMgMS40MTctLjQwOWEuNjAzLjYwMyAwIDAgMCAuMzk3LS41MjFjLjA1OC0uNDM1LjAwMi0uODY1LS4wMTMtMS4yOTZhMS41MjggMS41MjggMCAwIDAtLjA3OC0uMzE1LjQwNS40MDUgMCAwIDAtLjA3MS4yMDdjLS4wMjYuMjk2LS4wNDkuNTkxLS4wNzUuODg2LS4wMzguNDMyLS4yNzMuNzE2LS42NzkuODFhMS43MDIgMS43MDIgMCAwIDEtLjM3LjA0NWMtLjU1Ny4wMDMtMS4xMTUtLjAwMS0xLjY3My0uMDA1LS4wNDggMC0uMTA5LjAxOS0uMTQ4LS4wNjUuMTc4LS4xMDMuMzc3LS4xNjguNTgyLS4xODdhNS42NyA1LjY3IDAgMCAwIC45MzktLjE5M2MuNDItLjExNC41MjItLjI0OS41MTItLjY4Ny0uMDIzLS45MzEtLjA5MS0xLjg2LS4wNjktMi43OTEuMDA0LS4xODQuMDAxLS4zNjguMDAxLS41NTFhMi4zODcgMi4zODcgMCAwIDAtLjA1LjM4NSA0MC4yOTkgNDAuMjk5IDAgMCAxLS4xODYgMi42MjNjLS4wNTIuNTEzLS4yOTYuNzQ4LS44MDQuODA1LS40NDYuMDUxLS44ODkuMDAyLTEuMzMyLS4wMi0uMTA4LS4wMDYtLjIzNC4wMTItLjMzOS0uMDY0LjA0My0uMDY2LjEwNi0uMDcuMTYtLjA4Ny4zNjItLjExNS43MjUtLjIyNCAxLjA4Ni0uMzQ0LjI0Ni0uMDgxLjM1LS4yMzUuMzU1LS40OTJhMi4yNDEgMi4yNDEgMCAwIDAtLjAwMy0uMjMyIDQ1LjMxNSA0NS4zMTUgMCAwIDEtLjEwNS0yLjE0OSA1LjQ4NyA1LjQ4NyAwIDAgMC0uMDM1LS40NzhjLS4wMjQtLjE4OC0uMTMxLS4yODctLjI5NS0uMjU4LS41MDUuMDkyLS45OS0uMDA2LTEuNDczLS4xMzktLjA1OS0uMDE2LS4xMzQtLjAwNy0uMTc4LS4wODhhLjk4Ni45ODYgMCAwIDEgLjI4NS0uMDljLjI1NS0uMDUyLjUwNy0uMTIxLjc1My0uMjA4LjMxMi0uMTEyLjU2NC0uMzQ3LjY5NS0uNjUxLjA4OS0uMjAzLjA1Ni0uMzE3LS4xMTItLjM5OC0xLjQxOC0uNjgzLTIuNTEyLTEuNzMtMy4zOTEtMy4wMTdhOC4xNTIgOC4xNTIgMCAwIDEtMS4xMjMtMi40NDdjLS4wNjctLjI0Ni0uMTU2LS4zLS4zODMtLjI2LS4zMDYuMDUzLS40MDEuMDA2LS41MzUtLjI3M3YtMy40OWMuMTQ0LS4zMDMuMjA1LS4zNDEuNTM0LS4zMjkuMjM1LjAxLjI0Ny0uMDA0LjMwOS0uMjQyLjM5Ni0xLjUwOCAxLjA4Mi0yLjg2MSAyLjE3MS0zLjk4OEM2LjkgMS40MiA4LjUyMy42MzEgMTAuMzQuMjAzYy40NTYtLjEwOC45MjItLjE1IDEuMzg3LS4yMDNoLjg1NFptNy45NzQgOC45NDhhNy4zNCA3LjM0IDAgMCAwLS4wNDgtLjkzOCA4LjM1MyA4LjM1MyAwIDAgMC0uMDk5LS42NWMtLjU5OC0yLjk2NC0yLjM0NC01LjAyLTUuMDUxLTYuMjY4LTEuNTUzLS43MTUtMy4yMS0uODM1LTQuODc4LS41MTEtMy4yNDguNjMzLTUuMzk2IDIuNTgzLTYuNTM5IDUuNjUyLS40MzYgMS4xNzMtLjQ5NSAyLjQwNi0uMzcgMy42NS4wODcuOTM1LjMzOSAxLjg0Ni43NDUgMi42OTQuNTg1IDEuMjEzIDEuNDQ0IDIuMjA3IDIuNDc3IDMuMDU4LjM0My4yODYuNzE5LjUyOCAxLjEyMS43MTkuMjM1LjExMS4yNDcuMTA1LjI0NS0uMTQ2LjAwNi0uMTYuMDAzLS4zMi0uMDA5LS40OC0uMTI1LTEuMDItLjE0Mi0yLjA0NS0uMTY5LTMuMDY5YS4zOTIuMzkyIDAgMCAwLS4xODQtLjM1M2MtLjM4NS0uMjY4LS43MTMtLjU5Mi0uOTIxLTEuMDE5LS40NzQtLjk3LS4zNzItMi4zNjEuODEzLTMuMjE1LjEzNi0uMDk3LjIxNy0uMTkuMTk4LS4zNzNhMS43MjQgMS43MjQgMCAwIDEgLjAzMS0uNDQyYy4xNzctMS4xODcuNzQ4LTIuMTM4IDEuNzIyLTIuODQuNjgtLjQ5MiAxLjQ0Mi0uNzcyIDIuMjg2LS43ODIuNDgzLS4wMDcuOTUzLjExIDEuNDE0LjI0NCAxLjYwOS40NjcgMi44NDYgMi4wNyAyLjg0NSAzLjY5N2EuNjQuNjQgMCAwIDAgLjI2OC41NjVjLjQ2My4zNzEuODIxLjgzLjk0MyAxLjQyNi4yMiAxLjA3Ny0uMDgzIDEuOTgyLS45NzkgMi42MzQtLjI2Ni4xOTQtLjM0Ny40MDYtLjMzMy42OTguMDAyLjA0NyAwIC4wOTUtLjAwMi4xNDJsLS4wNjIgMS40MzljLS4wMjUuNTg2LS4xMzggMS4xNjUtLjExNyAxLjc1NC4wMDguMjIzLjAwNi4yMjYuMjAxLjEyOGE3LjQ2IDcuNDYgMCAwIDAgMi4zOTMtMS45MDNjMS4zMi0xLjU3NyAyLjA3NC0zLjM3MiAyLjA1OS01LjUxMVpNOS4xMTcgMTIuMTAyYzEuNDg5LjAyMSAyLjQ0My0xLjU3OCAxLjcxNi0yLjg3OWExLjkzNyAxLjkzNyAwIDAgMC0xLjY5OS0uOTkxYy0xLjA5NC0uMDA0LTEuOTU0LjgyMi0xLjk1OCAxLjg4MS0uMDA1IDEuMTQ4LjgxMyAxLjk4NSAxLjk0MSAxLjk4OVptNS43OTQgMGMxLjEwMS4wMDIgMS45MzUtLjgyMyAxLjkzNS0xLjkxNyAwLTEuMDkxLS44NDYtMS45NDktMS45Mi0xLjk0Ny0xLjA2NC4wMDMtMS45NC44NjYtMS45NDMgMS45MTUtLjAwMyAxLjEwNS44MzEgMS45NDggMS45MjggMS45NDlabS0xLjQ3MiAxLjkzN2MtLjIwOC4xMjgtLjQwNy4yNzctLjYzLjM4NC0uNTM2LjI1Ny0xLjA2My4yNTctMS41NzktLjA0OC0uMTU4LS4wOTQtLjMwOC0uMjAxLS40NjQtLjI5OC0uMDQ3LS4wMjgtLjA5Mi0uMTAzLS4xNS0uMDYyLS4wNDQuMDMtLjAxLjEtLjAwMS4xNTEuMDM3LjE3OS4wNjQuMzYyLjA4Mi41NDQuMDI3LjU2NS4yOTMuOTkyLjc0MiAxLjMxYS45ODQuOTg0IDAgMCAwIC43OTEuMTg2Yy41NjUtLjExOSAxLjAyNS0uNjE0IDEuMTI0LTEuMjE4LjA0My0uMjY2LjAwNS0uNTQ0LjEwOS0uODAzYS4xMzMuMTMzIDAgMCAwLS4wMjQtLjE0NlptLTguNzgtNC45MmMtLjAxMi0xLjEwMi4xNDMtMi4wNTUuNTQtMi45NjEuNjMzLTEuNDQzIDEuNjQyLTIuNTUzIDIuOTgtMy4zNzRhLjM3OC4zNzggMCAwIDEgLjQ1OS4wNjdjLjA2LjA2LjAzNi4xMTguMDEuMTc4YTEuMDkgMS4wOSAwIDAgMS0uNDguNTFjLTEuMDc5LjYzOS0xLjgyOSAxLjU3MS0yLjM1NyAyLjY4OGE2LjMyNSA2LjMyNSAwIDAgMC0uNjE4IDIuOTg2Yy4wNTUgMS4zMDkuNDM5IDIuNTE2IDEuMjEzIDMuNTg4LjA4OC4xMDQuMTQ4LjIzLjE3My4zNjUuMDEuMDguMDU5LjE2OC0uMDMxLjIyOGEuMzEyLjMxMiAwIDAgMS0uMjg4LjA0MS41MDIuNTAyIDAgMCAxLS4yMzQtLjE4NWMtLjcyLS45NzktMS4xOTMtMi4wNTYtMS4zMzEtMy4yNzMtLjAzNi0uMzI2LS4wMDQtLjY1My0uMDM2LS44NThaTTguOTQgMi4zNGEuMzczLjM3MyAwIDAgMSAuMzc4LS4zODJjLjIxMS4wMDEuNDA5LjIyNi40MTYuNDczLjAwNC4xMzgtLjMwOS4zOS0uNDc2LjM4Ni0uMTg5LS4wMDUtLjMxOC0uMi0uMzE4LS40NzdabS0uNDY1IDcuNDhhLjYwOS42MDkgMCAwIDEgLjU4Ni0uNjMxYy4zOC0uMDAzLjY3MS4yNzEuNjc1LjYzMy4wMDQuMzU2LS4yNy42MjItLjYzOS42MjEtLjM4LS4wMDItLjYyMS0uMjQxLS42MjItLjYyM1ptNi40OTYuNjIzYy0uMzgxLS4wMDItLjYyNS0uMjU1LS42MjEtLjY0NmEuNjM1LjYzNSAwIDAgMSAuNTk2LS42MTMuNjU2LjY1NiAwIDAgMSAuNjY5LjY0M2MuMDAxLjM1NC0uMjc1LjYxOC0uNjQ0LjYxNloiLz48L3N2Zz4="/>
+<text x="660" y="314" text-anchor="middle" class="t" fill="#f1f5f9" font-size="11">Argo CD</text>
+<rect x="718" y="258" width="96" height="76" rx="6" fill="#0f172a"/>
+<rect x="718" y="258" width="96" height="76" rx="6" fill="#22d3ee" fill-opacity="0.32" stroke="#22d3ee" stroke-width="1.5"/>
+<text x="730" y="284" class="t" fill="#f1f5f9" font-size="13"></text>
+<image x="752" y="266" width="28" height="28" href="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMjJkM2VlIiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJtMTguNzQyIDEuMTgyLTEyLjQ5My4wMDJDNC4xNTUgNC43ODQgMi4wNzkgOC4zOTMgMCAxMi4wMDJjMi4wNzEgMy42MTIgNC4xNjIgNy4yMTQgNi4yNTIgMTAuODE2bDEyLjQ5LS4wMDQgMy4wODktNS40MDRoMi4xNTh2LS4wMDJIMjRMMjMuOTk2IDYuNTloLTIuMTY4ek04LjMyNyA0Ljc5MmgyLjA4MWwxLjA0IDEuOC0zLjEyIDUuNDEzIDMuMTE3IDUuNDAzLTEuMDM1IDEuODFIOC4zMjdhMjA0Ny41NjYgMjA0Ny41NjYgMCAwIDAtNC4xNjgtNy4yMDRDNS41NDcgOS42MDYgNi45MzcgNy4yIDguMzI3IDQuNzkyWm02LjI0MSAwIDIuMDg2LjAwM2MxLjM5MyAyLjQwNSAyLjc4IDQuODEzIDQuMTY2IDcuMjIybC00LjE2NyA3LjJoLTIuMDhjLS4zODItLjU2Mi0xLjAzOC0xLjgwOC0xLjAzOC0xLjgwOGwzLjEyMy01LjQwNS0zLjEyNC01LjQxM3oiLz48L3N2Zz4="/>
+<text x="766" y="314" text-anchor="middle" class="t" fill="#f1f5f9" font-size="11">Keycloak</text>
+<rect x="824" y="258" width="96" height="76" rx="6" fill="#0f172a"/>
+<rect x="824" y="258" width="96" height="76" rx="6" fill="#22d3ee" fill-opacity="0.32" stroke="#22d3ee" stroke-width="1.5"/>
+<text x="836" y="284" class="t" fill="#f1f5f9" font-size="13"></text>
+<image x="858" y="266" width="28" height="28" href="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMjJkM2VlIiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMi40NTY4IDIwLjU5OTVjMCAuNTExOC0uNDI3NS45MDMyLTEuMjEwMy45MDMyLS40OTM4IDAtLjk0NTQtLjE1NjUtMS4yNDY1LS40NTE2bC4yODktLjQ1NzdjLjIwNDguMjEwOS42MDgyLjQwOTUuOTg3Ni40MDk1LjM3OTQgMCAuNTcyLS4xMzg1LjU3Mi0uMzU1MyAwLS4yNTI4LS4zMDctLjM0MzItLjY2MjQtLjQyMTUtLjQ5OTctLjEwODMtMS4wOTU5LS4yNDA4LTEuMDk1OS0uODkxMiAwLS40NzU2LjQwOTUtLjg4NTEgMS4xNDQxLS44ODUxLjQ5MzggMCAuODY3Mi4xNzQ1IDEuMTMyMS40MDk1bC0uMjY1LjQ0NTVjLS4xNzQ1LS4xOTg3LS40OTk4LS4zNDkyLS44NjEtLjM0OTItLjMzMTMgMC0uNTQyLjEyMDQtLjU0Mi4zMjUxIDAgLjIyMjguMjg5LjMwMS42MzIzLjM3OTQuNTA1OC4xMDg0IDEuMTI2LjI1MyAxLjEyNi45Mzk0em0zLjMxMTUtLjYyNjNjMCAuODM3MS0uNTY2IDEuNTI5NS0xLjQ5OTQgMS41Mjk1LS45MjE0IDAtMS40OTM0LS42OTI0LTEuNDkzNC0xLjUyOTUgMC0uODMxLjU3Mi0xLjUyMzUgMS40OTM0LTEuNTIzNS45MzM0IDAgMS40OTk0LjY5MjYgMS40OTk0IDEuNTIzNXptLS42NTY0IDBjMC0uNTExOC0uMzAxMS0uOTYzNC0uODQzLS45NjM0LS41MzYgMC0uODM3LjQ1MTYtLjgzNy45NjM0IDAgLjUxNzkuMzAxLjk2OTUuODM3Ljk2OTUuNTQxOSAwIC44NDMtLjQ1MTYuODQzLS45Njk1em0yLjgxMTctMS41MjM0Yy0uNDU3NyAwLS44MzEuMjQwOC0xLjAyMzYuNDY5NnYtLjM5NzRoLS42MzIzdjIuOTA4NUg2Ljl2LTIuMDI5NGMuMTQ0NS0uMTk4Ni40MjE1LS4zOTEzLjc0NjctLjM5MTMuMzU1MyAwIC41ODQuMTUwNS41ODQuNjAyMXYxLjgxODZoLjYzMjN2LTIuMDQ3NGMwLS41OTYyLS4zMTMtLjkzMzMtLjkzOTQtLjkzMzN6bTQuMDc0NCAxLjA1Mzd2MS45MjdoLS42MzIzdi0uMzEzMmMtLjIxNjguMjQ3LS41NTQuMzg1NS0uOTM5My4zODU1LS40NzU3IDAtMS4wMTE3LS4zMTkyLTEuMDExNy0uOTYzNSAwLS42Njg1LjUzNi0uOTQ1NCAxLjAxMTctLjk0NTQuMzkxMyAwIC43Mjg2LjEyNjQuOTM5My4zNzMzdi0uNDMzNmMwLS4zMzcxLS4yNzY5LS41NDE5LS42ODA0LS41NDE5LS4zMjUxIDAtLjYwODIuMTIwNC0uODYxLjM2NzNsLS4yNTktLjQzOTZjLjMzNzItLjMxOTIuNzU4Ny0uNDY5NyAxLjIyMjQtLjQ2OTcuNjQ0MyAwIDEuMjEwMy4yNzEgMS4yMTAzIDEuMDUzOHptLS42MzIzLjgyNWMtLjE0NDQtLjE5ODctLjQxNTQtLjMwMTEtLjY5MjQtLjMwMTEtLjM1NTMgMC0uNjIwMy4yMDQ4LS42MjAzLjUyNCAwIC4zMTMuMjY1LjUxNzguNjIwMy41MTc4LjI3NyAwIC41NDgtLjEwMjQuNjkyNC0uMzAxMXYtLjQzOTV6bTIuNDg3LjYxNDJjLS4xODA2IDAtLjI3Ny0uMTQ0NS0uMjc3LS4zNDMyVjE5LjA3NmguNTkwMnYtLjU1NGgtLjU5MDJ2LS43OTQ5aC0uNjMyMnYuNzk0OWgtLjQ4MTd2LjU1NGguNDgxN3YxLjY4YzAgLjQ4MTcuMjU5Ljc0NjguNzQ2Ny43NDY4LjI5NSAwIC40ODE3LS4wNzgzLjU5NjEtLjE4NjdsLS4xNTA1LS40NzU3Yy0uMDQ4Mi4wNTQxLS4xNjI2LjEwMjMtLjI4My4xMDIzem0yLjExNzUtLjI0MDktLjg0OTEtMi4xNzk4aC0uNjc0NGwxLjE5MjMgMi45NDQ2LS4xNDQ1LjMzMTNjLS4wODQzLjE5MjYtLjIxNjkuMjUyOC0uNDE1NS4yNTI4LS4wNzIyIDAtLjE3NDYtLjAxOC0uMjQxLS4wNDgxbC0uMDk2Mi41NjZjLjA5MDMuMDI0MS4yNjUuMDQyMi4zNTUyLjA0MjIuNDUxNy0uMDA2LjgwMS0uMTYyNi45OTk3LS42NTY0bDEuNDAzLTMuNDMyNGgtLjY4MDRsLS44NDkgMi4xNzk4em00LjY4ODctLjcyODZjMCAuOTU3NS0uNTM2IDEuNTI5NS0xLjI4ODcgMS41Mjk1LS4zNjc0IDAtLjY5ODYtLjE2MjYtLjkzMzQtLjQ3NTd2MS41MTE1aC0uNjMyM1YxOC41MjJoLjYzMjN2LjM5NzRjLjIxNjgtLjI4OS41NTQtLjQ2OTcuOTMzNC0uNDY5Ny43NTI3IDAgMS4yODg3LjU2NiAxLjI4ODcgMS41MjM1em0tLjY1NjUgMGMwLS41Ni0uMzE5MS0uOTYzNC0uODE5LS45NjM0LS4yOTUgMC0uNjA4LjE3NDYtLjc0NjYuMzkxM3YxLjE1MDJjLjEzODUuMjEwOC40NTE2LjM5MTQuNzQ2Ny4zOTE0LjQ5OTggMCAuODE5LS40MDM0LjgxOS0uOTY5NXpNMjQgMjAuMTg0aC0yLjI0NjJjLjA0ODMuNDM5Ni4zNzk0LjgwMDkuOTI3NC44MDA5LjI4MyAwIC42MjAzLS4xMTQ0LjgyNS0uMzE5MmwuMjg5LjQxNTVjLS4yODkuMjc3LS43MTY1LjQyMTUtMS4xODAyLjQyMTUtLjg3MzIgMC0xLjUyMzQtLjYwODEtMS41MjM0LTEuNTI5NSAwLS44NDMuNjE0MS0xLjUyMzQgMS40NzUyLTEuNTIzNC44NzMyIDAgMS40MzMyLjY2ODQgMS40MzMyIDEuNTgzNnYuMTUwNnptLS42MTQyLS40NDU3Yy0uMDEyLS4zNDMyLS4yNDctLjc3MDctLjgxOS0uNzcwNy0uNTQyIDAtLjc4ODguNDE1NS0uODE5Ljc3MDdoMS42Mzh6bS01LjQzMzgtOC4wMzk5TDEyIDE1LjEzNDhsLTUuOTUyLTMuNDM2NFY0LjgyNTZMMTIgMS4zODkybDUuOTUyIDMuNDM2NHY2Ljg3Mjh6bS0xLjcwNzItNS44ODcxTDEyIDMuMzYwNyA3Ljc1NTMgNS44MTEzdjQuOTAxNEwxMiAxMy4xNjM1bDQuMjQ0OC0yLjQ1MDZWNS44MTEyeiIvPjwvc3ZnPg=="/>
+<text x="872" y="314" text-anchor="middle" class="t" fill="#f1f5f9" font-size="11">Nexus</text>
+<rect x="620" y="392" width="290" height="62" rx="6" fill="#0f172a"/>
+<rect x="620" y="392" width="290" height="62" rx="6" fill="#22d3ee" fill-opacity="0.32" stroke="#22d3ee" stroke-width="1.5"/>
+<image x="630" y="402" width="22" height="22" href="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMjJkM2VlIiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTMuMDkgMjMuNTQ5YTEuNTQgMS41NCAwIDAgMS0yLjE4IDBMLjQ1MSAxMy4wODlhMS41NCAxLjU0IDAgMCAxIDAtMi4xNzlsNy4xOTEtNy4xOSAyLjczMyAyLjczM2ExLjg1IDEuODUgMCAwIDAgLjk2NCAyLjMyNnY2LjY2YTEuODQ5IDEuODQ5IDAgMSAwIDEuNTQgMFY4Ljk1N2wyLjUwOCAyLjUwOGExLjg1IDEuODUgMCAxIDAgMS4wOS0xLjA5bC0yLjYzNC0yLjYzNGExLjg1IDEuODUgMCAwIDAtMi4zNzgtMi4zNzdMOC43MyAyLjYzIDEwLjkxLjQ1MWExLjU0IDEuNTQgMCAwIDEgMi4xNzkgMGwxMC40NTkgMTAuNDZhMS41NCAxLjU0IDAgMCAxIDAgMi4xNzl6Ii8+PC9zdmc+"/>
+<text x="660" y="418" class="t" fill="#f1f5f9" font-size="12">git history</text>
+<text x="632" y="438" class="s">full history, every push</text>
+<rect x="620" y="532" width="290" height="62" rx="6" fill="#0f172a"/>
+<rect x="620" y="532" width="290" height="62" rx="6" fill="#22d3ee" fill-opacity="0.32" stroke="#22d3ee" stroke-width="1.5"/>
+<text x="632" y="558" class="t" fill="#f1f5f9" font-size="12">job-assistant</text>
+<text x="632" y="578" class="s">OWASP ZAP · weekly</text>
+<rect x="1010" y="120" width="230" height="70" rx="6" fill="#0f172a"/>
+<rect x="1010" y="120" width="230" height="70" rx="6" fill="#fbbf24" fill-opacity="0.32" stroke="#fbbf24" stroke-width="1.5"/>
+<image x="1020" y="130" width="22" height="22" href="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjZmJiZjI0IiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTEuNTcxIDExLjUxM0gwYTUuMjE4IDUuMjE4IDAgMCAwIDUuMjMyIDUuMjE1aDIuMTN2Mi4wNTdBNS4yMTUgNS4yMTUgMCAwIDAgMTIuNTc1IDI0VjEyLjUxOGExLjAwNSAxLjAwNSAwIDAgMC0xLjAwNS0xLjAwNXptNS43MjMtNS43NTZINS43MzZhNS4yMTUgNS4yMTUgMCAwIDAgNS4yMTUgNS4yMTRoMi4xMjl2Mi4wNThhNS4yMTggNS4yMTggMCAwIDAgNS4yMTUgNS4yMTRWNi43NThhMS4wMDEgMS4wMDEgMCAwIDAtMS4wMDEtMS4wMDF6TTIzLjAxMyAwSDExLjQ1NWE1LjIxNSA1LjIxNSAwIDAgMCA1LjIxNSA1LjIxNWgyLjEyOXYyLjA1N0E1LjIxNSA1LjIxNSAwIDAgMCAyNCAxMi40ODNWMS4wMDVBMS4wMDEgMS4wMDEgMCAwIDAgMjMuMDEzIDBaIi8+PC9zdmc+"/>
+<text x="1050" y="146" class="t" fill="#f1f5f9" font-size="13">Jira</text>
+<text x="1022" y="166" class="s">1 ticket per fixable CVE</text>
+<rect x="1010" y="214" width="230" height="70" rx="6" fill="#0f172a"/>
+<rect x="1010" y="214" width="230" height="70" rx="6" fill="#fb7185" fill-opacity="0.22" stroke="#fb7185" stroke-width="1.5"/>
+<text x="1022" y="240" class="t" fill="#f1f5f9" font-size="12">92-day acceptance</text>
+<text x="1022" y="260" class="s">not fixable · never silence</text>
+<path d="M230 166H296" fill="none" stroke="#94a3b8" stroke-width="1.5" class="flow" marker-end="url(#ah-94a3b8)"/>
+<path d="M230 293H296" fill="none" stroke="#94a3b8" stroke-width="1.5" class="flow" marker-end="url(#ah-94a3b8)"/>
+<path d="M230 423H296" fill="none" stroke="#94a3b8" stroke-width="1.5" class="flow" marker-end="url(#ah-94a3b8)"/>
+<path d="M230 563H296" fill="none" stroke="#94a3b8" stroke-width="1.5" class="flow" marker-end="url(#ah-94a3b8)"/>
+<path d="M520 161H616" fill="none" stroke="#fb7185" stroke-width="1.5" class="flow" marker-end="url(#ah-fb7185)"/>
+<text x="568" y="155" class="l" text-anchor="middle">scan</text>
+<path d="M520 294H608" fill="none" stroke="#fb7185" stroke-width="1.5" class="flow" marker-end="url(#ah-fb7185)"/>
+<text x="566" y="288" class="l" text-anchor="middle">sweep</text>
+<path d="M520 423H616" fill="none" stroke="#fb7185" stroke-width="1.5" class="flow" marker-end="url(#ah-fb7185)"/>
+<text x="568" y="417" class="l" text-anchor="middle">secrets</text>
+<path d="M520 563H616" fill="none" stroke="#fb7185" stroke-width="1.5" class="flow" marker-end="url(#ah-fb7185)"/>
+<text x="568" y="557" class="l" text-anchor="middle">scan</text>
+<path d="M910 152H1006" fill="none" stroke="#fbbf24" stroke-width="1.5" class="enf" marker-end="url(#ah-fbbf24)"/>
+<text x="958" y="146" class="l" text-anchor="middle">fixable CVE</text>
+<path d="M910 172C960 172 960 249 1006 249" fill="none" stroke="#fb7185" stroke-width="1.5" class="enf" marker-end="url(#ah-fb7185)"/>
+<text x="1012" y="206" class="l" text-anchor="start">otherwise</text>
+<path d="M410 612V604H292V168H298" fill="none" stroke="#fb7185" stroke-width="1.2" class="probe" marker-end="url(#ah-fb7185)"/>
+<path d="M292 294H298" stroke="#fb7185" stroke-width="1.2"/>
+<path d="M292 425H298" stroke="#fb7185" stroke-width="1.2"/>
+<path d="M292 560H298" stroke="#fb7185" stroke-width="1.2"/>
+<rect x="1010" y="532" width="230" height="76" rx="6" fill="#0f172a"/>
+<rect x="1010" y="532" width="230" height="76" rx="6" fill="#94a3b8" fill-opacity="0.2" stroke="#94a3b8" stroke-width="1.5"/>
+<image x="1020" y="542" width="22" height="22" href="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjOTRhM2I4IiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTUuNjg1LjM4NmwtLjQ2NS43NjZjMy40NzcgMi4xMTIgNi4zMDUgNS4yNyA3Ljk2NiA4Ljg5TDI0IDkuNjdDMjIuMjY2IDUuODg3IDE5LjMxMyAyLjU5IDE1LjY4NS4zODZ6TTguNDYyLjkxbC0uMzA1IDEuMDc1YzYuODkgMS45NzYgMTIuMzg0IDcuNjQgMTMuOTk3IDE0LjQyMWwxLjA4NS0uMjU4QzIxLjUzNSA4Ljk3NyAxNS43MzUgMi45OTcgOC40NjIuOTA5ek0wIDIuNjY3djEuMzQyYzEwLjk2MyAwIDE5Ljg4MyA4Ljc5NSAxOS44ODMgMTkuNjA1aDEuMzQyYzAtMTEuNTUtOS41MjItMjAuOTQ3LTIxLjIyNS0yMC45NDd6Ii8+PC9zdmc+"/>
+<text x="1050" y="558" class="t" fill="#f1f5f9" font-size="13">SonarQube</text>
+<text x="1022" y="578" class="s">named on card;</text>
+<text x="1022" y="593" class="s">role not described</text>
+<rect x="40" y="738" width="900" height="62" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+<text x="54" y="758" class="h">LEGEND</text>
+<rect x="130" y="748" width="14" height="14" rx="3" fill="#94a3b8" fill-opacity=".35" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="152" y="759" class="s">external / CI trigger</text>
+<rect x="330" y="748" width="14" height="14" rx="3" fill="#fb7185" fill-opacity=".35" stroke="#fb7185" stroke-width="1.5"/>
+<text x="352" y="759" class="s">policy · scan gate</text>
+<rect x="530" y="748" width="14" height="14" rx="3" fill="#22d3ee" fill-opacity=".35" stroke="#22d3ee" stroke-width="1.5"/>
+<text x="552" y="759" class="s">workload · scan target</text>
+<rect x="730" y="748" width="14" height="14" rx="3" fill="#fbbf24" fill-opacity=".35" stroke="#fbbf24" stroke-width="1.5"/>
+<text x="752" y="759" class="s">managed · ticketing</text>
+<text x="54" y="788" class="l">caveat from the card: a scan that finds nothing is only trusted after a probe proves it can fail.</text>
+</svg>

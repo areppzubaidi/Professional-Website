@@ -882,8 +882,13 @@ kustomize k9s terraform ansible jenkins promtail</pre>
       }
       io.unobserve(e.target);
     });
-  }, {threshold: 0.18, rootMargin: '0px 0px -8% 0px'});
+  }, {threshold: 0.01, rootMargin: '0px'});
   targets.forEach(function(el){ io.observe(el); });
+  // Safety net: a card taller than the viewport can never reach an intersection
+  // ratio, so anything still hidden after a moment is revealed anyway.
+  setTimeout(function(){
+    document.querySelectorAll('.reveal:not(.in)').forEach(function(el){ el.classList.add('in'); });
+  }, 2500);
 })();
 </script>
 

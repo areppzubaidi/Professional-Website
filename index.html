@@ -658,6 +658,7 @@ kustomize k9s terraform ansible jenkins promtail</pre>
         <p>Terraform written out resource by resource, no registry modules: a VPC with two public subnets and deliberately no NAT gateway, EKS 1.33 with a 2x t4g.small node group, ECR with immutable tags, IRSA roles, the IAM OIDC provider, and a $2 budget that alerts at 50% and 100%. A bootstrap step installs Argo CD and a Kyverno ClusterPolicy in Enforce mode.</p>
         <ul class="ev">
           <li>36 resources created and destroyed in 20.3 minutes: about <strong>$0.045</strong> measured on the first real apply</li>
+          <li>a second stack on ECS Fargate, no Kubernetes: 38 resources, ALB <code>/healthz</code> 200, destroyed 11.2 minutes later for <strong>$0.013</strong></li>
           <li><code>nginx:latest</code> rejected at admission: the only-demo-repo rule, scope names the ECR repository</li>
           <li>no access keys anywhere - plan, apply and destroy assume an IAM role through OIDC</li>
         </ul>

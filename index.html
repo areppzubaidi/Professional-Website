@@ -662,6 +662,15 @@ kustomize k9s terraform ansible jenkins promtail</pre>
           <li><code>nginx:latest</code> rejected at admission: the only-demo-repo rule, scope names the ECR repository</li>
           <li>no access keys anywhere - plan, apply and destroy assume an IAM role through OIDC</li>
         </ul>
+        <div style="display:grid;gap:10px;margin-top:14px">
+          <a href="diagrams/aws-eks-architecture.svg" rel="noopener" title="EKS architecture, click for full size">
+            <img src="diagrams/aws-eks-architecture.svg" alt="aws-platform-demo EKS architecture: GitHub Actions via OIDC into an EKS cluster with Kyverno enforcing signed images and no NAT gateway" style="width:100%;height:auto;border-radius:10px;border:1px solid rgba(148,163,184,.25)">
+          </a>
+          <a href="diagrams/aws-ecs-fargate-architecture.svg" rel="noopener" title="ECS Fargate architecture, click for full size">
+            <img src="diagrams/aws-ecs-fargate-architecture.svg" alt="ECS Fargate three-tier architecture: ALB to a Fargate service to a private RDS, with the security group chain" style="width:100%;height:auto;border-radius:10px;border:1px solid rgba(148,163,184,.25)">
+          </a>
+          <div class="chips small"><span>architecture diagrams · click to open full size</span></div>
+        </div>
         <div class="chips small"><span>terraform</span><span>aws</span><span>eks</span><span>oidc</span><span>kyverno</span><span>cosign</span></div>
         <p class="plink"><a href="https://github.com/areppzubaidi/aws-platform-demo" rel="noopener">github.com/areppzubaidi/aws-platform-demo</a></p>
       </div>

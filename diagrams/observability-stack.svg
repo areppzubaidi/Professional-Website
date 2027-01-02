@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" width="1200" height="780" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" role="img" aria-labelledby="t d">
+<title id="t">homelab observability - architecture</title>
+<desc id="d">kube-prometheus-stack with Loki and Tempo monitoring 21 namespaces; SLO burn-rate alerts translated to Malay and English, linked to runbooks in a 106-page Confluence space.</desc>
+<defs>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1e293b" stroke-width="0.5"/></pattern>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
+</defs>
+<style>
+.flow { stroke-dasharray: 6 6; }
+.alertpath { stroke-dasharray: 6 6; }
+@media (prefers-reduced-motion: no-preference) {
+  .flow { animation: flowDash 1.2s linear infinite; }
+  .alertpath { animation: flowDash 1.2s linear infinite, alertPulse 3s ease-in-out infinite; }
+  .trigger { animation: triggerBlink 1.4s steps(2, start) infinite; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow, .alertpath, .trigger { animation: none !important; }
+}
+@keyframes flowDash { to { stroke-dashoffset: -12; } }
+@keyframes alertPulse { 0%, 100% { stroke-opacity: 1; stroke-width: 1.5; } 50% { stroke-opacity: 0.45; stroke-width: 3; } }
+@keyframes triggerBlink { to { opacity: 0.15; } }
+</style>
+<rect width="1200" height="780" fill="#020617"/>
+<rect width="1200" height="780" fill="url(#grid)"/>
+<text x="40" y="44" font-size="22" font-weight="700" fill="#f1f5f9">homelab observability</text>
+<text x="40" y="68" font-size="13" fill="#94a3b8">Observability stack and 106-page runbooks</text>
+
+<rect x="40" y="96" width="820" height="470" rx="12" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="8,4"/>
+<text x="56" y="116" font-size="11" fill="#94a3b8">homelab · kube-prometheus-stack with Loki and Tempo</text>
+<text x="1184" y="320" font-size="10" fill="#94a3b8" text-anchor="middle" transform="rotate(90 1184 320)">links to runbook</text>
+<path class="flow" d="M250 270 C290 270 290 180 328 180" fill="none" stroke="#22d3ee" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="290" y="205" font-size="10" fill="#94a3b8" text-anchor="middle">metrics</text>
+<path class="flow" d="M250 300 L328 300" fill="none" stroke="#22d3ee" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="290" y="292" font-size="10" fill="#94a3b8" text-anchor="middle">logs</text>
+<path class="flow" d="M250 430 L328 430" fill="none" stroke="#22d3ee" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="290" y="422" font-size="10" fill="#94a3b8" text-anchor="middle">traces</text>
+<path class="flow" d="M530 170 L608 170" fill="none" stroke="#34d399" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="569" y="162" font-size="10" fill="#94a3b8" text-anchor="middle">burn rate</text>
+<path class="flow" d="M530 190 C570 190 570 350 608 350" fill="none" stroke="#34d399" stroke-width="1.5" marker-end="url(#ah)"/>
+<path class="flow" d="M530 300 C570 300 570 365 608 365" fill="none" stroke="#34d399" stroke-width="1.5" marker-end="url(#ah)"/>
+<path class="flow" d="M530 430 C570 430 570 380 608 380" fill="none" stroke="#34d399" stroke-width="1.5" marker-end="url(#ah)"/>
+<path class="flow" d="M1030 298 L1030 242" fill="none" stroke="#fb7185" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="1058" y="274" font-size="10" fill="#94a3b8" text-anchor="middle">lookup</text>
+<path class="alertpath" d="M830 170 L898 170" fill="none" stroke="#fb7185" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="864" y="162" font-size="10" fill="#94a3b8" text-anchor="middle">alert</text>
+<path class="alertpath" d="M1170 190 C1190 190 1190 440 1162 440" fill="none" stroke="#fb7185" stroke-width="1.5" marker-end="url(#ah)"/>
+<g class="node ">
+<rect x="70" y="240" width="180" height="100" rx="6" fill="#0f172a"/>
+<rect x="70" y="240" width="180" height="100" rx="6" fill="#22d3ee" fill-opacity="0.32" stroke="#22d3ee" stroke-width="1.5"/>
+<image x="82" y="252" width="28" height="28" href="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMjJkM2VlIiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+S3ViZXJuZXRlczwvdGl0bGU+PHBhdGggZD0iTTEwLjIwNCAxNC4zNWwuMDA3LjAxLS45OTkgMi40MTNhNS4xNzEgNS4xNzEgMCAwIDEtMi4wNzUtMi41OTdsMi41NzgtLjQzNy4wMDQuMDA1YS40NC40NCAwIDAgMSAuNDg0LjYwNnptLS44MzMtMi4xMjlhLjQ0LjQ0IDAgMCAwIC4xNzMtLjc1NmwuMDAyLS4wMTFMNy41ODUgOS43YTUuMTQzIDUuMTQzIDAgMCAwLS43MyAzLjI1NWwyLjUxNC0uNzI1LjAwMi0uMDA5em0xLjE0NS0xLjk4YS40NC40NCAwIDAgMCAuNjk5LS4zMzdsLjAxLS4wMDUuMTUtMi42MmE1LjE0NCA1LjE0NCAwIDAgMC0zLjAxIDEuNDQybDIuMTQ3IDEuNTIzLjAwNC0uMDAyem0uNzYgMi43NWwuNzIzLjM0OS43MjItLjM0Ny4xOC0uNzgtLjUtLjYyM2gtLjgwNGwtLjUuNjIzLjE3OS43Nzl6bTEuNS0zLjA5NWEuNDQuNDQgMCAwIDAgLjcuMzM2bC4wMDguMDAzIDIuMTM0LTEuNTEzYTUuMTg4IDUuMTg4IDAgMCAwLTIuOTkyLTEuNDQybC4xNDggMi42MTUuMDAyLjAwMXptMTAuODc2IDUuOTdsLTUuNzczIDcuMTgxYTEuNiAxLjYgMCAwIDEtMS4yNDguNTk0bC05LjI2MS4wMDNhMS42IDEuNiAwIDAgMS0xLjI0Ny0uNTk2bC01Ljc3Ni03LjE4YTEuNTgzIDEuNTgzIDAgMCAxLS4zMDctMS4zNEwyLjEgNS41NzNjLjEwOC0uNDcuNDI1LS44NjQuODYzLTEuMDczTDExLjMwNS41MTNhMS42MDYgMS42MDYgMCAwIDEgMS4zODUgMGw4LjM0NSAzLjk4NWMuNDM4LjIwOS43NTUuNjA0Ljg2MyAxLjA3M2wyLjA2MiA4Ljk1NWMuMTA4LjQ3LS4wMDUuOTYzLS4zMDggMS4zNHptLTMuMjg5LTIuMDU3Yy0uMDQyLS4wMS0uMTAzLS4wMjYtLjE0NS0uMDM0LS4xNzQtLjAzMy0uMzE1LS4wMjUtLjQ3OS0uMDM4LS4zNS0uMDM3LS42MzgtLjA2Ny0uODk1LS4xNDgtLjEwNS0uMDQtLjE4LS4xNjUtLjIxNi0uMjE2bC0uMjAxLS4wNTlhNi40NSA2LjQ1IDAgMCAwLS4xMDUtMi4zMzIgNi40NjUgNi40NjUgMCAwIDAtLjkzNi0yLjE2M2MuMDUyLS4wNDcuMTUtLjEzMy4xNzctLjE1OS4wMDgtLjA5LjAwMS0uMTgzLjA5NC0uMjgyLjE5Ny0uMTg1LjQ0NC0uMzM4Ljc0My0uNTIyLjE0Mi0uMDg0LjI3My0uMTM3LjQxNS0uMjQyLjAzMi0uMDI0LjA3Ni0uMDYyLjExLS4wODkuMjQtLjE5MS4yOTUtLjUyLjEyMy0uNzM2LS4xNzItLjIxNi0uNTA2LS4yMzYtLjc0NS0uMDQ1LS4wMzQuMDI3LS4wOC4wNjItLjExMS4wODgtLjEzNC4xMTYtLjIxNy4yMy0uMzMuMzUtLjI0Ni4yNS0uNDUuNDU4LS42NzMuNjA5LS4wOTcuMDU2LS4yMzkuMDM3LS4zMDMuMDMzbC0uMTkuMTM1YTYuNTQ1IDYuNTQ1IDAgMCAwLTQuMTQ2LTIuMDAzbC0uMDEyLS4yMjNjLS4wNjUtLjA2Mi0uMTQzLS4xMTUtLjE2My0uMjUtLjAyMi0uMjY4LjAxNS0uNTU3LjA1Ny0uOTA1LjAyMy0uMTYzLjA2MS0uMjk4LjA2OC0uNDc1LjAwMS0uMDQtLjAwMS0uMDk5LS4wMDEtLjE0MiAwLS4zMDYtLjIyNC0uNTU1LS41LS41NTUtLjI3NSAwLS40OTkuMjQ5LS40OTkuNTU1bC4wMDEuMDE0YzAgLjA0MS0uMDAyLjA5MiAwIC4xMjguMDA2LjE3Ny4wNDQuMzEyLjA2Ny40NzUuMDQyLjM0OC4wNzguNjM3LjA1Ni45MDZhLjU0NS41NDUgMCAwIDEtLjE2Mi4yNThsLS4wMTIuMjExYTYuNDI0IDYuNDI0IDAgMCAwLTQuMTY2IDIuMDAzIDguMzczIDguMzczIDAgMCAxLS4xOC0uMTI4Yy0uMDkuMDEyLS4xOC4wNC0uMjk3LS4wMjktLjIyMy0uMTUtLjQyNy0uMzU4LS42NzMtLjYwOC0uMTEzLS4xMi0uMTk1LS4yMzQtLjMyOS0uMzQ5LS4wMy0uMDI2LS4wNzctLjA2Mi0uMTExLS4wODhhLjU5NC41OTQgMCAwIDAtLjM0OC0uMTMyLjQ4MS40ODEgMCAwIDAtLjM5OC4xNzZjLS4xNzIuMjE2LS4xMTcuNTQ2LjEyMy43MzdsLjAwNy4wMDUuMTA0LjA4M2MuMTQyLjEwNS4yNzIuMTU5LjQxNC4yNDIuMjk5LjE4NS41NDYuMzM4Ljc0My41MjIuMDc2LjA4Mi4wOS4yMjYuMS4yODhsLjE2LjE0M2E2LjQ2MiA2LjQ2MiAwIDAgMC0xLjAyIDQuNTA2bC0uMjA4LjA2Yy0uMDU1LjA3Mi0uMTMzLjE4NC0uMjE1LjIxNy0uMjU3LjA4MS0uNTQ2LjExLS44OTUuMTQ3LS4xNjQuMDE0LS4zMDUuMDA2LS40OC4wMzktLjAzNy4wMDctLjA5LjAyLS4xMzMuMDNsLS4wMDQuMDAyLS4wMDcuMDAyYy0uMjk1LjA3MS0uNDg0LjM0Mi0uNDIzLjYwOC4wNjEuMjY3LjM0OS40MjkuNjQ1LjM2NWwuMDA3LS4wMDEuMDEtLjAwMy4xMjktLjAyOWMuMTctLjA0Ni4yOTQtLjExMy40NDgtLjE3Mi4zMy0uMTE4LjYwNC0uMjE3Ljg3LS4yNTYuMTEyLS4wMDkuMjMuMDY5LjI4OC4xMDFsLjIxNy0uMDM3YTYuNSA2LjUgMCAwIDAgMi44OCAzLjU5NmwtLjA5LjIxOGMuMDMzLjA4NC4wNjkuMTk5LjA0NC4yODItLjA5Ny4yNTItLjI2My41MTctLjQ1Mi44MTMtLjA5MS4xMzYtLjE4NS4yNDItLjI2OC4zOTktLjAyLjAzNy0uMDQ1LjA5NS0uMDY0LjEzNC0uMTI4LjI3NS0uMDM0LjU5MS4yMTMuNzEuMjQ4LjEyLjU1Ni0uMDA3LjY5LS4yODJ2LS4wMDJjLjAyLS4wMzkuMDQ2LS4wOS4wNjItLjEyNy4wNy0uMTYyLjA5NC0uMzAxLjE0NC0uNDU4LjEzMi0uMzMyLjIwNS0uNjguMzg3LS44OTcuMDUtLjA2LjEzLS4wODIuMjE1LS4xMDVsLjExMy0uMjA1YTYuNDUzIDYuNDUzIDAgMCAwIDQuNjA5LjAxMmwuMTA2LjE5MmMuMDg2LjAyOC4xOC4wNDIuMjU2LjE1NS4xMzYuMjMyLjIyOS41MDcuMzQyLjg0LjA1LjE1Ni4wNzQuMjk1LjE0NS40NTcuMDE2LjAzNy4wNDMuMDkuMDYyLjEyOS4xMzMuMjc2LjQ0Mi40MDIuNjkuMjgyLjI0Ny0uMTE4LjM0MS0uNDM1LjIxMy0uNzEtLjAyLS4wMzktLjA0NS0uMDk2LS4wNjUtLjEzNC0uMDgzLS4xNTYtLjE3Ny0uMjYxLS4yNjgtLjM5OC0uMTktLjI5Ni0uMzQ2LS41NDEtLjQ0My0uNzkzLS4wNC0uMTMuMDA3LS4yMS4wMzgtLjI5NC0uMDE4LS4wMjItLjA1OS0uMTQ0LS4wODMtLjIwMmE2LjQ5OSA2LjQ5OSAwIDAgMCAyLjg4LTMuNjIyYy4wNjQuMDEuMTc2LjAzLjIxMy4wMzguMDc1LS4wNS4xNDQtLjExNC4yOC0uMTA0LjI2Ni4wMzkuNTQuMTM4Ljg3LjI1Ni4xNTQuMDYuMjc3LjEyOC40NDguMTczLjAzNi4wMS4wODguMDE5LjEzLjAyOGwuMDA5LjAwMy4wMDcuMDAxYy4yOTcuMDY0LjU4NC0uMDk4LjY0NS0uMzY1LjA2LS4yNjYtLjEyOC0uNTM3LS40MjMtLjYwOHpNMTYuNCA5LjcwMWwtMS45NSAxLjc0NnYuMDA1YS40NC40NCAwIDAgMCAuMTczLjc1N2wuMDAzLjAxIDIuNTI2LjcyOGE1LjE5OSA1LjE5OSAwIDAgMC0uMTA4LTEuNjc0QTUuMjA4IDUuMjA4IDAgMCAwIDE2LjQgOS43em0tNC4wMTMgNS4zMjVhLjQzNy40MzcgMCAwIDAtLjQwNC0uMjMyLjQ0LjQ0IDAgMCAwLS4zNzIuMjMzaC0uMDAybC0xLjI2OCAyLjI5MmE1LjE2NCA1LjE2NCAwIDAgMCAzLjMyNi4wMDNsLTEuMjctMi4yOTZoLS4wMXptMS44ODgtMS4yOTNhLjQ0LjQ0IDAgMCAwLS4yNy4wMzYuNDQuNDQgMCAwIDAtLjIxNC41NzJsLS4wMDMuMDA0IDEuMDEgMi40MzhhNS4xNSA1LjE1IDAgMCAwIDIuMDgxLTIuNjE1bC0yLjYtLjQ0LS4wMDQuMDA1eiIvPjwvc3ZnPg=="/>
+<text x="120" y="271" font-size="14" font-weight="700" fill="#f1f5f9">21 namespaces</text>
+<text x="84" y="298" font-size="11" fill="#cbd5e1">monitored workloads</text>
+<text x="84" y="314" font-size="11" fill="#cbd5e1">metrics + Loki logs</text>
+</g>
+<g class="node ">
+<rect x="70" y="390" width="180" height="80" rx="6" fill="#0f172a"/>
+<rect x="70" y="390" width="180" height="80" rx="6" fill="#22d3ee" fill-opacity="0.32" stroke="#22d3ee" stroke-width="1.5"/>
+<rect x="82" y="402" width="28" height="28" rx="6" fill="#0f172a" stroke="#22d3ee" stroke-width="1.5"/>
+<text x="96" y="420" text-anchor="middle" font-size="9" font-weight="700" fill="#22d3ee">SVC</text>
+<text x="120" y="421" font-size="14" font-weight="700" fill="#f1f5f9">1 service</text>
+<text x="84" y="448" font-size="11" fill="#cbd5e1">Tempo-traced</text>
+</g>
+<g class="node ">
+<rect x="330" y="135" width="200" height="80" rx="6" fill="#0f172a"/>
+<rect x="330" y="135" width="200" height="80" rx="6" fill="#34d399" fill-opacity="0.32" stroke="#34d399" stroke-width="1.5"/>
+<image x="342" y="147" width="28" height="28" href="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMzRkMzk5IiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+UHJvbWV0aGV1czwvdGl0bGU+PHBhdGggZD0iTTEyIDBDNS4zNzMgMCAwIDUuMzcyIDAgMTJjMCA2LjYyNyA1LjM3MyAxMiAxMiAxMnMxMi01LjM3MyAxMi0xMmMwLTYuNjI4LTUuMzczLTEyLTEyLTEyem0wIDIyLjQ2Yy0xLjg4NSAwLTMuNDE0LTEuMjYtMy40MTQtMi44MTRoNi44MjhjMCAxLjU1My0xLjUyOCAyLjgxMy0zLjQxNCAyLjgxM3ptNS42NC0zLjc0NUg2LjM2di0yLjA0NmgxMS4yOHYyLjA0NnptLS4wNC0zLjA5OEg2LjM5MWMtLjAzNy0uMDQzLS4wNzUtLjA4Ni0uMTExLS4xMy0xLjE1NS0xLjQwMS0xLjQyNy0yLjEzMy0xLjY5LTIuODc5LS4wMDUtLjAyNSAxLjQuMjg3IDIuMzk1LjUxMSAwIDAgLjUxMy4xMTkgMS4yNjIuMjU1LS43Mi0uODQzLTEuMTQ3LTEuOTE1LTEuMTQ3LTMuMDEgMC0yLjQwNiAxLjg0NS00LjUwOCAxLjE4LTYuMjA3LjY0OC4wNTMgMS4zNCAxLjM2NyAxLjM4NyAzLjQyMi42ODktLjk1MS45NzctMi42OS45NzctMy43NTUgMC0xLjEwMy43MjctMi4zODUgMS40NTQtMi40MjktLjY0OCAxLjA2OS4xNjggMS45ODQuODk0IDQuMjU2LjI3Mi44NTQuMjM3IDIuMjkuNDQ3IDMuMjAxLjA3LTEuODkyLjM5NS00LjY1MiAxLjU5NS01LjYwNS0uNTI5IDEuMi4wNzkgMi43MDIuNDk0IDMuNDI0LjY3MSAxLjE2NCAxLjA3OCAyLjA0NyAxLjA3OCAzLjcxNmE0LjY0MiA0LjY0MiAwIDAxLTEuMTEgMi45OTZjLjc5Mi0uMTQ5IDEuMzQtLjI4MyAxLjM0LS4yODNsMi41NzMtLjUwMnMtLjM3NCAxLjUzOC0xLjgxIDMuMDE5eiIvPjwvc3ZnPg=="/>
+<text x="380" y="166" font-size="14" font-weight="700" fill="#f1f5f9">Prometheus</text>
+<text x="344" y="193" font-size="11" fill="#cbd5e1">kube-prometheus-stack</text>
+</g>
+<g class="node ">
+<rect x="330" y="260" width="200" height="80" rx="6" fill="#0f172a"/>
+<rect x="330" y="260" width="200" height="80" rx="6" fill="#34d399" fill-opacity="0.32" stroke="#34d399" stroke-width="1.5"/>
+<rect x="342" y="272" width="28" height="28" rx="6" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+<text x="356" y="290" text-anchor="middle" font-size="9" font-weight="700" fill="#34d399">LOKI</text>
+<text x="380" y="291" font-size="14" font-weight="700" fill="#f1f5f9">Loki</text>
+<text x="344" y="318" font-size="11" fill="#cbd5e1">logs · 21 namespaces</text>
+</g>
+<g class="node ">
+<rect x="330" y="390" width="200" height="80" rx="6" fill="#0f172a"/>
+<rect x="330" y="390" width="200" height="80" rx="6" fill="#34d399" fill-opacity="0.32" stroke="#34d399" stroke-width="1.5"/>
+<rect x="342" y="402" width="28" height="28" rx="6" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+<text x="356" y="420" text-anchor="middle" font-size="9" font-weight="700" fill="#34d399">TMP</text>
+<text x="380" y="421" font-size="14" font-weight="700" fill="#f1f5f9">Tempo</text>
+<text x="344" y="448" font-size="11" fill="#cbd5e1">traces · 1 service</text>
+</g>
+<g class="node ">
+<rect x="610" y="130" width="220" height="90" rx="6" fill="#0f172a"/>
+<rect x="610" y="130" width="220" height="90" rx="6" fill="#fb7185" fill-opacity="0.32" stroke="#fb7185" stroke-width="1.5"/>
+<text x="624" y="161" font-size="14" font-weight="700" fill="#f1f5f9">SLO burn-rate</text>
+<text x="624" y="188" font-size="11" fill="#cbd5e1">alert rules</text>
+</g>
+<circle class="trigger" cx="814" cy="146" r="5" fill="#fb7185"/>
+<g class="node ">
+<rect x="610" y="320" width="220" height="90" rx="6" fill="#0f172a"/>
+<rect x="610" y="320" width="220" height="90" rx="6" fill="#34d399" fill-opacity="0.32" stroke="#34d399" stroke-width="1.5"/>
+<image x="622" y="332" width="28" height="28" href="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMzRkMzk5IiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+R3JhZmFuYTwvdGl0bGU+PHBhdGggZD0iTTIzLjAyIDEwLjU5YTguNTc4IDguNTc4IDAgMCAwLS44NjItMy4wMzQgOC45MTEgOC45MTEgMCAwIDAtMS43ODktMi40NDVjLjMzNy0xLjM0Mi0uNDEzLTIuNTA1LS40MTMtMi41MDUtMS4yOTItLjA4LTIuMTEzLjQtMi40MTYuNjItLjA1Mi0uMDItLjEwMi0uMDQ0LS4xNTQtLjA2NC0uMjItLjA4OS0uNDQ2LS4xNzItLjY3Ny0uMjQ3LS4yMzEtLjA3My0uNDctLjE0LS43MTEtLjE5N2E5Ljg2NyA5Ljg2NyAwIDAgMC0uODc1LS4xNjFDMTQuNTU3Ljc1MyAxMi45NCAwIDEyLjk0IDBjLTEuODA0IDEuMTQ1LTIuMTQ3IDIuNzQ0LTIuMTQ3IDIuNzQ0bC0uMDE4LjA5M2MtLjA5OC4wMjktLjIuMDU3LS4yOTguMDg4LS4xMzguMDQyLS4yNzUuMDk0LS40MTMuMTQzLS4xMzguMDU1LS4yNzUuMTA3LS40MS4xNjZhOC44NjkgOC44NjkgMCAwIDAtMS41NTcuODdsLS4wNjMtLjAyOWMtMi40OTctLjk1NS00LjcxNi4xOTUtNC43MTYuMTk1LS4yMDMgMi42NTguOTk2IDQuMzMgMS4yMzUgNC42MzZhMTEuNjA4IDExLjYwOCAwIDAgMC0uNjA3IDIuNjM1QzEuNjM2IDEyLjY3Ny45NTMgMTUuMDE0Ljk1MyAxNS4wMTRjMS45MjYgMi4yMTQgNC4xNzEgMi4zNTEgNC4xNzEgMi4zNTEuMDAzLS4wMDIuMDA2LS4wMDIuMDA2LS4wMDUuMjg1LjUwOS42MTUuOTk0Ljk4NiAxLjQ0Ni4xNTYuMTkuMzIuMzcxLjQ4OC41NDgtLjcwNCAyLjAwOS4wOTkgMy42OC4wOTkgMy42OCAyLjE0NC4wOCAzLjU1My0uOTM3IDMuODQ5LTEuMTczYTkuNzg0IDkuNzg0IDAgMCAwIDMuMTY0LjUwMWguMDhsLjA1NS0uMDAzLjEwNy0uMDAyLjEwMy0uMDA1LjAwMy4wMDJjMS4wMSAxLjQ0IDIuNzg4IDEuNjQ2IDIuNzg4IDEuNjQ2IDEuMjY0LTEuMzMyIDEuMzM3LTIuNjUzIDEuMzM3LTIuOTR2LS4wNThjMC0uMDItLjAwMy0uMDM5LS4wMDMtLjA2LjI2NS0uMTg3LjUyLS4zODcuNzU4LS42YTcuODc1IDcuODc1IDAgMCAwIDEuNDE1LTEuN2MxLjQzLjA4MyAyLjQzNy0uODg1IDIuNDM3LS44ODUtLjIzNi0xLjQ5LTEuMDg1LTIuMjE2LTEuMjY0LTIuMzU0bC0uMDE4LS4wMTMtLjAxNi0uMDEzYS4yMTcuMjE3IDAgMCAxLS4wMzEtLjAyYy4wMDgtLjA5Mi4wMTYtLjE4LjAyLS4yNy4wMTEtLjE2Mi4wMTYtLjMyMy4wMTYtLjQ4di0uMjUzbC0uMDA1LS4wOTgtLjAwOC0uMTM1YTEuODkxIDEuODkxIDAgMCAwLS4wMS0uMTNjLS4wMDMtLjA0Mi0uMDA4LS4wODMtLjAxMy0uMTI1bC0uMDE2LS4xMjQtLjAxOC0uMTIyYTYuMjE1IDYuMjE1IDAgMCAwLTIuMDMyLTMuNzMgNi4wMTUgNi4wMTUgMCAwIDAtMy4yMjItMS40NiA2LjI5MiA2LjI5MiAwIDAgMC0uODUtLjA0OGwtLjEwNy4wMDJoLS4wNjNsLS4wNDQuMDAzLS4xMDQuMDA4YTQuNzc3IDQuNzc3IDAgMCAwLTMuMzM1IDEuNjk1Yy0uMzMyLjQtLjU5Mi44NC0uNzY4IDEuMjk3YTQuNTk0IDQuNTk0IDAgMCAwLS4zMTIgMS44MTdsLjAwMy4wOTFjLjAwNS4wNTUuMDA3LjExLjAxMy4xNjRhMy42MTUgMy42MTUgMCAwIDAgLjY5OCAxLjgyIDMuNTMgMy41MyAwIDAgMCAxLjgyNyAxLjI4MmMuMzMuMDk4LjY2LjE0Ljk3MS4xMzcuMDM5IDAgLjA3OCAwIC4xMTQtLjAwMmwuMDYzLS4wMDNjLjAyIDAgLjA0MS0uMDAzLjA2Mi0uMDAzLjAzNC0uMDAyLjA2NS0uMDA3LjA5OS0uMDEuMDA3IDAgLjAxOC0uMDAzLjAyOC0uMDAzbC4wMzEtLjAwNS4wNi0uMDA4YTEuMTggMS4xOCAwIDAgMCAuMTEyLS4wMmMuMDM2LS4wMDguMDcyLS4wMTMuMTA5LS4wMjRhMi42MzQgMi42MzQgMCAwIDAgLjkxNC0uNDE1Yy4wMjgtLjAyLjA1Ni0uMDQxLjA4NS0uMDY1YS4yNDguMjQ4IDAgMCAwIC4wMzktLjM1LjI0NC4yNDQgMCAwIDAtLjMwOS0uMDZsLS4wNzguMDQyYy0uMDkuMDQ0LS4xODQuMDgzLS4yODMuMTE2YTIuNDc2IDIuNDc2IDAgMCAxLS40NzUuMDk2Yy0uMDI4LjAwMy0uMDU0LjAwNi0uMDgzLjAwNmwtLjA4My4wMDJjLS4wMjYgMC0uMDU0IDAtLjA4LS4wMDJsLS4xMDItLjAwNmgtLjAxMmwtLjAyNC4wMDZjLS4wMTYtLjAwMy0uMDMxLS4wMDMtLjA0NC0uMDA2LS4wMzEtLjAwMi0uMDYtLjAwNy0uMDkxLS4wMWEyLjU5IDIuNTkgMCAwIDEtLjcyNC0uMjEzIDIuNTU3IDIuNTU3IDAgMCAxLS42NjctLjQzOCAyLjUyIDIuNTIgMCAwIDEtLjgwNS0xLjQ3NSAyLjMwNiAyLjMwNiAwIDAgMS0uMDI5LS40NDRsLjAwNi0uMTIydi0uMDIzbC4wMDItLjAzMWMuMDAzLS4wMjEuMDAzLS4wNC4wMDUtLjA2YTMuMTYzIDMuMTYzIDAgMCAxIDEuMzUyLTIuMjkgMy4xMiAzLjEyIDAgMCAxIC45MzctLjQzIDIuOTQ2IDIuOTQ2IDAgMCAxIC43NzYtLjEwMWguMDZsLjA3LjAwMi4wNDUuMDAzaC4wMjZsLjA3LjAwNWE0LjA0MSA0LjA0MSAwIDAgMSAxLjYzNS40OSAzLjk0IDMuOTQgMCAwIDEgMS42MDIgMS42NjIgMy43NyAzLjc3IDAgMCAxIC4zOTcgMS40MTRsLjAwNS4wNzYuMDAzLjA3NWMuMDAyLjAyNi4wMDIuMDUuMDAyLjA3NSAwIC4wMjQuMDAzLjA1MiAwIC4wN3YuMDY1bC0uMDAyLjA3My0uMDA4LjE3NGE2LjE5NSA2LjE5NSAwIDAgMS0uMDguNjM5IDUuMSA1LjEgMCAwIDEtLjI2Ny45MjcgNS4zMSA1LjMxIDAgMCAxLS42MjQgMS4xMyA1LjA1MiA1LjA1MiAwIDAgMS0zLjIzNyAyLjAxNCA0LjgyIDQuODIgMCAwIDEtLjY0OS4wNjZsLS4wMzkuMDAzaC0uMjg3YTYuNjA3IDYuNjA3IDAgMCAxLTEuNzE2LS4yNjUgNi43NzYgNi43NzYgMCAwIDEtMy40LTIuMjc0IDYuNzUgNi43NSAwIDAgMS0uNzQ2LTEuMTUgNi42MTYgNi42MTYgMCAwIDEtLjcxNC0yLjU5NmwtLjAwNS0uMDgzLS4wMDItLjAydi0uMDU2bC0uMDAzLS4wNzN2LS4wOTZsLS4wMDMtLjEwNHYtLjA3bC4wMDMtLjE2M2MuMDA4LS4yMi4wMjYtLjQ1LjA1NC0uNjc4YTguNzA3IDguNzA3IDAgMCAxIC4yOC0xLjM1NWMuMTI4LS40NDQuMjg2LS44NzIuNDczLTEuMjc3YTcuMDQgNy4wNCAwIDAgMSAxLjQ1Ni0yLjEgNS45MjUgNS45MjUgMCAwIDEgLjk1My0uNzYzYy4xNjktLjExMS4zNDMtLjIxMy41MjQtLjMwNi4wODktLjA1LjE4Mi0uMDkxLjI3My0uMTM1LjA0Ny0uMDIuMDkzLS4wNDIuMTM4LS4wNjJhNy4xNzcgNy4xNzcgMCAwIDEgLjcxNC0uMjY3bC4xNDUtLjA0NWMuMDQ5LS4wMTUuMDk4LS4wMjYuMTQ4LS4wNDEuMDk4LS4wMjkuMTk3LS4wNTIuMjk2LS4wNzYuMDQ5LS4wMTMuMS0uMDIuMTUtLjAzM2wuMTUtLjAzMi4xNTEtLjAyOC4wNzYtLjAxMy4wNzUtLjAxLjE1My0uMDI0Yy4wNTctLjAxLjExNC0uMDEzLjE3MS0uMDIzbC4xNjktLjAyMWMuMDM2LS4wMDMuMDczLS4wMDguMTA2LS4wMWwuMDczLS4wMDguMDM2LS4wMDMuMDQyLS4wMDJjLjA1Ny0uMDAzLjExNC0uMDA4LjE3MS0uMDFsLjA4Ni0uMDA2aC4wMjNsLjAzNy0uMDAzLjE0NS0uMDA3YTcuOTk5IDcuOTk5IDAgMCAxIDEuNzA4LjEyNSA3LjkxNyA3LjkxNyAwIDAgMSAyLjA0OC42OCA4LjI1MyA4LjI1MyAwIDAgMSAxLjY3MiAxLjA5bC4wOS4wNzcuMDg5LjA3OGMuMDYuMDUyLjExNC4xMDcuMTcxLjE1OS4wNTcuMDUyLjExMi4xMDYuMTY2LjE2LjA1Mi4wNTUuMTA3LjEwNy4xNTkuMTY0YTguNjcxIDguNjcxIDAgMCAxIDEuNDEgMS45NzhjLjAxMi4wMjYuMDI4LjA1Mi4wNC4wNzhsLjA0LjA3OC4wNzUuMTU2Yy4wMjMuMDUxLjA1LjEuMDcuMTUzbC4wNjUuMTVhOC44NDggOC44NDggMCAwIDEgLjQ1IDEuMzQuMTkuMTkgMCAwIDAgLjIwMS4xNDIuMTg2LjE4NiAwIDAgMCAuMTcyLS4xODRjLjAxLS4yNDYuMDAyLS41MzItLjAyNC0uODU2eiIvPjwvc3ZnPg=="/>
+<text x="660" y="351" font-size="14" font-weight="700" fill="#f1f5f9">Grafana</text>
+<text x="624" y="378" font-size="11" fill="#cbd5e1">dashboards over</text>
+<text x="624" y="394" font-size="11" fill="#cbd5e1">metrics, logs, traces</text>
+</g>
+<g class="node ">
+<rect x="900" y="120" width="270" height="120" rx="6" fill="#0f172a"/>
+<rect x="900" y="120" width="270" height="120" rx="6" fill="#fb923c" fill-opacity="0.32" stroke="#fb923c" stroke-width="1.5"/>
+<text x="914" y="151" font-size="14" font-weight="700" fill="#f1f5f9">Alert messages</text>
+<text x="914" y="178" font-size="11" fill="#cbd5e1">sent in Malay and English</text>
+<text x="914" y="194" font-size="11" fill="#cbd5e1">one message per group</text>
+<text x="914" y="210" font-size="11" fill="#cbd5e1">600 s cooldown</text>
+</g>
+<g class="node ">
+<rect x="900" y="300" width="270" height="80" rx="6" fill="#0f172a"/>
+<rect x="900" y="300" width="270" height="80" rx="6" fill="#fb7185" fill-opacity="0.32" stroke="#fb7185" stroke-width="1.5"/>
+<text x="914" y="331" font-size="14" font-weight="700" fill="#f1f5f9">Alert dictionary</text>
+<text x="914" y="358" font-size="11" fill="#cbd5e1">164 names, in Malay</text>
+</g>
+<g class="node ">
+<rect x="900" y="400" width="260" height="110" rx="6" fill="#0f172a"/>
+<rect x="900" y="400" width="260" height="110" rx="6" fill="#94a3b8" fill-opacity="0.32" stroke="#94a3b8" stroke-width="1.5"/>
+<image x="912" y="412" width="28" height="28" href="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjOTRhM2I4IiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+Q29uZmx1ZW5jZTwvdGl0bGU+PHBhdGggZD0iTS44NyAxOC4yNTdjLS4yNDguMzgyLS41My44NzUtLjc2MyAxLjI0NWEuNzY0Ljc2NCAwIDAgMCAuMjU1IDEuMDRsNC45NjUgMy4wNTRhLjc2NC43NjQgMCAwIDAgMS4wNTgtLjI2Yy4xOTktLjMzMi40NTQtLjc2My43MzMtMS4yMjEgMS45NjctMy4yNDcgMy45NDUtMi44NTMgNy41MDgtMS4xNDZsNC45NTcgMi4zMzdhLjc2NC43NjQgMCAwIDAgMS4wMjgtLjM4MmwyLjM2NC01LjM0NmEuNzY0Ljc2NCAwIDAgMC0uMzgyLTEgNTk5Ljg1MSA1OTkuODUxIDAgMCAxLTQuOTY1LTIuMzYxQzEwLjkxMSAxMC45NyA1LjIyNCAxMS4xODUuODcgMTguMjU3ek0yMy4xMzEgNS43NDNjLjI0OS0uNDA1LjUzMS0uODc1Ljc2NC0xLjI1YS43NjQuNzY0IDAgMCAwLS4yNTYtMS4wMzRMMTguNjc1LjQwNGEuNzY0Ljc2NCAwIDAgMC0xLjA1OC4yNmMtLjE5NS4zMzUtLjQ1MS43NjMtLjczNCAxLjIyNS0xLjk2NiAzLjI0Ni0zLjk0NSAyLjg1LTcuNTA4IDEuMTQ2TDQuNDM3LjY5NGEuNzY0Ljc2NCAwIDAgMC0xLjAyNy4zODJMMS4wNDYgNi40MjJhLjc2NC43NjQgMCAwIDAgLjM4MiAxYzEuMDM5LjQ5IDMuMTA1IDEuNDY3IDQuOTY1IDIuMzYxIDYuNjk4IDMuMjQ2IDEyLjM5MiAzLjAyOSAxNi43MzgtNC4wNHoiLz48L3N2Zz4="/>
+<text x="950" y="431" font-size="14" font-weight="700" fill="#f1f5f9">Runbooks</text>
+<text x="914" y="458" font-size="11" fill="#cbd5e1">106-page Confluence space</text>
+<text x="914" y="474" font-size="11" fill="#cbd5e1">each with a 60-second</text>
+<text x="914" y="490" font-size="11" fill="#cbd5e1">verification check</text>
+</g>
+<g font-size="11" fill="#cbd5e1"><text x="40" y="600" font-size="12" font-weight="700" fill="#f1f5f9">LEGEND</text>
+<rect x="40" y="614" width="14" height="14" rx="3" fill="#22d3ee" fill-opacity="0.35" stroke="#22d3ee" stroke-width="1.5"/><text x="62" y="625">workload</text>
+<rect x="240" y="614" width="14" height="14" rx="3" fill="#34d399" fill-opacity="0.35" stroke="#34d399" stroke-width="1.5"/><text x="262" y="625">compute / delivery</text>
+<rect x="440" y="614" width="14" height="14" rx="3" fill="#fb7185" fill-opacity="0.35" stroke="#fb7185" stroke-width="1.5"/><text x="462" y="625">policy / alert rules</text>
+<rect x="40" y="638" width="14" height="14" rx="3" fill="#fb923c" fill-opacity="0.35" stroke="#fb923c" stroke-width="1.5"/><text x="62" y="649">alert messages</text>
+<rect x="240" y="638" width="14" height="14" rx="3" fill="#94a3b8" fill-opacity="0.35" stroke="#94a3b8" stroke-width="1.5"/><text x="262" y="649">external docs</text>
+<line x1="40" y1="676" x2="70" y2="676" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 6"/><text x="78" y="680">data flow</text>
+<line x1="240" y1="676" x2="270" y2="676" stroke="#fb7185" stroke-width="2.5" stroke-dasharray="6 6"/><text x="278" y="680">alert path (pulses)</text>
+<circle cx="447" cy="676" r="5" fill="#fb7185"/><text x="458" y="680">alert trigger</text>
+<text x="40" y="706" fill="#94a3b8" font-style="italic">Caveat from the card: Tempo traces cover 1 service only (Loki logs cover 21 namespaces). Boxes without logos: Loki, Tempo, 1 service.</text>
+</g>
+</svg>

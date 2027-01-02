@@ -585,6 +585,12 @@ kustomize k9s terraform ansible jenkins promtail</pre>
         <ul class="ev"><li>Restore drill: 27 namespaces, 30 apps, 66 deployments in ~4 min</li><li>etcd snapshot every 6 h, 7-day retention, RPO 6 h</li><li>Nightly PostgreSQL dumps for 2 apps, compared row by row</li></ul>
         <div class="chips small"><span class='chip'>k3s</span><span class='chip'>etcd</span><span class='chip'>Proxmox VE</span><span class='chip'>PostgreSQL</span><span class='chip'>Sealed Secrets</span></div>
         
+      
+        <div style="margin-top:14px">
+          <a href="diagrams/disaster-recovery.svg" rel="noopener" title="architecture diagram, click for full size">
+            <img src="diagrams/disaster-recovery.svg" alt="architecture diagram for project 1" style="width:100%;height:auto;border-radius:10px;border:1px solid rgba(148,163,184,.25)">
+          </a>
+        </div>
       </div>
       <div class="card proj">
         <span class="lbl home">homelab</span>
@@ -592,8 +598,26 @@ kustomize k9s terraform ansible jenkins promtail</pre>
         <h3>Homelab GitOps platform on k3s</h3>
         <p class="hook">31 Argo CD apps from 8 repos hang off one app-of-apps root, and all of them are Synced and Healthy.</p>
         <p>A three-node k3s cluster on Proxmox VE with Traefik ingress and a Nexus registry using commit-SHA tags. Automated sync, self-heal and prune are on. Terraform describes the VM estate (plan reports no drift) and Ansible converges host configuration. The hard part was keeping policy tight — Kyverno, Falco, default-deny — without breaking sync.</p>
-        <ul class="ev"><li>31 Argo CD apps, 8 repos, one app-of-apps root</li><li>14 credentials sealed into git with kubeseal; key held off-host</li><li>Kyverno no-latest-tag (Enforce) + image signature checks in Audit, cosign v2 + Rekor</li></ul>
-        <div class="chips small"><span class='chip'>k3s</span><span class='chip'>Proxmox VE</span><span class='chip'>Argo CD</span><span class='chip'>Traefik</span><span class='chip'>Kyverno</span><span class='chip'>Falco</span></div>
+        <ul class="ev"><li>31 Argo CD apps, 8 repos, one app-of-apps root</li><li>14 credentials sealed into git with kubeseal; key hel
+        <div style="margin-top:14px">
+          <a href="diagrams/homelab-gitops-k3s.svg" rel="noopener" title="architecture diagram, click for full size">
+            <img src="diagrams/homelab-gitops-k3s.svg" alt="architecture diagram for project 2" style="width:100%;height:auto;border-radius:10px;border:1px solid rgba(148,163,184,.25)">
+          </a>
+        
+        <div style="margin-top:14px">
+          <a href="diagrams/keycloak-sso.svg" rel="noopener" title="architecture diagram, click for full size">
+            <img src="diagrams/keycloak-sso.svg" alt="architecture diagram for project 3" style="width:100%;height:auto;border-radius:10px;border:1px solid rgba(148,163,184,.25)">
+          </a>
+        </div>
+      </div>
+      d off-host</li><li>Kyverno no-latest-tag (Enforce) + image signature checks in Audit, cosign v2 + Rekor</li></ul>
+        <div class="chips small"><span class='chip'>k3s</span><span class='chip'>Proxmox VE</span><span class='chip'>Argo CD</span><span class='chip'>Traefik</span><span class='chip'>Kyverno</span><span class='chip'>Falco</span>
+        <div style="margin-top:14px">
+          <a href="diagrams/alerting-kafka-zammad.svg" rel="noopener" title="architecture diagram, click for full size">
+            <img src="diagrams/alerting-kafka-zammad.svg" alt="architecture diagram for project 4" style="width:100%;height:auto;border-radius:10px;border:1px solid rgba(148,163,184,.25)">
+          </a>
+        </div>
+      </div>
         
       </div>
       <div class="card proj">
@@ -603,7 +627,13 @@ kustomize k9s terraform ansible jenkins promtail</pre>
         <p class="hook">One Keycloak 26 login with group-to-role mapping covers Argo CD, Grafana, Zammad and SonarQube.</p>
         <p>Keycloak 26 runs on its own Postgres and acts as the OIDC provider for four tools. Group membership maps to a role in each one. The hard part was making each client interpret the group claims consistently.</p>
         <ul class="ev"><li>4 services on one OIDC provider</li><li>Keycloak 26 with a dedicated Postgres</li><li>Group-to-role mapping, no per-app local admin</li></ul>
-        <div class="chips small"><span class='chip'>Keycloak</span><span class='chip'>OIDC</span><span class='chip'>PostgreSQL</span><span class='chip'>RBAC</span></div>
+        <div class="chips small"><span class='chip'>Keycloak</span><span class='chip'>OIDC</span><span class='chip'>PostgreSQL</span><span class='chip'>RBAC</span>
+        <div style="margin-top:14px">
+          <a href="diagrams/observability-stack.svg" rel="noopener" title="architecture diagram, click for full size">
+            <img src="diagrams/observability-stack.svg" alt="architecture diagram for project 5" style="width:100%;height:auto;border-radius:10px;border:1px solid rgba(148,163,184,.25)">
+          </a>
+        </div>
+      </div>
         
       </div>
       <div class="card proj">
@@ -620,7 +650,19 @@ kustomize k9s terraform ansible jenkins promtail</pre>
         <span class="lbl home">homelab</span>
         <div class="k">observability</div>
         <h3>Observability stack and 106-page runbooks</h3>
-        <p class="hook">Monitoring for 21 namespaces with SLO burn-rate alerts, sent in Malay and English</p>
+        <p class="hook">Monito
+        <div style="margin-top:14px">
+          <a href="diagrams/wazuh-suricata.svg" rel="noopener" title="architecture diagram, click for full size">
+            <img src="diagrams/wazuh-suricata.svg" alt="architecture diagram for project 6" style="width:100%;height:auto;border-radius:10px;border:1px solid rgba(148,163,184,.25)">
+          </a>
+        
+        <div style="margin-top:14px">
+          <a href="diagrams/scan-gates.svg" rel="noopener" title="architecture diagram, click for full size">
+            <img src="diagrams/scan-gates.svg" alt="architecture diagram for project 7" style="width:100%;height:auto;border-radius:10px;border:1px solid rgba(148,163,184,.25)">
+          </a>
+        </div>
+      </div>
+      ring for 21 namespaces with SLO burn-rate alerts, sent in Malay and English</p>
         <p>kube-prometheus-stack with Loki for 21 namespaces and Tempo traces for one service. Alerts are translated to Malay, with one message per group and a 600 s cooldown. The runbooks live in a 106-page Confluence space, each with a 60-second check.</p>
         <ul class="ev"><li>164-name alert dictionary in Malay, 600 s cooldown</li><li>Loki logs for 21 namespaces; Tempo traces for 1 service</li><li>Every alert links to a runbook with a 60-second verification check</li></ul>
         <div class="chips small"><span class='chip'>Prometheus</span><span class='chip'>Grafana</span><span class='chip'>Loki</span><span class='chip'>Tempo</span><span class='chip'>Confluence</span></div>
@@ -666,7 +708,13 @@ kustomize k9s terraform ansible jenkins promtail</pre>
           <a href="diagrams/aws-ecs-fargate-architecture.svg" rel="noopener" title="ECS Fargate architecture, click for full size">
             <img src="diagrams/aws-ecs-fargate-architecture.svg" alt="ECS Fargate three-tier architecture: ALB to a Fargate service to a private RDS, with the security group chain" style="width:100%;height:auto;border-radius:10px;border:1px solid rgba(148,163,184,.25)">
           </a>
-          <div class="chips small" style="margin-top:8px"><span>architecture diagram &middot; click to open full size</span></div>
+          <div class="chips small" style="margin-top:8px"><span>architecture diagram &middot; click to open full size</span>
+        <div style="margin-top:14px">
+          <a href="diagrams/serambi-strangler.svg" rel="noopener" title="architecture diagram, click for full size">
+            <img src="diagrams/serambi-strangler.svg" alt="architecture diagram for project 9" style="width:100%;height:auto;border-radius:10px;border:1px solid rgba(148,163,184,.25)">
+          </a>
+        </div>
+      </div>
         </div>
         <div class="chips small"><span>terraform</span><span>aws</span><span>ecs</span><span>fargate</span><span>rds</span><span>oidc</span></div>
         <p class="plink"><a href="https://github.com/areppzubaidi/aws-platform-demo/tree/main/stacks/ecs-fargate" rel="noopener">github.com/areppzubaidi/aws-platform-demo &middot; stacks/ecs-fargate</a></p>
@@ -676,8 +724,32 @@ kustomize k9s terraform ansible jenkins promtail</pre>
         <div class="k">serambi · strangler migration</div>
         <h3>Serambi: moving a live family app from Node to Java, one route group at a time</h3>
         <p class="hook">A Java read replica of one GET endpoint answers real traffic while PATCH and POST still reach Node, and the rollback is one signed git revert.</p>
-        <p>A private family record app used daily by one family: a Node/Express + TypeScript API (~254 endpoints, 46 SQL migrations, 64 tables), a React + Vite + Tailwind v4 PWA and PostgreSQL, deployed to the same k3s cluster by Argo CD. It is moving to Java 21 + Quarkus by strangler, not a rewrite: Gradle modules kita-common (money in whole sen, strict dates, the role→permission table), kita-persistence (JPA on the existing tables, ddl off), kita-service and kita-app, the only module with the Quarkus plugin. The Java app connects as a Postgres role with CONNECT, USAGE and SELECT only. A Traefik IngressRoute matching Method(GET) &amp;&amp; PathRegexp at priority 200 routes the moved endpoint, rate-limited to 10 req/s with a burst of 20, and every Java response carries X-Impl: quarkus. Releases commit the image tag signed by a bot GPG key that the Argo CD AppProject allowlists, so an unsigned commit cannot sync. The build and push run on a self-hosted runner because GitHub-hosted runners cannot reach the LAN registry. Recent features: repeating tasks with an exactly-once successor (self-FK), undo after delete on five resources, per-person Telegram routing, and a UI revamp on a token layer with a dim theme.</p>
-        <ul class="ev"><li>Parity harness: both apps on one database, status + JSON diffed, 10 cases, 0 failed; it failed the pre-fix Java build on 2</li><li>Rollback by signed git revert, rehearsed in both directions</li><li>227 web tests + 502 API integration tests against real Postgres</li></ul>
+        <p>A private family record app used daily by one family: a Node/Express + TypeScrip
+        <div style="margin-top:14px">
+          <a href="diagrams/job-assistant-cicd.svg" rel="noopener" title="architecture diagram, click for full size">
+            <img src="diagrams/job-assistant-cicd.svg" alt="architecture diagram for project 10" style="width:100%;height:auto;border-radius:10px;border:1px solid rgba(148,163,184,.25)">
+          </a>
+        
+        <div style="margin-top:14px">
+          <a href="diagrams/jenkins-k3s.svg" rel="noopener" title="architecture diagram, click for full size">
+            <img src="diagrams/jenkins-k3s.svg" alt="architecture diagram for project 11" style="width:100%;height:auto;border-radius:10px;border:1px solid rgba(148,163,184,.25)">
+          </a>
+        </div>
+      </div>
+      t API (~254 endpoints, 46 SQL migrations, 64 tables), a React + Vite + Tailwind v4 PWA and PostgreSQL, deployed to the same k3s cluster by Argo CD. It is moving to Java 21 + Quarkus by strangler, not a rewrite: Gradle modules kita-common (money in whole sen, strict dates, the role→permission table), kita-persistence (JPA on the existing tables, ddl off), kita-service and kita-app, the only module with the Quarkus plugin. The Java app connects as a Postgres role with CONNECT, USAGE and SELECT only. A Traefik IngressRoute matching Method(GET) &amp;&amp; PathRegexp at priority 200 routes the moved endpoint, rate-limited to 10 req/s with a burst of 20, and every Java response carries X-Impl: quarkus. Releases commit the image tag signed by a bot GPG key that the Argo CD AppProject allowlists, so an unsigned commit cannot sync. The build and push run on a self-hosted runner because GitHub-hosted runners cannot reach the LAN registry. Recent features: repeating tasks with an exactly-once successor (self-FK), undo after delete on five resources, per-person Telegram routing, and a UI revamp on a token layer with a dim theme.</p>
+        <ul class="ev"><li>Parity harness: both apps on one database, status + JSON diffed, 10 cases, 0 failed; it failed the pre-fix Java build on 2</li><li>Rollback by signed git revert, rehe
+        <div style="margin-top:14px">
+          <a href="diagrams/terraform-ansible-aws.svg" rel="noopener" title="architecture diagram, click for full size">
+            <img src="diagrams/terraform-ansible-aws.svg" alt="architecture diagram for project 12" style="width:100%;height:auto;border-radius:10px;border:1px solid rgba(148,163,184,.25)">
+          </a>
+        
+        <div style="margin-top:14px">
+          <a href="diagrams/fcpo-journal.svg" rel="noopener" title="architecture diagram, click for full size">
+            <img src="diagrams/fcpo-journal.svg" alt="architecture diagram for project 13" style="width:100%;height:auto;border-radius:10px;border:1px solid rgba(148,163,184,.25)">
+          </a>
+        </div>
+      </div>
+      arsed in both directions</li><li>227 web tests + 502 API integration tests against real Postgres</li></ul>
         <div class="chips small"><span class='chip'>Java 21</span><span class='chip'>Quarkus</span><span class='chip'>Gradle</span><span class='chip'>Node.js</span><span class='chip'>TypeScript</span><span class='chip'>React</span><span class='chip'>PostgreSQL</span><span class='chip'>Traefik</span><span class='chip'>Argo CD</span><span class='chip'>GitHub Actions</span></div>
       </div>
       <div class="card proj">

@@ -650,6 +650,15 @@ kustomize k9s terraform ansible jenkins promtail</pre>
     <div class="pgroup">
       <p class="pgh">02 · builds &amp; labs — shipped, not sketched</p>
       <div class="grid g2">
+<div class="card proj">
+        <span class="lbl home">homelab</span>
+        <div class="k">serambi · strangler migration</div>
+        <h3>Serambi: moving a live family app from Node to Java, one route group at a time</h3>
+        <p class="hook">A Java read replica of one GET endpoint answers real traffic while PATCH and POST still reach Node, and the rollback is one signed git revert.</p>
+        <p>A private family record app used daily by one family: a Node/Express + TypeScript API (~254 endpoints, 46 SQL migrations, 64 tables), a React + Vite + Tailwind v4 PWA and PostgreSQL, deployed to the same k3s cluster by Argo CD. It is moving to Java 21 + Quarkus by strangler, not a rewrite: Gradle modules kita-common (money in whole sen, strict dates, the role→permission table), kita-persistence (JPA on the existing tables, ddl off), kita-service and kita-app, the only module with the Quarkus plugin. The Java app connects as a Postgres role with CONNECT, USAGE and SELECT only. A Traefik IngressRoute matching Method(GET) &amp;&amp; PathRegexp at priority 200 routes the moved endpoint, rate-limited to 10 req/s with a burst of 20, and every Java response carries X-Impl: quarkus. Releases commit the image tag signed by a bot GPG key that the Argo CD AppProject allowlists, so an unsigned commit cannot sync. The build and push run on a self-hosted runner because GitHub-hosted runners cannot reach the LAN registry. Recent features: repeating tasks with an exactly-once successor (self-FK), undo after delete on five resources, per-person Telegram routing, and a UI revamp on a token layer with a dim theme.</p>
+        <ul class="ev"><li>Parity harness: both apps on one database, status + JSON diffed, 10 cases, 0 failed; it failed the pre-fix Java build on 2</li><li>Rollback by signed git revert, rehearsed in both directions</li><li>227 web tests + 502 API integration tests against real Postgres</li></ul>
+        <div class="chips small"><span class='chip'>Java 21</span><span class='chip'>Quarkus</span><span class='chip'>Gradle</span><span class='chip'>Node.js</span><span class='chip'>TypeScript</span><span class='chip'>React</span><span class='chip'>PostgreSQL</span><span class='chip'>Traefik</span><span class='chip'>Argo CD</span><span class='chip'>GitHub Actions</span></div>
+      </div>
       <div class="card proj">
         <span class="lbl home">homelab</span>
         <div class="k">job-assistant</div>

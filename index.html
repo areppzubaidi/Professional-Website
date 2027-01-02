@@ -650,30 +650,6 @@ kustomize k9s terraform ansible jenkins promtail</pre>
     <div class="pgroup">
       <p class="pgh">02 · builds &amp; labs — shipped, not sketched</p>
       <div class="grid g2">
-      <div class="card proj">
-        <span class="lbl home">cloud</span>
-        <div class="k">aws · platform parity</div>
-        <h3>aws-platform-demo: the homelab's platform controls, rebuilt on AWS for one interview</h3>
-        <p class="hook">GitHub Actions gets in with OIDC and no access keys at all, Kyverno rejects an unsigned image, and the whole thing is destroyed in twenty minutes for four cents.</p>
-        <p>Terraform written out resource by resource, no registry modules: a VPC with two public subnets and deliberately no NAT gateway, EKS 1.33 with a 2x t4g.small node group, ECR with immutable tags, IRSA roles, the IAM OIDC provider, and a $2 budget that alerts at 50% and 100%. A bootstrap step installs Argo CD and a Kyverno ClusterPolicy in Enforce mode.</p>
-        <ul class="ev">
-          <li>36 resources created and destroyed in 20.3 minutes: about <strong>$0.045</strong> measured on the first real apply</li>
-          <li>a second stack on ECS Fargate, no Kubernetes: 38 resources, ALB <code>/healthz</code> 200, destroyed 11.2 minutes later for <strong>$0.013</strong></li>
-          <li><code>nginx:latest</code> rejected at admission: the only-demo-repo rule, scope names the ECR repository</li>
-          <li>no access keys anywhere - plan, apply and destroy assume an IAM role through OIDC</li>
-        </ul>
-        <div style="display:grid;gap:10px;margin-top:14px">
-          <a href="diagrams/aws-eks-architecture.svg" rel="noopener" title="EKS architecture, click for full size">
-            <img src="diagrams/aws-eks-architecture.svg" alt="aws-platform-demo EKS architecture: GitHub Actions via OIDC into an EKS cluster with Kyverno enforcing signed images and no NAT gateway" style="width:100%;height:auto;border-radius:10px;border:1px solid rgba(148,163,184,.25)">
-          </a>
-          <a href="diagrams/aws-ecs-fargate-architecture.svg" rel="noopener" title="ECS Fargate architecture, click for full size">
-            <img src="diagrams/aws-ecs-fargate-architecture.svg" alt="ECS Fargate three-tier architecture: ALB to a Fargate service to a private RDS, with the security group chain" style="width:100%;height:auto;border-radius:10px;border:1px solid rgba(148,163,184,.25)">
-          </a>
-          <div class="chips small"><span>architecture diagrams · click to open full size</span></div>
-        </div>
-        <div class="chips small"><span>terraform</span><span>aws</span><span>eks</span><span>oidc</span><span>kyverno</span><span>cosign</span></div>
-        <p class="plink"><a href="https://github.com/areppzubaidi/aws-platform-demo" rel="noopener">github.com/areppzubaidi/aws-platform-demo</a></p>
-      </div>
 <div class="card proj">
         <span class="lbl home">homelab</span>
         <div class="k">serambi · strangler migration</div>
